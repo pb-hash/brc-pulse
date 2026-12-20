@@ -51,12 +51,8 @@ def probe():
     return out
 
 
-def snapshot(hist):
-    probes = probe()
-    up = sorted((p for p in probes if p['ok']), key=lambda p: (-p['height'], p['ms']))
-    if not up:
-        sys.exit('no helper server answered')
-    api = 'https://' + up[0]['host']
+def fetch_blocks(api):
+    """The tip, stats and last 800 blocks from one helper, all from the same server so they agree."""
     tip, stats = get(api + '/tip'), get(api + '/stats')
     H = tip['height']
     rows = {}
@@ -65,6 +61,30 @@ def snapshot(hist):
         for hx in get(f'{api}/blocks?fromHeight={f}&max=200')['blocks']:
             d = decode(hx); rows[d['h']] = d
         f += 200
+    return H, stats, rows
+
+
+def snapshot(hist):
+    probes = probe()
+    up = sorted((p for p in probes if p['ok']), key=lambda p: (-p['height'], p['ms']))
+    if not up:
+        sys.exit('no helper server answered')
+    # A helper can answer /tip and then stall on /blocks (Dec 20, 2026: a read timeout failed the hourly
+    # build). Try each helper that answered, most up-to-date first, twice round, before giving up.
+    src = None
+    for attempt in range(2):
+        for p in up:
+            try:
+                H, stats, rows = fetch_blocks('https://' + p['host'])
+                src = p['host']
+                break
+            except Exception as e:
+                print(f"{p['host']}: {type(e).__name__}: {e}; trying the next helper", file=sys.stderr)
+        if src:
+            break
+        time.sleep(10)
+    if not src:
+        sys.exit('no helper server sent the last 800 blocks')
     miners, idx, out_rows = [], {}, []
     for d in (rows[k] for k in sorted(rows)):
         if d['miner'] not in idx:
@@ -72,7 +92,7 @@ def snapshot(hist):
         out_rows.append([d['h'], d['ts'], d['bits'], idx[d['miner']], d['ntx']])
     days = hist['days'][:-1]  # the last archived day is partial
     return dict(
-        at=int(time.time() * 1000), source=up[0]['host'], tip=H,
+        at=int(time.time() * 1000), source=src, tip=H,
         stats=dict(peerCount=stats.get('peerCount'), minersActive=stats.get('minersActive')),
         mempool=0, miners=miners, rows=out_rows, helpers=probes,
         history=dict(days=[[d['d'], d['blocks'], d['hr'], d['miners'], d['top'], d['tx']] for d in days],

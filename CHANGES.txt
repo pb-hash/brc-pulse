@@ -5,6 +5,14 @@ features, first number for changes to the page's data sources or security
 model. Test builds carry "-test.N" and are never published. The build code
 comes from the page's code alone, so the hourly data never changes it.
 
+2.2.2 (Dec 20, 2026)
+  - Build only, the page is unchanged: the hourly "Publish site" build no
+    longer fails when a helper answers its first check and then stalls while
+    sending the last 800 blocks (the 13:31 UTC run on Dec 20 timed out this
+    way and the site kept the previous hour's data). The build now tries each
+    helper that answered, most up-to-date first, twice round, and fails only
+    if none of them sends the blocks.
+
 2.2.1 (Nov 14, 2026)
   - Giveaway: the winner's full address now shows at the top as soon as the
     page opens, not only after the page's own rerun of the draw (about a
