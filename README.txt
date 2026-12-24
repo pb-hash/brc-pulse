@@ -69,6 +69,10 @@ the dashboard to look it up.
   small files by the first three characters of the address, and the page finds
   yours on your device. It is remembered on your device only, until you click
   Forget. Saved addresses and their names are kept the same way.
+- What the site's host (GitHub) can see: which small files you fetch. There are
+  about as many files as addresses, so a file nearly names the address, and
+  fetching the files for several saved addresses together suggests they belong
+  to the same person. Names never leave your browser.
 
 Estimated value
 ---------------

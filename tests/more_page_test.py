@@ -115,7 +115,7 @@ with sync_playwright() as p:
     ok('part of a pool\'s name finds it, with the keyboard alone')
     search('9999999'); expect(page.locator('#find-msg')).to_contain_text("doesn't exist yet")
     search('zzzz'); expect(page.locator('#find-msg')).to_contain_text('Nothing matches')
-    search('{"type":"browsercoin-wallet","privateKey":"' + 'ab' * 32 + '"}'); expect(page.locator('#find-msg')).to_contain_text('secret key')
+    search('{"type":"browsercoin-wallet","privateKey":"' + 'ab' * 32 + '"}'); expect(page.locator('#find-msg')).to_contain_text('opens a wallet')
     assert page.input_value('#find') == '' and 'abab' not in page.url
     ok('nonsense gets a hint; a pasted wallet file is refused and cleared, and never reaches the address bar')
 
@@ -194,13 +194,23 @@ with sync_playwright() as p:
     # ---- do helpers agree, and is my app in sync
     page.goto(SITE + '#sync-s'); page.clock.run_for(65000); expect(page.locator('#fork-t')).to_contain_text('Same chain everywhere: 3 helper servers agree', timeout=10000)
     state['fork'] = True; page.clock.run_for(65000); expect(page.locator('#fork-t')).to_contain_text('disagree', timeout=10000); expect(page.locator('#fork-t')).to_contain_text('api1.cryptec.tech')
-    ok('helper servers on different chains are noticed'); state['fork'] = False
+    ok('helper servers on different chains are noticed'); state['fork'] = False; page.clock.run_for(65000); expect(page.locator('#fork-t')).to_contain_text('Same chain everywhere', timeout=10000)
     def sync(h, i=''):
         page.fill('#sync-h', str(h)); page.fill('#sync-id', i); page.click('#sync button'); return page.locator('#sync-out')
     T = state['tip']
-    expect(sync(T)).to_contain_text('up to date'); expect(sync(f'{T - 500:,}')).to_contain_text('500 blocks behind'); expect(sync(T + 900)).to_contain_text('ahead of every helper')
-    expect(sync(T - 1, bid(T - 1))).to_contain_text('Yes. Your app has the same block'); expect(sync(T - 1, bid(T - 9))).to_contain_text('split-off copy'); expect(sync(T, 'abc')).to_contain_text('64 characters')
-    ok('Is my app in sync: up to date, behind, ahead, same chain and split chain')
+    expect(sync(T)).to_contain_text('add the block\'s ID to be sure'); expect(sync(f'{T - 500:,}')).to_contain_text('500 blocks behind'); expect(sync(T + 900)).to_contain_text('ahead of every helper')
+    expect(sync(T - 1, bid(T - 1))).to_contain_text('Yes. Servers run by 2 different people'); expect(sync(T - 6, bid(T - 9))).to_contain_text('No. Servers run by 2'); expect(sync(T, bid(T - 9))).to_contain_text('can race'); expect(sync(T, 'abc')).to_contain_text('64 characters')
+    ok('Is my app in sync: same height, behind, ahead, same chain and split chain')
+    state['fork'] = True; expect(sync(T - 1, bid(T - 1))).to_contain_text('no sure answer'); expect(sync(T - 1, bid(T - 9))).to_contain_text('no sure answer'); state['fork'] = False
+    page.clock.run_for(65000); page.wait_for_timeout(800); state['down'] = {'api1.cryptec.tech'}; expect(sync(T - 1, bid(T - 1))).to_contain_text('one server is not proof'); state['down'] = set(); page.clock.run_for(65000); page.wait_for_timeout(800)
+    ok('no Yes or No while helper servers disagree, or when only one operator answers')
+    fake = CRYPTEC[:6] + 'ab' * 26 + CRYPTEC[-6:]; page.evaluate("(a) => localStorage.setItem('brc-pulse:book', JSON.stringify([{ a, n: 'Cryptec Pool' }]))", fake); page.reload(); expect(page.locator('#mode-text')).to_contain_text('Live', timeout=15000)
+    assert 'look-alike!' in page.evaluate('(a) => nameHtml(a)', fake) and '“Cryptec Pool”' in page.evaluate('(a) => nameHtml(a)', fake)
+    page.evaluate("localStorage.removeItem('brc-pulse:book')"); page.reload(); expect(page.locator('#mode-text')).to_contain_text('Live', timeout=15000); page.goto(SITE + '#my=' + fake); page.click('#a-save'); page.fill('#a-saven', 'x'); page.press('#a-saven', 'Enter'); expect(page.locator('#book')).to_be_hidden(); assert page.evaluate("localStorage.getItem('brc-pulse:book')") is None
+    page.goto(SITE + '#my=' + miner); page.click('#a-save'); page.fill('#a-saven', 'cryptec pool'); page.press('#a-saven', 'Enter'); expect(page.locator('#book')).to_be_hidden()
+    ok('a look-alike keeps its warning under any saved name, and known names cannot be given away')
+    page.goto(SITE + '#top'); page.fill('#find', ' '.join(['abandon'] * 11 + ['about'])); page.press('#find', 'Enter'); expect(page.locator('#find-msg')).to_contain_text('recovery words'); assert page.input_value('#find') == ''; ok('recovery words pasted into search are refused and cleared')
+    page.goto(SITE + '#sync-s')
 
     # ---- Check it takes BRC Post's links (made by BRC Post's own code, tests/post_links.json)
     L = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'post_links.json')))

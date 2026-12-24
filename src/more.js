@@ -82,6 +82,7 @@ function renderHolders() {
 $('hold-more').addEventListener('click', () => { holdAll = !holdAll; renderHolders(); });
 function renderRecords() {
   const r = TOPS.d && TOPS.d.rec; if (!r) return;
+  for (const k in r) r[k] = r[k].map((v) => (isAddr(v) ? v : Number(v) || 0));
   const day = (t) => new Date(t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), blk = (h) => `<a href="#block=${h}">#${fmt(h)}</a>`;
   const best = DAYS.filter((d) => d.d >= '2026-07-22').reduce((a, d) => (!a || d.hr > a.hr ? d : a), null), busy = DAYS.reduce((a, d) => (!a || d.tx > a.tx ? d : a), null);
   const rows = [];
@@ -198,7 +199,8 @@ $('b-link').addEventListener('click', () => copyText($('b-link'), `https://pb-ha
 
 /* ---- search: a block, an address, a block ID, or a saved name ---- */
 const norm64 = (raw) => { const m = String(raw).match(/[#&?/=](?:my=|to=)?([0-9a-fA-F]{64})(?![0-9a-fA-F])/); return (m ? m[1] : String(raw).replace(/[\s\u200b-\u200d\ufeff]+/g, '').replace(/^0x/i, '')).toLowerCase(); };
-const holdsKey = (raw) => /privatekey|"type"\s*:\s*"(browsercoin-wallet|brc-vault)|BRCKEY1|BRCVAULT1/i.test(raw);
+const looksLikeWords = (raw) => !/\d/.test(raw) && /^([a-z]+\s+){11,23}[a-z]+$/i.test(String(raw).trim());
+const holdsKey = (raw) => looksLikeWords(raw) || /privatekey|"type"\s*:\s*"(browsercoin-wallet|brc-vault)|BRCKEY1|BRCVAULT1/i.test(raw);
 function knownAddrs() {
   const m = new Map(); for (const x of BOOK.list) if (x.n) m.set(x.a, x.n); for (const [a, l] of Object.entries(LABELS)) if (!m.has(a)) m.set(a, l.name);
   for (const b of S.blocks) if (!m.has(b.miner)) m.set(b.miner, ''); if (TOPS.d) { for (const [a] of TOPS.d.top) if (!m.has(a)) m.set(a, a === DEAD ? 'Burn address' : ''); for (const k in TOPS.d.miners) for (const [a] of TOPS.d.miners[k].top) if (isAddr(a) && !m.has(a)) m.set(a, ''); }
@@ -220,7 +222,7 @@ function findMatches(raw) {
 async function find(raw) {
   const q = String(raw).trim(), say = (t, c = '') => { const m = $('find-msg'); m.hidden = !t; m.className = `msg ${c}`; m.textContent = t; };
   say(''); if (!q) return;
-  if (holdsKey(q)) { $('find').value = ''; say("That's a wallet file or backup, which holds a secret key. Don't paste it anywhere. Pulse only needs an address or a block number.", 'danger'); return; }
+  if (holdsKey(q)) { $('find').value = ''; say("That looks like a wallet's recovery words, a wallet file or a backup, which opens a wallet. Don't paste it anywhere. Pulse only needs an address or a block number.", 'danger'); return; }
   const v = norm64(q);
   if (isAddr(v)) {
     // 64 characters can be an address or a block's ID: the newest blocks are checked here first.
@@ -270,7 +272,11 @@ function renderSave() {
 }
 $('a-save').addEventListener('click', () => { const f = $('a-savebox'); f.hidden = !f.hidden; if (!f.hidden) { $('a-saven').value = bookName(M.addr); $('a-saven').focus(); } });
 $('a-savebox').addEventListener('submit', (e) => {
-  e.preventDefault(); const A = M.addr, n = cleanName($('a-saven').value), have = BOOK.list.find((x) => x.a === A);
+  e.preventDefault();
+  const A = M.addr, n = cleanName($('a-saven').value);
+  if (lookalikeOf(A)) { msg("This address imitates a known one, so Pulse won't save it. Look at the warning on this page."); $('a-savebox').hidden = true; return; }
+  if (!LABELS[A] && (/brc\s*(works|post|vault|pulse)/i.test(n) || n.toLowerCase() === 'burn address' || Object.values(LABELS).some((l) => l.name.toLowerCase() === n.toLowerCase()))) { msg('That name belongs to a known address. Pick another.'); return; }
+  const have = BOOK.list.find((x) => x.a === A);
   if (have) have.n = n; else { if (BOOK.list.length >= 50) { msg('Your list is full: 50 addresses. Remove one first.'); return; } BOOK.list.push({ a: A, n }); }
   $('a-savebox').hidden = true; if (!saveBook()) msg("This browser doesn't let the page remember things, so the name lasts only until you close it."); renderAcct();
 });
@@ -411,19 +417,34 @@ function renderFork() {
   const f = FORK.state, el = $('fork'); el.hidden = !f; if (!f) return; const ok = f.groups.length === 1; el.className = ok ? 'note ok' : 'note';
   $('fork-t').textContent = ok ? `Same chain everywhere: ${f.n} helper servers agree on block #${fmt(f.h)}.` : `The helper servers disagree about block #${fmt(f.h)}: ${f.groups.map((g) => g.join(' and ')).join(' against ')}. The chain may be split. Wait before relying on a new payment.`;
 }
+let syncRun = 0;
 async function checkSync(e) {
-  e.preventDefault(); const out = $('sync-out'), say = (c, t) => { out.hidden = false; out.className = `msg ${c}`; out.textContent = t; }, h = Number($('sync-h').value.replace(/[^\d]/g, '')), id = norm64($('sync-id').value), tip = last().h;
+  e.preventDefault(); const run = ++syncRun, out = $('sync-out'), say = (c, t) => { out.hidden = false; out.className = `msg ${c}`; out.textContent = t; }, h = Number($('sync-h').value.replace(/[^\d]/g, '')), id = norm64($('sync-id').value), tip = last().h;
   if (!h) { say('', 'Type the block number your BrowserCoin app shows.'); return; }
   if ($('sync-id').value.trim() && !isAddr(id)) { say('', 'A block ID is 64 characters, 0–9 and a–f. You can also leave it empty.'); return; }
   if (S.mode !== 'live') { say('', "Pulse isn't connected right now, so it can't compare. Try again when it says Live."); return; }
   if (h > tip + 3) { say('danger', `Your app is ${fmt(h - tip)} blocks ahead of every helper server. It is most likely on its own copy of the chain, and coins mined there won't count. Reload the app and let it catch up.`); return; }
-  if (isAddr(id)) {
-    if (h > tip) { say('', `Block #${fmt(h)} hasn't reached the helper servers yet. Try again in a minute.`); return; }
-    try { const real = await headId(S.source, h); say(real === id ? 'ok' : 'danger', real === id ? `Yes. Your app has the same block #${fmt(h)} as the network${tip - h > 3 ? `, but it is ${fmt(tip - h)} blocks behind. Keep it open to catch up.` : '.'}` : `No. The network has a different block #${fmt(h)}, so your app is on a split-off copy of the chain. Coins mined there won't count. Reload the app and let it catch up.`); } catch { say('', "Couldn't read that block just now. Try again in a moment."); }
-    return;
+  // Every helper server that can be reached is asked, not only the one this page reads from.
+  if (h <= tip) {
+    say('', 'Asking the helper servers…');
+    const up = S.helpers.filter((x) => x.ok && x.height >= h), got = (await Promise.all(up.map(async (x) => { try { return { op: operator(x.host), id: await headId(x.host, h) }; } catch { return null; } }))).filter(Boolean);
+    if (run !== syncRun) return;   // a newer comparison is running
+    if (!got.length) { say('', "Couldn't read that block just now. Try again in a moment."); return; }
+    if (new Set(got.map((g) => g.id)).size > 1 || (FORK.state && FORK.state.groups.length > 1)) { say('', `The helper servers disagree with each other right now, so the chain may be split and there is no sure answer. Wait before relying on a new payment, and compare again in a few minutes.`); return; }
+    const ops = new Set(got.map((g) => g.op)).size;
+    if (isAddr(id)) {
+      const same = got[0].id === id, late = tip - h > 3;
+      if (ops < 2) { say('', same ? `The one helper server that answered has the same block #${fmt(h)}. That is a good sign, but one server is not proof. Try again in a moment.` : `The one helper server that answered has a different block #${fmt(h)}. One server is not proof. Try again in a moment.`); return; }
+      if (!same && tip - h < 3) say('', `Your app has a different block #${fmt(h)}. The newest blocks can race for a moment, so compare again in a few minutes. If it still differs then, your app is on a split-off copy of the chain.`);
+      else if (!same) say('danger', `No. Servers run by ${ops} different people have another block #${fmt(h)}, so your app is on a split-off copy of the chain. Coins mined there won't count. Reload the app and let it catch up.`);
+      else if (late) say('', `Yes, the same chain: servers run by ${ops} different people have your block #${fmt(h)}. But your app is ${fmt(tip - h)} blocks behind. Keep it open to catch up.`);
+      else say('ok', `Yes. Servers run by ${ops} different people have the same block #${fmt(h)}.`);
+      return;
+    }
   }
+  if (isAddr(id)) { say('', `Block #${fmt(h)} hasn't reached the helper servers yet. Try again in a minute.`); return; }
   if (tip - h > 3) say('', `Your app is ${fmt(tip - h)} blocks behind, about ${duration((tip - h) * TARGET)}. Keep it open and let it catch up: blocks it finds before then won't count.`);
-  else say('ok', `Your app is up to date with the network (block #${fmt(tip)}). To be sure it's the same chain, add the block's ID too.`);
+  else say('', `Your app is at the same height as the network (block #${fmt(tip)}). That alone doesn't prove it's the same chain: add the block's ID to be sure.`);
 }
 $('sync').addEventListener('submit', checkSync);
 

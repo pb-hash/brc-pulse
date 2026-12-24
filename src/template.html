@@ -668,7 +668,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
     <div class="book" id="book" hidden><div class="book-h"><b>Your saved addresses</b><span id="book-sum" hidden></span></div><ul id="book-list"></ul></div>
     <div class="try" id="try"></div>
     <p class="msg" id="lookup-msg" role="status" hidden></p>
-    <p class="privacy">Your address never leaves your browser in full: the page downloads a small file of addresses that start with the same three characters and finds yours on your device. <span id="remembered" hidden>It's remembered on this device. <button type="button" id="forget">Forget it</button></span></p>
+    <p class="privacy">Your address never leaves your browser in full: the page downloads a small file of addresses that start with the same three characters and finds yours on your device. Few addresses share a file, so the site's host, GitHub, could narrow it down. <span id="remembered" hidden>It's remembered on this device. <button type="button" id="forget">Forget it</button></span></p>
   </div>
   <div class="intro-text stamp-intro stamp-only" id="stamp-top">
     <p class="eyebrow">BRC Works · Check it</p>
@@ -1251,7 +1251,7 @@ const short = (a) => (isAddr(a) ? `${a.slice(0, 6)}…${a.slice(-4)}` : '(not an
 const name = (a) => (LABELS[a] ? LABELS[a].name : short(a));
 /* An address with the same first or last 6 characters as a named one, but not it: someone may be imitating it. */
 const lookalikeOf = (a) => (LABELS[a] ? null : BRCKit.known.lookalikeOf(a, Object.entries(LABELS).map(([address, l]) => ({ address, name: l.name }))));
-const nameHtml = (a) => (LABELS[a] ? LABELS[a].name : bookName(a) ? `<span translate="no">${esc(bookName(a))}</span>` : `<span class="mono">${short(a)}</span>${lookalikeOf(a) ? ' <span class="fake" title="Looks like a named address, but isn\'t">look-alike!</span>' : ''}`);
+const nameHtml = (a) => (LABELS[a] ? LABELS[a].name : `${bookName(a) ? `<span translate="no" title="${short(a)}, a name you gave">“${esc(bookName(a))}”</span>` : `<span class="mono">${short(a)}</span>`}${lookalikeOf(a) ? ' <span class="fake" title="Looks like a named address, but isn\'t">look-alike!</span>' : ''}`);
 const nameLink = (a) => (isAddr(a) ? `<a class="who-link" href="#my=${a}" title="Look up in My BRC">${nameHtml(a)}</a>` : '(not an address)');
 const now = () => (S.mode === 'live' ? Date.now() / 1000 : S.mode === 'replay' ? S.vnow : S.at / 1000);
 // Same clock, interpolated between replay steps so the frame moves smoothly at 60 fps.

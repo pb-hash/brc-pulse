@@ -174,7 +174,7 @@ def main():
     # The giveaway's settings (giveaway/config.json): addresses, times, published list fingerprints.
     tpl = tpl.replace('/*__GIVEAWAY__*/null', json.dumps(give, separators=(',', ':')))
     tpl = tpl.replace('/*__BTC__*/null', json.dumps(btc, separators=(',', ':')).replace('</', '<\\/'))
-    html = tpl.replace('/*__SNAPSHOT__*/null', json.dumps(snap, separators=(',', ':')))
+    html = tpl.replace('/*__SNAPSHOT__*/null', json.dumps(snap, separators=(',', ':')).replace('</', '<\\/'))
 
     if preview and accounts:
         # Sample addresses for My BRC: the labelled pools and today's busiest miners.
