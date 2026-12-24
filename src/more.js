@@ -268,7 +268,7 @@ function saveBook() { const ok = prefs.set('brc-pulse:book', BOOK.list.length ? 
 function renderSave() {
   const A = M.addr, e = BOOK.list.find((x) => x.a === A);
   $('a-save').textContent = e ? 'Rename' : 'Save'; $('a-save').title = e ? 'Change the name you gave it' : 'Keep this address in your list, on this device only';
-  $('a-unsave').hidden = !e; if (e && e.n && !LABELS[A]) { $('a-name').textContent = e.n; $('a-name').translate = false; } else $('a-name').translate = true;
+  $('a-unsave').hidden = !e; if (e && e.n && !LABELS[A]) { $('a-name').textContent = `“${e.n}”`; $('a-name').translate = false; } else $('a-name').translate = true;
 }
 $('a-save').addEventListener('click', () => { const f = $('a-savebox'); f.hidden = !f.hidden; if (!f.hidden) { $('a-saven').value = bookName(M.addr); $('a-saven').focus(); } });
 $('a-savebox').addEventListener('submit', (e) => {

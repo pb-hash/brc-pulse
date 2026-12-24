@@ -152,7 +152,7 @@ with sync_playwright() as p:
     # ---- saved addresses
     page.goto(SITE + '#my=' + state['mempool'][0][72:136]); expect(page.locator('#a-pending')).to_contain_text('Coming from', timeout=10000)
     page.click('#a-save'); page.fill('#a-saven', '<b>Desk & miner</b>'); page.press('#a-saven', 'Enter')
-    expect(page.locator('#a-name')).to_have_text('<b>Desk & miner</b>'); expect(page.locator('#book-list li')).to_have_count(1)
+    expect(page.locator('#a-name')).to_have_text('“<b>Desk & miner</b>”'); expect(page.locator('#book-list li')).to_have_count(1)
     page.goto(SITE + '#my=' + CRYPTEC); expect(page.locator('#a-name')).to_have_text('Cryptec Pool'); page.click('#a-save'); page.click('#a-savebox button')
     expect(page.locator('#book-list li')).to_have_count(2); page.clock.run_for(3000)
     expect(page.locator('#book-sum')).to_contain_text('All together', timeout=15000)

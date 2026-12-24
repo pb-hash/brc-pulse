@@ -5,7 +5,7 @@ features, first number for changes to the page's data sources or security
 model. Test builds carry "-test.N" and are never published. The build code
 comes from the page's code alone, so the hourly data never changes it.
 
-2.3.0 (in progress, Dec 24, 2026)
+2.3.0 (Dec 24, 2026)
   - Search: a block number, a recent block ID, an address, part of a busy
     address, a pool, or a name you gave. Press / to jump to it.
   - Every block has its own page (#block=123456): who found it, when, what the
