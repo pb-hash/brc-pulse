@@ -282,24 +282,32 @@ function renderBook() {
   const got = L.map((x) => BOOK.bal.get(x.a)).filter((b) => typeof b === 'bigint'), sum = got.reduce((s, b) => s + b, 0n);
   $('book-sum').hidden = L.length < 2; $('book-sum').innerHTML = got.length === L.length ? `<span>All together</span> <b>${brc(sum)}</b>` : '<span>Adding up…</span>';
 }
-/* Balances of every saved address. The new blocks since the index are fetched once and applied to all of them. */
+/* Balances of every saved address. Each starts from the hourly index, then only blocks newer than the last ones
+   applied are fetched, once for all of them. Started over from the index every half hour, in case the chain's last blocks were replaced. */
+const BASE = { m: new Map(), at: 0 };
 async function loadBookBalances() {
-  if (BOOK.busy || !BOOK.list.length || document.body.dataset.view !== 'my' || SAMPLE) return; const tip = last().h, key = `${tip}|${S.mode}|${BOOK.list.map((x) => x.a).join()}`; if (BOOK.at === key) return;
+  if (BOOK.busy || !BOOK.list.length || document.body.dataset.view !== 'my' || SAMPLE || Date.now() < (BOOK.retryAt || 0)) return;
+  const tip = last().h, live = S.mode === 'live', key = `${tip}|${live}|${BOOK.list.map((x) => x.a).join()}`; if (BOOK.at === key) return;
   BOOK.busy = true;
   try {
-    const recs = await Promise.all(BOOK.list.map(async ({ a }) => {
-      try { const r = await fetch(`${ACCT_BASE}${a.slice(0, 3)}.json`, { cache: 'default' }); if (r.status === 404) return { a, h: null, bal: 0n }; if (!r.ok) throw 0; const s = await r.json(); return { a, h: s.h, bal: s.a[a] ? BigInt(s.a[a].b) : 0n }; } catch { return { a, bad: true }; }
+    if (Date.now() - BASE.at > 1800e3) { BASE.m = new Map(); BASE.at = Date.now(); }
+    await Promise.all(BOOK.list.filter((x) => !BASE.m.has(x.a)).map(async ({ a }) => {
+      const r = await fetch(`${ACCT_BASE}${a.slice(0, 3)}.json`, { cache: 'default' }); if (!r.ok && r.status !== 404) throw new Error('index');
+      const s = r.status === 404 ? { h: 0, a: {} } : await r.json(); BASE.m.set(a, { a, h: s.h || (TOPS.d ? TOPS.d.h : tip), bal: s.a[a] ? BigInt(s.a[a].b) : 0n });
     }));
-    const good = recs.filter((r) => !r.bad), base = Math.min(...good.map((r) => r.h).filter((h) => h));
-    if (S.mode === 'live' && Number.isFinite(base) && tip > base && tip - base <= 4000) {
+    const recs = BOOK.list.map((x) => BASE.m.get(x.a)).filter(Boolean), base = Math.min(...recs.map((r) => r.h));
+    if (live && tip > base && tip - base <= 4000) {
       for (const x of await rawRange(S.source, base + 1, tip)) {
-        const h = parseInt(x.slice(0, 8), 16), here = good.filter((r) => h > (r.h || base) && x.includes(r.a)); if (!here.length) continue;
-        let fees = 0n; const T = parseTxs(x); for (const t of T) fees += t.fee;
-        for (const r of here) { for (const t of T) { if (t.from === r.a) r.bal -= t.amt + t.fee; if (t.k !== 'l' && t.to === r.a) r.bal += paid(t); } if (x.slice(232, 296) === r.a) r.bal += rewardWei(h) + fees; }
+        const h = parseInt(x.slice(0, 8), 16), T = recs.some((r) => h > r.h && x.includes(r.a)) ? parseTxs(x) : null, fees = T ? T.reduce((s, t) => s + t.fee, 0n) : 0n;
+        for (const r of recs) {
+          if (h !== r.h + 1) continue; r.h = h; if (!T) continue;
+          for (const t of T) { if (t.from === r.a) r.bal -= t.amt + t.fee; if (t.k !== 'l' && t.to === r.a) r.bal += paid(t); }
+          if (x.slice(232, 296) === r.a) r.bal += rewardWei(h) + fees;
+        }
       }
     }
-    for (const r of recs) BOOK.bal.set(r.a, r.bad ? false : r.bal); BOOK.at = key;
-  } catch { BOOK.at = -1; } finally { BOOK.busy = false; renderBook(); }
+    for (const r of recs) BOOK.bal.set(r.a, r.bal); BOOK.at = key;
+  } catch { BOOK.retryAt = Date.now() + 10000; for (const x of BOOK.list) if (!BOOK.bal.has(x.a)) BOOK.bal.set(x.a, false); } finally { BOOK.busy = false; renderBook(); }
 }
 
 /* ---- receive: the address as a QR code, and a link with an amount-free request ---- */

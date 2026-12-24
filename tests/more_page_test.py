@@ -182,6 +182,9 @@ with sync_playwright() as p:
     page.goto(SITE + '#my=' + miner); page.click('#a-save'); page.fill('#a-saven', 'Rig'); page.press('#a-saven', 'Enter')
     page.locator('#bell').click(); page.locator('[data-al="every"]').uncheck(); page.click('#alerts [data-close]')
     state['tip'] = TIP + 1; page.clock.run_for(7000); expect(page.locator('#toast-t')).to_have_text(f'You found block #{TIP + 1:,}', timeout=10000); expect(page.locator('#toast-s')).to_contain_text('Rig: +50')
+    # the saved list follows the chain block by block, and still agrees with the address's own page
+    state['asked'] = 0; state['tip'] = TIP + 3; page.clock.run_for(9000); page.wait_for_timeout(800); page.clock.run_for(3000); page.wait_for_timeout(500)
+    own = page.inner_text('#a-bal').split()[0]; row = page.locator('#book-list li.cur .bv').inner_text().split()[0]; assert own.replace('BRC', '') == row, (own, row)
     ok('a saved address that finds a block sets off its alert')
 
     # ---- do helpers agree, and is my app in sync
