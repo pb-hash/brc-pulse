@@ -795,9 +795,19 @@
 "Open this payment": "打开这笔付款",
 "Copy a link to this payment": "复制这笔付款的链接",
 "Settled: it is in the chain, with enough blocks after it.": "已确定：它已在链上，后面有足够多的区块。",
-"In the chain. Give it a few more blocks to settle.": "已在链上。再等几个区块就确定了。"
+"In the chain. Give it a few more blocks to settle.": "已在链上。再等几个区块就确定了。",
+"Letter with secret words": "用密语锁住的信件",
+"A letter locked with secret words.": "一封用密语锁住的信件。",
+"Whoever sent it has five words for you. Open the link in BRC Post and type them there. Nothing about the letter shows who wrote it, so ask the sender if you weren't expecting it.": "寄信人有五个密语单词要告诉你。在 BRC Post 中打开链接并输入它们。信件本身不会显示是谁写的，如果你没料到会收到它，请先问问寄信人。",
+"This BRC Post link is damaged or cut off. Copy all of it and paste it again.": "这个 BRC Post 链接已损坏或不完整。请完整复制后再粘贴。",
+"Highlights": "亮点",
+"Best mining day": "挖矿最多的一天",
+"Most received in a day": "单日收款最多",
+"Largest payment received": "收到的最大一笔",
+"Days with activity": "有活动的天数"
 },
 "p": [
+["since %1", "从 %1 起"],
 ["Payment %N1 of %N2", "第 %N1 笔付款，共 %N2 笔"],
 ["There is no payment %N1 in this block.", "这个区块里没有第 %N1 笔付款。"],
 ["Open payment %N1", "打开第 %N1 笔付款"],

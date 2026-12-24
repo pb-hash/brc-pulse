@@ -323,6 +323,20 @@ $('qr-copy').addEventListener('click', () => copyText($('qr-copy'), M.addr));
 $('qr-save').addEventListener('click', () => saveFile(`browsercoin-address-${M.addr.slice(0, 8)}.svg`, qrSvg(M.addr), 'image/svg+xml'));
 for (const d of document.querySelectorAll('dialog.sheet')) d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
 
+/* ---- an address's own high points, from its hourly flows since its first coin ---- */
+function renderHighlights() {
+  const by = new Map(); for (const [h, [m, i, o]] of M.flows) { const d = Math.floor(h / 24), e = by.get(d) || [0, 0, 0]; e[0] += m; e[1] += i; e[2] += o; by.set(d, e); }
+  const top = (f) => [...by].reduce((a, [d, e]) => (f(e) > (a ? a[1] : 0) ? [d, f(e)] : a), null), say = (d) => new Date(d * DAY * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const mined = top((e) => e[0]), got = top((e) => e[1]), rows = [], amt = (v) => `${brc(BigInt(Math.round(v)), false)} BRC`;
+  const paidIn = M.acc.r.filter(([, , k]) => k === 'in').reduce((a, x) => (!a || x[4] > a[4] ? x : a), null), big = paidIn && M.acc.ni <= M.acc.r.length;
+  if (mined) rows.push(['Best mining day', say(mined[0]), amt(mined[1])]);
+  if (got) rows.push(['Most received in a day', say(got[0]), amt(got[1])]);
+  if (big) rows.push(['Largest payment received', `<a href="#block=${paidIn[0]}">Block #${fmt(paidIn[0])}</a>`, amt(Number(paidIn[4]))]);
+  if (by.size) rows.push(['Days with activity', `since ${say(Math.min(...by.keys()))}`, fmt(by.size)]);
+  $('hl-h').hidden = $('hl-list').hidden = !rows.length;
+  $('hl-list').innerHTML = rows.map(([a, b, c]) => `<li><span><b>${a}</b><small>${b}</small></span><span>${c}</span></li>`).join('');
+}
+
 /* ---- activity: filters and downloads ---- */
 $('aa-filter').addEventListener('click', (e) => { const b = e.target.closest('button[data-f]'); if (!b) return; M.filter = b.dataset.f; M.more = false; for (const o of $('aa-filter').children) o.setAttribute('aria-pressed', String(o === b)); renderAcct(); });
 $('aa-more').addEventListener('click', () => { M.more = true; renderAcct(); });

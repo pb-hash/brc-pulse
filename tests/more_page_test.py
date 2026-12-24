@@ -176,6 +176,10 @@ with sync_playwright() as p:
     assert '"Found a block"' in open(d.value.path(), encoding='utf-8-sig').read()
     ok('activity filters, shows more and downloads; the daily sheet ends at the balance on screen')
 
+    days = {}
+    for hr, m, i, o in shard['x']: days.setdefault((hr + json.load(open(os.path.join(index, CRYPTEC[:3] + '.json')))['hb']) // 24, [0])[0] += m
+    expect(page.locator('#hl-list')).to_contain_text(f"{max(v[0] for v in days.values()) // 10**8:,}"); expect(page.locator('#hl-list')).to_contain_text(f'{len(days)}'); ok('highlights: the best mining day matches the index')
+
     # ---- alerts
     page.click('#bell'); page.locator('[data-al="mine"]').check(); page.locator('[data-al="every"]').check(); page.click('#alerts [data-close]')
     nxt = raw[TIP + 1]; miner = nxt[232:296]
@@ -197,6 +201,16 @@ with sync_playwright() as p:
     expect(sync(T)).to_contain_text('up to date'); expect(sync(f'{T - 500:,}')).to_contain_text('500 blocks behind'); expect(sync(T + 900)).to_contain_text('ahead of every helper')
     expect(sync(T - 1, bid(T - 1))).to_contain_text('Yes. Your app has the same block'); expect(sync(T - 1, bid(T - 9))).to_contain_text('split-off copy'); expect(sync(T, 'abc')).to_contain_text('64 characters')
     ok('Is my app in sync: up to date, behind, ahead, same chain and split chain')
+
+    # ---- Check it takes BRC Post's links (made by BRC Post's own code, tests/post_links.json)
+    L = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'post_links.json')))
+    def check(t):
+        page.goto(SITE + '#stamp'); page.fill('#stamp-receipt', ''); page.fill('#stamp-receipt', t); page.click('#stamp-go')
+    check(L['signed']); expect(page.locator('#stamp-verdict')).to_contain_text(L['signer'][:6]); assert 'bad' not in (page.get_attribute('#stamp-verdict .v-head', 'class') or '')
+    check(L['letter']); expect(page.locator('#stamp-verdict')).to_contain_text('A sealed letter for ' + L['to'][:6]); check(L['words']); expect(page.locator('#stamp-verdict')).to_contain_text('secret words'); assert page.locator('#v-acts a').get_attribute('href') == L['words']
+    check(L['signed'][:-7]); expect(page.locator('#stamp-msg')).to_contain_text(re.compile('damaged|missing|END', re.I)); check('87,649'); expect(page.locator('#b-title')).to_have_text('#87,649')
+    ok('Check it reads BRC Post links: signed, sealed, secret words, and a cut-off one')
+    page.goto(SITE + '#calc')
 
     # ---- calculator
     page.locator('#c-more summary').click(); page.click('[data-per="month"]'); page.fill('#c-w', '100'); page.fill('#c-kwh', '0.2')

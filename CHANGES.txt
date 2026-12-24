@@ -28,6 +28,9 @@ comes from the page's code alone, so the hourly data never changes it.
   - My BRC: save addresses with names and see them added up, a QR code to
     receive, activity filters, and spreadsheets of your activity and of every
     day since the address began.
+  - My BRC highlights: best mining day, most received in a day, days active.
+  - Check it reads BRC Post 0.9.0's links (signed messages, sealed letters,
+    letters with secret words), block numbers and payment links.
   - Alerts, while Pulse is open in a tab: a saved address finds a block or
     coins move, one miner passes half, no block for 20 minutes, any block.
   - Mining calculator: week, month and year, pool fee, a goal, and the power

@@ -775,6 +775,8 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
         <p>The addresses that have sent this one the most BRC. Pool payouts show up here.</p>
       </div>
       <ul class="mini-list" id="ap-list"></ul>
+      <h3 class="hl-h" id="hl-h">Highlights</h3>
+      <ul class="mini-list recs" id="hl-list"></ul>
     </section>
   </div>
 
@@ -1902,7 +1904,7 @@ function renderAcct() {
   const payers = a.p.slice().sort((x, y) => (y[1] > x[1] ? 1 : y[1] < x[1] ? -1 : 0)).slice(0, 5);
   $('ap-list').innerHTML = payers.length ? payers.map(([p, w]) => `<li><span>${nameLink(p)}${LABELS[p] ? ' <span class="tag pool">Pool</span>' : ''}</span><span>${brc(w)}</span></li>`).join('')
     : '<li><span class="muted">No coins received yet.</span><span></span></li>';
-  renderBalance();
+  renderBalance(); renderHighlights();
   // activity
   const what = { in: 'Received', out: 'Sent', lock: 'Locked in a script', redeem: 'Script payout', mined: 'Found a block' };
   renderSave(); renderPending();
@@ -2435,7 +2437,19 @@ async function checkStamp({ text = '', r: given = null, older = false } = {}) {
 
 /* ---------- one box for anything: what was pasted, and the right check for it ---------- */
 const SECRET_RE = /privatekey|"type"\s*:\s*"(browsercoin-wallet|brc-vault)|BRCMBOX1|BRCVAULT1|BRCKEY1|BROWSERCOIN-WALLET/i;
+/* BRC Post links that carry something after the # (BRC Post src/pass-core.js): back to the block of text they stand for. */
+function fromPostLink(text) {
+  const m = String(text || '').trim().match(/^<?(?:https?:\/\/)?brc-post\.github\.io\/?#(letter|signed|words)=([A-Za-z0-9_\-\s]+?)>?$/); if (!m) return null;
+  if (m[1] === 'words') return { words: true };
+  try {
+    const b64 = m[2].replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/'), b = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    if (m[1] === 'signed') return { text: new TextDecoder('utf-8', { fatal: true }).decode(b) };
+    return { text: ['-----BEGIN BRC SEALED NOTE-----', `To: ${hx(b.slice(0, 32))}`, '', btoa(Array.from(b.slice(32), (x) => String.fromCharCode(x)).join('')), '-----END BRC SEALED NOTE-----'].join('\n') };
+  } catch { return { bad: true }; }
+}
 function kindOf(text) {
+  const link = fromPostLink(text);
+  if (link) { if (link.words || link.bad) return { k: link.words ? 'wordsletter' : 'badlink', label: link.words ? 'Letter with secret words' : '' }; return kindOf(link.text); }
   const t = String(text || '').trim();
   if (!t) return null;
   if (SECRET_RE.test(t)) return { k: 'secret' };
@@ -2448,6 +2462,9 @@ function kindOf(text) {
   }
   if (t.includes('-----BEGIN BRC SIGNED MESSAGE-----')) return { k: 'signed', label: 'Signed message' };
   if (t.includes('-----BEGIN BRC SEALED NOTE-----')) return { k: 'sealed', label: 'Sealed letter' };
+  if (t.includes('-----BEGIN BRC WORDS LETTER-----')) return { k: 'wordsletter', label: 'Letter with secret words' };
+  const blk = t.match(/^(?:https:\/\/pb-hash\.github\.io\/brc-pulse\/)?#block=(\d{1,9})(&p=\d{1,5})?$/) || t.replace(/,/g, '').match(/^#?(\d{1,9})()$/);
+  if (blk) return { k: 'block', label: `Block #${fmt(Number(blk[1]))}`, go: `block=${Number(blk[1])}${blk[2] || ''}` };
   const to = t.match(/[#&?]to=([0-9a-fA-F]{64})(?![0-9a-fA-F])/);
   if (to) return { k: 'mailbox', label: 'Mailbox link', a: to[1].toLowerCase() };
   const h = t.replace(/\s+/g, '').toLowerCase().replace(/^0x/, '');
@@ -2462,7 +2479,7 @@ function showKind(kd) {
 }
 async function checkAny() {
   checkTok++; pendingCheck = null; checkedText = $('stamp-receipt').value; stampMsg(''); $('stamp-result').hidden = true;
-  const text = $('stamp-receipt').value, kd = kindOf(text);
+  const raw = $('stamp-receipt').value, kd = kindOf(raw), link = fromPostLink(raw), text = link && link.text ? link.text : raw;
   showKind(kd);
   if (!kd) { if (stampFileFp) return checkFileAlone(); stampMsg('Paste something to check, or add a file.'); return; }
   switch (kd.k) {
@@ -2472,6 +2489,10 @@ async function checkAny() {
     case 'signed': return checkSignedMessage(text);
     case 'sealed': return checkSealed(text);
     case 'mailbox': return showMailbox(kd.a);
+    case 'block': location.hash = kd.go; return;
+    case 'badlink': stampMsg('This BRC Post link is damaged or cut off. Copy all of it and paste it again.', 'danger'); return;
+    case 'wordsletter': return showStamp('info', 'A letter locked with secret words.', "Whoever sent it has five words for you. Open the link in BRC Post and type them there. Nothing about the letter shows who wrote it, so ask the sender if you weren't expecting it.", [], '',
+      { actions: [{ href: /^\s*<?https:\/\/brc-post\.github\.io\/#words=[A-Za-z0-9_-]+>?\s*$/.test(raw) ? raw.trim().replace(/^<|>$/g, '') : POST_URL, text: 'Open it in BRC Post', primary: true }] });
     case 'address': return showAddress(kd.a);
     case 'partial': stampMsg(`That looks like part of an address: it has ${kd.n} of the 64 characters, so the end was probably cut off when copying. Copy it again, all of it.`, 'danger'); return;
     case 'toolong': stampMsg(`That has ${kd.n} characters, but an address has exactly 64. Something extra was copied with it. Copy just the address.`, 'danger'); return;
