@@ -38,6 +38,8 @@ comes from the page's code alone, so the hourly data never changes it.
   - Light or dark by choice (it followed the device before), and an icon when
     added to a phone's home screen.
   - The finished giveaway moves from the top of the page to the BRC Works tiles.
+  - Fixed: looking up an address announced blocks it found up to hours ago as if
+    they had just been found.
   - Easier to read: weak grey text is darker, in both themes.
   - New in the hourly index: a/top.json (tools/accounts.py), also built into the
     page. Counting holders block by block is checked against the final balances.

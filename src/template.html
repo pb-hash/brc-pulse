@@ -1811,7 +1811,7 @@ function applyRaw(x) {
     if (i > 29) { const shift = i - 29; a.d = a.d.slice(shift).concat(Array(Math.min(shift, 30)).fill(0)).slice(-30); M.d0 = new Date((Date.parse(M.d0 + 'T00:00:00Z') / 1000 + shift * DAY) * 1000).toISOString().slice(0, 10); i = 29; }
     if (i >= 0) a.d[i]++;
     a.r.unshift([h, ts, 'mined', '', got, 0n]);
-    if (M.applied > M.started) toastMine(h, got);
+    if (S.seen[h]) toastMine(h, got);   // only a block this page watched arrive, not one caught up on
   }
   if (moved) { if (a.f == null) a.f = h; a.l = h; if (M.applied > M.started) a.fresh = performance.now(); }
 }
