@@ -189,6 +189,8 @@ body[data-view="my"] .net-only { display: none !important; }
 body:not([data-view="my"]) .my-only { display: none !important; }
 body[data-view="stamp"] .net-only { display: none !important; }
 body[data-view="giveaway"] .net-only { display: none !important; }
+body[data-view="block"] .net-only { display: none !important; }
+body:not([data-view="block"]) .block-only { display: none !important; }
 body:not([data-view="giveaway"]) .giveaway-only { display: none !important; }
 body[data-view="giveaway"] .nav a[href="#giveaway"] { color: var(--brand-deep); }
 body:not([data-view="stamp"]) .stamp-only { display: none !important; }
@@ -599,6 +601,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
   .vault { grid-template-columns: auto minmax(0, 1fr); padding: 22px 18px; } .vault .btn { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+/*__MORECSS__*/
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -621,19 +624,25 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
 <symbol id="i-go" viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-coin" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 24.5h16M10 19h12M10 13.5h7" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="13.5" r="2.9" fill="var(--brand)"/></symbol>
   <symbol id="i-value" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9.5 25.5l5.5-6 4 3.5 5.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M9.5 10.5h7" stroke="currentColor" stroke-width="2.6"/><circle cx="25.5" cy="12" r="2.9" fill="var(--brand)"/></symbol>
+  <symbol id="i-wait" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18" cy="18" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M18 13.5V18l3 2" fill="none" stroke="var(--brand)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-block" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M18 9.5l7.5 4.2v8.6L18 26.5l-7.5-4.2v-8.6zM10.5 13.7L18 18l7.5-4.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.6" fill="var(--brand)"/></symbol>
+  <symbol id="i-people" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="14" cy="14.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 25c.6-3.6 2.7-5.4 5.5-5.4s4.900 1.800 5.500 5.400" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="15" r="3" fill="var(--brand)"/></symbol>
+  <symbol id="i-record" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12.500 9.500h11v6a5.500 5.500 0 0 1-11 0zM18 21v4M13.500 26h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="14.500" r="2.400" fill="var(--brand)"/></symbol>
   <symbol id="i-halving" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11.5 10h13M11.5 26h13M13 10c0 5 10 5 10 8s-10 3-10 8M23 10c0 5-10 5-10 8s10 3 10 8" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="18" cy="23.5" r="2.6" fill="var(--brand)"/></symbol>
 </svg>
 
 <header class="topbar" id="topbar">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="BRC Pulse"><svg aria-hidden="true"><use href="#pulse-mark"/></svg><span class="wordmark" aria-hidden="true"><span class="wm-l">BRC</span><span class="wm-b">PULSE</span></span></a>
-    <nav class="nav" aria-label="Sections"><a href="#my" class="my-link" aria-label="My BRC"><span class="wordmark"><span class="wm-b">MY</span><span class="wm-l">BRC</span></span></a><a href="#stamp">Check it</a><a href="#giveaway" class="give-link" id="give-link" hidden>Giveaway</a><a href="#share">Miners</a><a href="#calc">Mining</a><a href="#helpers-s">Helpers</a><a href="#history">History</a><a href="#supply">Supply</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="#my" class="my-link" aria-label="My BRC"><span class="wordmark"><span class="wm-b">MY</span><span class="wm-l">BRC</span></span></a><a href="#stamp">Check it</a><a href="#giveaway" class="give-link" id="give-link" hidden>Giveaway</a><a href="#share">Miners</a><a href="#calc">Mining</a><a href="#helpers-s">Helpers</a><a href="#history">History</a><a href="#holders">Holders</a></nav>
     <span class="spacer"></span>
     <nav class="family" aria-label="BRC Works">
       <span class="cur" aria-current="page"><svg aria-hidden="true"><use href="#pulse-mark"/></svg><span class="wordmark"><span class="wm-l">BRC</span><span class="wm-b">PULSE</span></span></span>
       <a href="https://pb-hash.github.io/brc-vault/" target="_blank" rel="noopener" aria-label="Open BRC Vault"><svg aria-hidden="true"><use href="#vault-mark"/></svg><span class="wordmark"><span class="wm-l">BRC</span><span class="wm-b">VAULT</span></span></a>
       <a href="https://brc-post.github.io/" target="_blank" rel="noopener" aria-label="Open BRC Post"><svg aria-hidden="true"><use href="#post-mark"/></svg><span class="wordmark"><span class="wm-l">BRC</span><span class="wm-b">POST</span></span></a>
     </nav>
+    <button type="button" class="tb-btn" id="bell" aria-label="Alerts" title="Alerts"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.500V9a5 5 0 0 1 10 0v4.500l1.500 1.500h-13zM8.500 17.200h3"/></svg></button>
+    <button type="button" class="tb-btn" id="theme" aria-label="Theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.700"/><path class="th-half" d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/><circle class="th-full" cx="10" cy="10" r="4" fill="currentColor"/></svg></button>
     <button type="button" class="lang-toggle" data-lang-toggle lang="zh-CN" aria-label="切换到中文" title="中文（简体）">中文</button>
     <span class="pill" id="mode" role="status"><span class="d"></span><span id="mode-text">Loading</span></span>
   </div>
@@ -643,16 +652,20 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
   <div class="intro-text net-only">
     <h1>BrowserCoin, beat by beat.</h1>
     <p>Every block, every miner and every helper server, read straight from the network. <strong>Nothing to install, no account, nothing tracked.</strong></p>
+    <form class="lookup find" id="find-form" role="search" autocomplete="off"><div class="find-in"><input id="find" type="text" spellcheck="false" autocapitalize="off" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" placeholder="Block number, address or name" aria-label="Search for a block, an address or a name"><ul id="find-list" role="listbox" aria-label="Matches" hidden></ul></div><button type="submit">Search</button></form>
+    <p class="msg" id="find-msg" role="status" hidden></p>
     <div class="ctas">
       <a class="cta" href="#my"><svg class="cta-ic" aria-hidden="true"><use href="#pulse-mark"/></svg><span class="cta-t"><span class="wordmark"><span class="wm-b">MY</span><span class="wm-l">BRC</span></span></span><span class="cta-sub">Your balance and mining</span><svg class="cta-go" aria-hidden="true"><use href="#i-go"/></svg></a>
       <a class="cta" href="#stamp"><svg class="cta-ic" aria-hidden="true"><use href="#i-stamp"/></svg><span class="cta-t">Check it</span><span class="cta-sub">Is it real? Paste it or add the file</span><svg class="cta-go" aria-hidden="true"><use href="#i-go"/></svg></a>
       <a class="cta" href="#giveaway" id="give-cta" hidden><svg class="cta-ic" aria-hidden="true"><use href="#i-gift"/></svg><span class="cta-t">Block 100,000 giveaway</span><span class="cta-sub">Enter with just your address</span><svg class="cta-go" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <a class="cta" href="#sync-s" id="sync-cta"><svg class="cta-ic" aria-hidden="true"><use href="#i-help"/></svg><span class="cta-t">Is my app in sync?</span><span class="cta-sub">Compare it with the network</span><svg class="cta-go" aria-hidden="true"><use href="#i-go"/></svg></a>
     </div>
   </div>
   <div class="intro-text my-intro my-only" id="my-top">
     <h1 class="wm-title" aria-label="My BRC"><span class="wm-b">MY</span><span class="wm-l">BRC</span></h1>
     <p>Your balance, your mining and your payouts, worked out from the whole chain and kept up to date block by block. Paste a wallet <strong>address</strong>: 64 letters and numbers, shown in your BrowserCoin wallet. <strong>Never paste your private key.</strong> No BRC Works page asks for it, except BRC Vault, to back it up.</p>
     <form class="lookup" id="lookup" autocomplete="off"><input id="addr-in" type="text" inputmode="text" spellcheck="false" autocapitalize="off" placeholder="Paste a BrowserCoin address" aria-label="BrowserCoin address"><button type="submit">Look up</button></form>
+    <div class="book" id="book" hidden><div class="book-h"><b>Your saved addresses</b><span id="book-sum" hidden></span></div><ul id="book-list"></ul></div>
     <div class="try" id="try"></div>
     <p class="msg" id="lookup-msg" role="status" hidden></p>
     <p class="privacy">Your address never leaves your browser in full: the page downloads a small file of addresses that start with the same three characters and finds yours on your device. <span id="remembered" hidden>It's remembered on this device. <button type="button" id="forget">Forget it</button></span></p>
@@ -690,6 +703,26 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
   </figure>
 </div>
 
+<main class="wrap block-only" id="block-main">
+  <section class="card pad" aria-labelledby="b-title">
+    <div class="b-top">
+      <div><span class="label">Block</span><h1 class="blockno" id="b-title">–</h1></div>
+      <div class="b-nav"><button type="button" class="btn-ghost" id="b-prev">← Earlier</button><button type="button" class="btn-ghost" id="b-next">Later →</button><button type="button" class="btn-ghost" id="b-link">Copy link</button></div>
+    </div>
+    <p class="msg" id="b-msg" role="status"></p>
+    <div id="b-body" hidden>
+      <div class="b-line"><div class="meta" id="b-meta"></div><span class="flag" id="b-flag"><span class="d"></span><span></span></span></div>
+      <dl class="kv b-kv" id="b-kv"></dl>
+      <dl class="stamp-facts" id="b-ids"></dl>
+      <dl class="stamp-facts"><div><dt>Do others agree?</dt><dd id="b-agree" role="status"></dd></div></dl>
+      <h2 class="b-h" id="b-txh"></h2><p class="fine b-p" id="b-txp"></p>
+      <div class="tbl" id="b-tbl"><table><thead><tr><th>What</th><th>From</th><th>To</th><th class="r">Amount</th></tr></thead><tbody id="b-rows"></tbody></table></div>
+      <button type="button" class="btn-ghost" id="b-all" style="margin-top:14px" hidden></button>
+    </div>
+  </section>
+  <p class="b-back"><a href="#top">← Back to the dashboard</a></p>
+</main>
+
 <main class="wrap my-only" id="acct" hidden>
   <section class="card" aria-labelledby="a-bal">
     <div class="acct-top">
@@ -700,8 +733,10 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
         <div class="bal" id="a-bal">–</div>
         <div class="aval" id="a-val" hidden><span id="a-val-main"></span><span class="alt" id="a-val-alt"></span><span class="seg aval-seg" role="group" aria-label="Show the value in"><button type="button" data-v="sats" aria-pressed="true">Sats</button><button type="button" data-v="usd" aria-pressed="false">Dollars</button></span><span class="fine" id="a-val-fine"></span></div>
         <p class="sub" id="a-sub"></p>
+        <form class="a-savebox" id="a-savebox" autocomplete="off" hidden><input id="a-saven" type="text" maxlength="30" placeholder="A name, like Desktop miner" aria-label="A name for this address"><button type="submit" class="btn-ghost">Save</button><span class="fine">Kept on this device only.</span></form>
+        <div class="a-pending" id="a-pending" aria-live="polite" hidden></div>
       </div>
-      <button type="button" class="btn-ghost" id="a-copy">Copy address</button>
+      <div class="a-acts"><button type="button" class="btn-ghost" id="a-copy">Copy address</button><button type="button" class="btn-ghost" id="a-recv">QR code</button><button type="button" class="btn-ghost" id="a-save">Save</button><button type="button" class="btn-ghost" id="a-unsave" hidden>Remove from list</button></div>
     </div>
     <div class="kpis">
       <div class="kpi"><span class="label">Blocks found</span><span class="v" id="a-m">–</span><span class="s" id="a-m-s"></span></div>
@@ -720,6 +755,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
     <div class="periods" id="at-periods" role="group" aria-label="Period"></div>
     <p class="at-break" id="at-break"></p>
     <div class="chart" id="at-chart"></div>
+    <button type="button" class="btn-ghost dl" id="at-csv">Download every day as a spreadsheet</button>
   </section>
 
   <div class="row">
@@ -747,8 +783,10 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <h2 id="aa-h">Activity</h2>
       <p id="aa-p">Coins in and out, and blocks found, newest first.</p>
     </div>
+    <div class="seg scrollx" id="aa-filter" role="group" aria-label="Show" style="margin-top:14px"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="in" aria-pressed="false">Received</button><button type="button" data-f="out" aria-pressed="false">Sent</button><button type="button" data-f="mined" aria-pressed="false">Blocks found</button></div>
     <div class="tbl" style="margin-top:12px"><table><thead><tr><th>When</th><th>Block</th><th>What</th><th>With</th><th class="r">Amount</th></tr></thead><tbody id="aa-rows"></tbody></table></div>
     <p class="fine" id="aa-note"></p>
+    <div class="acts-row"><button type="button" class="btn-ghost" id="aa-more" hidden>Show more</button><button type="button" class="btn-ghost" id="aa-csv">Download as a spreadsheet</button></div>
   </section>
 </main>
 
@@ -904,7 +942,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <div class="sh">
         <svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>
         <h2 id="share-h">Who is finding blocks</h2>
-        <div class="tools"><div class="seg" role="group" aria-label="Time window"><button type="button" id="w24" aria-pressed="true">24 h</button><button type="button" id="w6" aria-pressed="false">6 h</button></div></div>
+        <div class="tools"><div class="seg" role="group" aria-label="Time window"><button type="button" id="w24" aria-pressed="true">24 h</button><button type="button" id="w6" aria-pressed="false">6 h</button><button type="button" id="w7d" aria-pressed="false">7 d</button><button type="button" id="w30d" aria-pressed="false">30 d</button><button type="button" id="wall" aria-pressed="false">All</button></div></div>
         <p>A miner or pool past 50% could rewrite recent history. This is the number to watch.</p>
       </div>
       <div class="share-top">
@@ -927,6 +965,18 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <div class="tbl"><table><thead><tr><th>Block</th><th>Found</th><th class="r">Wait</th><th>Miner</th><th class="r" title="Coin transfers and script transactions in the block. The 50 BRC reward is not counted.">Transactions</th></tr></thead><tbody id="recent"></tbody></table></div>
     </section>
   </div>
+
+  <section class="card pad" id="waiting" aria-labelledby="wt-h">
+    <div class="sh">
+      <svg class="ic" aria-hidden="true"><use href="#i-wait"/></svg>
+      <h2 id="wt-h">Payments waiting</h2>
+      <p>Sent, but not in a block yet. The highest fee is first in line.</p>
+    </div>
+    <div class="trio"><div><span class="label">Waiting now</span><b id="wt-n">–</b></div><div><span class="label">Adding up to</span><b id="wt-sum">–</b></div><div><span class="label">Recent blocks without payments</span><b id="wt-empty">–</b></div></div>
+    <div class="tbl"><table><thead><tr><th>From</th><th>To</th><th class="r">Amount</th></tr></thead><tbody id="wt-list"><tr><td colspan="3" class="muted">Shown once Pulse is live.</td></tr></tbody></table></div>
+    <p class="fine" id="wt-note"></p>
+    <button type="button" class="btn-ghost" id="wt-more" style="margin-top:12px" hidden></button>
+  </section>
 
   <section class="card pad" id="value" aria-labelledby="val-h">
     <div class="sh">
@@ -968,6 +1018,13 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
         <div><span class="label">Solo odds in the next 24 h</span><b id="c-odds">–</b></div>
       </div>
       <p class="fine" id="c-note"></p>
+      <details class="val-how" id="c-more">
+        <summary>Longer view, a goal, and the power bill</summary>
+        <div class="seg" id="cm-per" role="group" aria-label="Period"><button type="button" data-per="day" aria-pressed="true">Day</button><button type="button" data-per="week" aria-pressed="false">Week</button><button type="button" data-per="month" aria-pressed="false">Month</button><button type="button" data-per="year" aria-pressed="false">Year</button></div>
+        <div class="cm-in"><label>Pool fee, %<input id="c-fee" type="text" inputmode="decimal" value="0"></label><label>Goal, BRC<input id="c-goal" type="text" inputmode="decimal" value="100"></label><label>Power use, watts<input id="c-w" type="text" inputmode="decimal" placeholder="150"></label><label>Price per kWh, $<input id="c-kwh" type="text" inputmode="decimal" placeholder="0.15"></label></div>
+        <dl class="kv"><dt>You earn, on average</dt><dd id="cm-earn">–</dd><dt>Its estimated value</dt><dd id="cm-val">–</dd><dt>Power used</dt><dd id="cm-power">–</dd><dt>Power bill</dt><dd id="cm-cost">–</dd><dt>Time to reach your goal</dt><dd id="cm-goal">–</dd></dl>
+        <p class="fine">At today's network hashrate, which changes all the time. Your numbers stay on this device.</p>
+      </details>
     </section>
 
     <section class="card pad" aria-labelledby="pools-h">
@@ -989,19 +1046,48 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
     </div>
     <div class="helpers" id="helpers"></div>
     <div class="note" id="callout"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14h0"/></svg><span id="callout-text"></span></div>
+    <div class="note" id="fork" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3v14M14 3v4a4 4 0 0 1-4 4H6"/></svg><span id="fork-t"></span></div>
+    <div class="sync" id="sync-s">
+      <h3>Is my app in sync?</h3>
+      <p class="fine">Type the block number your BrowserCoin app shows. Add the block's ID, from the app's Explorer, to be sure it is on the same chain.</p>
+      <form id="sync" autocomplete="off"><input id="sync-h" type="text" inputmode="numeric" placeholder="Block number" aria-label="The block number your app shows"><input id="sync-id" type="text" spellcheck="false" autocapitalize="off" placeholder="Block ID (optional)" aria-label="The block's ID, optional"><button type="submit" class="btn-ghost">Compare</button></form>
+      <p class="msg" id="sync-out" role="status" hidden></p>
+    </div>
   </section>
 
   <section class="card pad" id="history" aria-labelledby="hist-h">
     <div class="sh">
       <svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>
       <h2 id="hist-h">Since launch</h2>
-      <div class="tools"><div class="seg" role="group" aria-label="History chart"><button type="button" data-h="top" aria-pressed="true">Concentration</button><button type="button" data-h="hr" aria-pressed="false">Hashrate</button><button type="button" data-h="miners" aria-pressed="false">Miners</button></div></div>
+      <div class="tools"><div class="seg scrollx" role="group" aria-label="History chart"><button type="button" data-h="top" aria-pressed="true">Concentration</button><button type="button" data-h="hr" aria-pressed="false">Hashrate</button><button type="button" data-h="miners" aria-pressed="false">Miners</button><button type="button" data-h="tx" aria-pressed="false">Payments</button><button type="button" data-h="holders" aria-pressed="false">Holders</button><button type="button" data-h="active" aria-pressed="false">Active</button></div></div>
       <p id="hist-sub"></p>
     </div>
     <div class="chart" id="hist"></div>
+    <button type="button" class="btn-ghost dl" id="hist-csv">Download the daily numbers</button>
   </section>
 
   <div class="row">
+    <section class="card pad" id="holders" aria-labelledby="hold-h">
+      <div class="sh">
+        <svg class="ic" aria-hidden="true"><use href="#i-people"/></svg>
+        <h2 id="hold-h">Who holds BRC</h2>
+        <p>Every address and its balance, worked out from the whole chain.</p>
+      </div>
+      <div class="trio"><div><span class="label">Addresses with BRC</span><b id="hold-n">–</b></div><div><span class="label">Largest 10 hold</span><b id="hold-10">–</b></div><div><span class="label">Largest 50 hold</span><b id="hold-50">–</b></div></div>
+      <ul class="bands" id="hold-bands" aria-label="How many addresses hold how much"></ul>
+      <ul class="list" id="hold-list"></ul>
+      <button type="button" class="btn-ghost" id="hold-more" style="margin-top:12px" hidden></button>
+      <p class="fine" id="hold-note"></p>
+    </section>
+    <div class="stackcol">
+    <section class="card pad" id="records" aria-labelledby="rec-h">
+      <div class="sh">
+        <svg class="ic" aria-hidden="true"><use href="#i-record"/></svg>
+        <h2 id="rec-h">Records</h2>
+        <p>The chain's extremes since the public launch on June 4.</p>
+      </div>
+      <ul class="mini-list recs" id="rec-list"><li><span class="muted">Loading…</span><span></span></li></ul>
+    </section>
     <section class="card pad" id="supply" aria-labelledby="coin-h">
       <div class="sh">
         <svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>
@@ -1013,6 +1099,9 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <div class="legend"><span><i style="background:var(--brand)"></i>In circulation</span><span><i style="background:var(--danger)"></i>Burned</span><span><i style="background:var(--sunken);box-shadow:inset 0 0 0 1px var(--hairline-strong)"></i>Not yet mined</span></div>
       <dl class="kv" id="kv"></dl>
     </section>
+    </div>
+  </div>
+
     <section class="card pad" aria-labelledby="halv-h">
       <div class="sh">
         <svg class="ic" aria-hidden="true"><use href="#i-halving"/></svg>
@@ -1024,7 +1113,6 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <div class="meter"><span class="m" id="halv-bar"></span></div>
       <div class="legend"><span id="halv-l"></span><span style="margin-left:auto">Block 210,000</span></div>
     </section>
-  </div>
 
   <div class="facts">
     <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><h3>Straight from the network</h3><p>Your browser reads the public helper servers directly and checks for new blocks every 6 seconds. No middleman, no server of ours.</p></div>
@@ -1067,11 +1155,31 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
   </div>
 </footer>
 
+<dialog class="sheet" id="qr" aria-labelledby="qr-h">
+  <div class="sheet-in"><button type="button" class="x" data-close aria-label="Close">×</button>
+    <h2 id="qr-h">Receive BRC here</h2><div id="qr-pic"></div>
+    <div class="qr-who"><span class="gv-idc" id="qr-idc" aria-hidden="true"></span><span class="mono" id="qr-addr"></span></div>
+    <p class="fine">This is only the address, which is safe to share. Check that the characters match before sending a large amount.</p>
+    <div class="acts-row"><button type="button" class="btn-ghost" id="qr-copy">Copy address</button><button type="button" class="btn-ghost" id="qr-save">Save the picture</button></div>
+  </div>
+</dialog>
+<dialog class="sheet" id="alerts" aria-labelledby="al-h">
+  <div class="sheet-in"><button type="button" class="x" data-close aria-label="Close">×</button>
+    <h2 id="al-h">Tell me when…</h2>
+    <label class="al"><input type="checkbox" data-al="mine"><span><b>I find a block, or coins arrive or leave</b><small id="al-who"></small></span></label>
+    <label class="al"><input type="checkbox" data-al="half"><span><b>One miner passes half of all blocks</b><small>Over 24 hours. That miner could rewrite recent history.</small></span></label>
+    <label class="al"><input type="checkbox" data-al="slow"><span><b>No block arrives for 20 minutes</b><small>The usual wait is 2:30.</small></span></label>
+    <label class="al"><input type="checkbox" data-al="every"><span><b>Any block is found</b><small>About 576 a day.</small></span></label>
+    <label class="al"><input type="checkbox" data-al="sound"><span><b>Play a sound too</b></span></label>
+    <p class="fine" id="al-note"></p>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#pulse-mark"/></svg><div><b id="toast-t"></b><span id="toast-s"></span></div></div>
 
 <script>
 /*__DRAND__*/
 /*__I18N__*/
+/*__QR__*/
 const GIVE = /*__GIVEAWAY__*/null;
 // BRC Works addresses (BRC Post src/official.js, through the kit) and the release postmarks in releases/.
 const OFFICIAL = /*__OFFICIAL__*/null || BRCKit.known.OFFICIAL;
@@ -1124,13 +1232,13 @@ function rate(hs, plain) {
   return plain ? `${s} ${u[i][0]}` : `${s}<small> ${u[i][0]}</small>`;
 }
 const mmss = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-function ago(s) { s = Math.max(0, Math.round(s)); if (s < 60) return `${s}s ago`; if (s < 3600) return `${Math.floor(s / 60)}m ago`; return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m ago`; }
+function ago(s) { s = Math.max(0, Math.round(s)); if (s < 60) return `${s}s ago`; if (s < 3600) return `${Math.floor(s / 60)}m ago`; if (s >= 2 * 86400) return `${Math.floor(s / 86400)} days ago`; return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m ago`; }
 const isAddr = (a) => typeof a === 'string' && /^[0-9a-f]{64}$/.test(a);
 const short = (a) => (isAddr(a) ? `${a.slice(0, 6)}…${a.slice(-4)}` : '(not an address)');
 const name = (a) => (LABELS[a] ? LABELS[a].name : short(a));
 /* An address with the same first or last 6 characters as a named one, but not it: someone may be imitating it. */
 const lookalikeOf = (a) => (LABELS[a] ? null : BRCKit.known.lookalikeOf(a, Object.entries(LABELS).map(([address, l]) => ({ address, name: l.name }))));
-const nameHtml = (a) => (LABELS[a] ? LABELS[a].name : `<span class="mono">${short(a)}</span>${lookalikeOf(a) ? ' <span class="fake" title="Looks like a named address, but isn\'t">look-alike!</span>' : ''}`);
+const nameHtml = (a) => (LABELS[a] ? LABELS[a].name : bookName(a) ? `<span translate="no">${esc(bookName(a))}</span>` : `<span class="mono">${short(a)}</span>${lookalikeOf(a) ? ' <span class="fake" title="Looks like a named address, but isn\'t">look-alike!</span>' : ''}`);
 const nameLink = (a) => (isAddr(a) ? `<a class="who-link" href="#my=${a}" title="Look up in My BRC">${nameHtml(a)}</a>` : '(not an address)');
 const now = () => (S.mode === 'live' ? Date.now() / 1000 : S.mode === 'replay' ? S.vnow : S.at / 1000);
 // Same clock, interpolated between replay steps so the frame moves smoothly at 60 fps.
@@ -1162,7 +1270,7 @@ const colorOf = (a) => CM.get(a) || 'var(--rest)';
 
 function replay(el, cls) { el.classList.remove(cls); el.getBoundingClientRect(); el.classList.add(cls); }
 function render() {
-  const day = windowOf(DAY); colorsFor(windowOf(S.win).ranked);
+  const day = windowOf(DAY); colorsFor(shareWindow().ranked);
   const L = last();
   if (L.h !== S.shownTip) {
     const prev = S.shownTip; S.shownTip = L.h;
@@ -1170,8 +1278,9 @@ function render() {
     if (prev != null && L.h > prev) { replay($('tip'), 'roll'); if (document.body.dataset.view !== 'stamp') toast(L); landRing(); }
   }
   if (M.addr) { if (S.mode === 'live') catchUp(); renderAcct(); }
+  if (document.body.dataset.view === 'block') renderBlock();
   if (document.body.dataset.view === 'stamp') { showOfficial(); recheckPending(); }
-  $('tip').innerHTML = `<span class="h">#</span>${fmt(L.h)}`;
+  $('tip').innerHTML = `<a href="#block=${L.h}"><span class="h">#</span>${fmt(L.h)}</a>`;
   $('tip-meta').innerHTML = `<span class="chip"><i style="background:${colorOf(L.miner)}"></i>${nameLink(L.miner)}</span><span data-ago="${seenAt(L)}">${ago(now() - seenAt(L))}</span><span class="muted">${L.ntx} transaction${L.ntx === 1 ? '' : 's'}</span>`;
   let w = 0; for (let i = 1; i < day.win.length; i++) w += work(day.win[i].bits);
   const span = day.win[day.win.length - 1].ts - day.win[0].ts, gaps = day.win.slice(1).map((b, i) => Math.max(0, b.ts - day.win[i].ts));
@@ -1257,9 +1366,9 @@ function setFav(pct) {
 }
 
 function renderConc() {
-  const W = windowOf(S.win), [ta, tn] = W.ranked[0], pct = (100 * tn) / W.total;
+  const W = shareWindow(), [ta, tn] = W.ranked[0], pct = (100 * tn) / W.total;
   $('top-pct').textContent = `${pct.toFixed(1)}%`;
-  $('top-who').innerHTML = `${LABELS[ta] ? `<strong style="color:var(--ink);font-weight:600">${LABELS[ta].name}</strong>` : `Unlabeled address <span class="mono">${short(ta)}</span>`} found ${tn} of the last ${W.total} blocks (${S.win === DAY ? '24 hours' : '6 hours'}).`;
+  $('top-who').innerHTML = `${LABELS[ta] ? `<strong style="color:var(--ink);font-weight:600">${LABELS[ta].name}</strong>` : `Unlabeled address <span class="mono">${short(ta)}</span>`} found ${fmt(tn)} of ${W.upTo && S.win === 'all' ? 'all' : 'the last'} ${fmt(W.total)} blocks (${W.label}).`;
   const [cls, txt] = pct >= 50 ? ['danger', 'Majority risk'] : pct >= 40 ? ['danger', 'Approaching half'] : pct >= 25 ? ['caution', 'Concentrated'] : ['good', 'Healthy spread'];
   const f = $('conc-chip'); f.className = `flag ${cls}`; f.lastElementChild.textContent = txt;
   const stack = $('stack'), list = $('list'); stack.textContent = ''; list.textContent = '';
@@ -1268,14 +1377,14 @@ function renderConc() {
     shown += n;
     const s = document.createElement('span'); s.style.flex = `${n} 0 0`; s.style.background = colorOf(a); s.title = `${name(a)}: ${n} blocks`; stack.append(s);
     const l = LABELS[a], li = document.createElement('li');
-    li.innerHTML = `<span class="rk">${i + 1}</span><span class="sw" style="background:${colorOf(a)}"></span><span class="nm">${l ? `${nameLink(a)}<span class="tag pool">Pool</span>` : `${nameLink(a)}<span class="tag">Unlabeled</span>`}</span><span class="cnt">${n} blocks</span><span class="pct">${((100 * n) / W.total).toFixed(1)}%</span>`;
+    li.innerHTML = `<span class="rk">${i + 1}</span><span class="sw" style="background:${colorOf(a)}"></span><span class="nm">${l ? `${nameLink(a)}<span class="tag pool">Pool</span>` : `${nameLink(a)}<span class="tag">Unlabeled</span>`}</span><span class="cnt">${fmt(n)} blocks</span><span class="pct">${((100 * n) / W.total).toFixed(1)}%</span>`;
     list.append(li);
   });
   const rest = W.total - shown;
   if (rest > 0) {
     const s = document.createElement('span'); s.style.flex = `${rest} 0 0`; s.style.background = 'var(--rest)'; stack.append(s);
     const li = document.createElement('li');
-    li.innerHTML = `<span class="rk"></span><span class="sw" style="background:var(--rest)"></span><span class="nm">Everyone else<span class="tag">${W.ranked.length - TOP} miners</span></span><span class="cnt">${rest} blocks</span><span class="pct">${((100 * rest) / W.total).toFixed(1)}%</span>`;
+    li.innerHTML = `<span class="rk"></span><span class="sw" style="background:var(--rest)"></span><span class="nm">Everyone else<span class="tag">${fmt(W.miners - TOP)} miners</span></span><span class="cnt">${fmt(rest)} blocks</span><span class="pct">${((100 * rest) / W.total).toFixed(1)}%</span>`;
     list.append(li);
   }
 }
@@ -1288,7 +1397,7 @@ function renderStrip() {
     bar.style.background = colorOf(b[i].miner);
     if (b[i].h >= S.freshFrom) bar.className = 'new';
     bar.title = `#${fmt(b[i].h)} · waited ${mmss(gap)} · ${name(b[i].miner)} · ${b[i].ntx} transaction${b[i].ntx === 1 ? '' : 's'}`;
-    el.append(bar);
+    bar.dataset.h = b[i].h; el.append(bar);
   }
   const t = (x) => new Date(x.ts * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   $('ax-from').textContent = `#${fmt(b[1].h)} · ${t(b[1])}`; $('ax-to').textContent = `#${fmt(b[b.length - 1].h)} · ${t(b[b.length - 1])}`;
@@ -1299,7 +1408,7 @@ function renderRecent() {
   for (let i = b.length - 1; i >= b.length - 8; i--) {
     const x = b[i], gap = Math.max(0, x.ts - b[i - 1].ts), tr = document.createElement('tr');
     if (x.h >= S.freshFrom) tr.className = 'fresh';
-    tr.innerHTML = `<td class="blk">${fmt(x.h)}</td><td class="muted" data-ago="${seenAt(x)}">${ago(now() - seenAt(x))}</td><td class="r">${mmss(gap)}</td><td><span class="sw" style="background:${colorOf(x.miner)}"></span>${nameLink(x.miner)}</td><td class="r">${x.ntx}</td>`;
+    tr.innerHTML = `<td class="blk"><a href="#block=${x.h}">${fmt(x.h)}</a></td><td class="muted" data-ago="${seenAt(x)}">${ago(now() - seenAt(x))}</td><td class="r">${mmss(gap)}</td><td><span class="sw" style="background:${colorOf(x.miner)}"></span>${nameLink(x.miner)}</td><td class="r">${x.ntx}</td>`;
     tb.append(tr);
   }
 }
@@ -1314,6 +1423,7 @@ function renderStatus() {
   if (othersDown) items.push(['', `${othersDown} community helper${othersDown > 1 ? 's' : ''} down`]);
   const behindN = S.helpers.filter((h) => h.ok && last().h - h.height > BEHIND).length;
   if (behindN) items.push(['caution', `${behindN} helper${behindN > 1 ? 's' : ''} behind`]);
+  if (S.reorg && Date.now() / 1000 - S.reorg.at < 3600) items.push(['', `Two blocks raced at #${fmt(S.reorg.h)}, now resolved`]);
   if (!seedsDown && !othersDown && !behindN) items.push(['good', 'All helpers up']);
   const worst = items.some(([c]) => c === 'danger') ? 'danger' : items.some(([c]) => c === 'caution') ? 'caution' : 'good';
   $('status').className = `status ${worst}`;
@@ -1357,6 +1467,7 @@ function renderCalc() {
   $('c-val').textContent = hs && V ? `Estimated value ${fmtUsd(brc * V.btc * V.usd)} · ${satsLabel(brc * V.btc * 1e8)}` : '';
   $('c-solo').textContent = hs ? duration(TARGET / share) : '–';
   $('c-odds').textContent = hs ? `${Math.min(99.9, (1 - Math.exp(-blocks)) * 100).toFixed(blocks > 4.6 ? 1 : 0)}%` : '–';
+  renderCalcMore();
   const p = PRESETS.find((x) => x.hs === hs);
   $('c-note').textContent = `Against ${rate(net, true)} of network hashrate over the last 24 hours. Averages only: solo mining is a lottery, and a pool smooths it into a daily share.${p ? ` Preset from the ${p.src}.` : ''}`;
   for (const b of $('presets').children) b.setAttribute('aria-pressed', String(Number(b.dataset.hs) === hs));
@@ -1455,15 +1566,16 @@ function drawHistory() {
     const lo = 2, hi = 6.5; y = (v) => yb - ((yb - yt) * (Math.log10(Math.max(v, 100)) - lo)) / (hi - lo); val = (d) => d.hr;
     ticks = [[1e2, '100'], [1e3, '1k'], [1e4, '10k'], [1e5, '100k'], [1e6, '1M']];
   } else {
-    svg.setAttribute('aria-label', 'Number of addresses that found a block, per day');
-    const max = Math.ceil(Math.max(...DAYS.map((d) => d.miners)) / 50) * 50; y = (v) => yb - ((yb - yt) * v) / max; val = (d) => d.miners;
+    const [key, say] = { tx: ['tx', 'Payments per day'], holders: ['holders', 'Addresses holding BRC at the end of each day'], active: ['active', 'Addresses that mined, sent or received, per day'] }[S.hist] || ['miners', 'Number of addresses that found a block, per day'];
+    svg.setAttribute('aria-label', say); val = (d) => d[key] || 0;
+    const max = niceStep(Math.max(1, ...DAYS.map(val))) * 4; y = (v) => yb - ((yb - yt) * Math.min(v, max)) / max;
     ticks = [0, .25, .5, .75, 1].map((f) => [max * f, fmt(max * f)]);
   }
   for (const [v, s] of ticks) { el('line', { x1: pad.l, x2: Wd - pad.r, y1: y(v), y2: y(v), stroke: 'var(--hairline)' }); text(s, { x: pad.l - 8, y: y(v) + 3.5, 'text-anchor': 'end' }); }
   const pts = DAYS.map((d, i) => (val(d) > 0 ? [x(i), y(val(d))] : null));
-  if (S.hist === 'miners') {
+  if (['miners', 'tx', 'active'].includes(S.hist)) {
     const bw = Math.max(1, iw / DAYS.length - 1.2);
-    DAYS.forEach((d, i) => el('rect', { x: x(i) - bw / 2, y: y(d.miners), width: bw, height: yb - y(d.miners), rx: Math.min(1.5, bw / 2), fill: 'var(--brand)', 'fill-opacity': i < launch ? 0.3 : 0.85 }));
+    DAYS.forEach((d, i) => el('rect', { x: x(i) - bw / 2, y: y(val(d)), width: bw, height: yb - y(val(d)), rx: Math.min(1.5, bw / 2), fill: 'var(--brand)', 'fill-opacity': i < launch ? 0.3 : 0.85 }));
   } else {
     const segs = S.hist === 'hr' ? [[0, sand], [sand, DAYS.length]] : [[0, DAYS.length]];
     for (const [a, b] of segs) {
@@ -1496,7 +1608,7 @@ function drawHistory() {
     cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('stroke-opacity', 0.2);
     if (val(d) > 0) { dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(val(d))); dot.setAttribute('opacity', 1); } else dot.setAttribute('opacity', 0);
     tip.innerHTML = `<b>${new Date(d.d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</b>`
-      + `<div><span>Largest miner</span><span style="${d.top >= 50 ? 'color:var(--danger)' : ''}">${d.top.toFixed(1)}%</span></div><div><span>Hashrate</span><span>${d.hr > 0 ? rate(d.hr, true) : '–'}</span></div><div><span>Miners</span><span>${d.miners}</span></div><div><span>Blocks</span><span>${fmt(d.blocks)}</span></div><div><span>Transactions</span><span>${fmt(d.tx)}</span></div>`;
+      + `<div><span>Largest miner</span><span style="${d.top >= 50 ? 'color:var(--danger)' : ''}">${d.top.toFixed(1)}%</span></div><div><span>Hashrate</span><span>${d.hr > 0 ? rate(d.hr, true) : '–'}</span></div><div><span>Miners</span><span>${d.miners}</span></div><div><span>Payments</span><span>${fmt(d.tx)}</span></div>${d.holders != null ? `<div><span>Holders</span><span>${fmt(d.holders)}</span></div><div><span>Active</span><span>${fmt(d.active)}</span></div>` : ''}<div><span>Blocks</span><span>${fmt(d.blocks)}</span></div><div><span>Transactions</span><span>${fmt(d.tx)}</span></div>`;
     tip.hidden = false;
     const hx = (x(i) / Wd) * r.width, tw = tip.offsetWidth;
     tip.style.left = `${hx + 14 + tw > r.width ? hx - tw - 14 : hx + 14}px`; tip.style.top = `${yt}px`;
@@ -1510,7 +1622,8 @@ function drawHistory() {
   $('hist-sub').textContent = `Since the public launch, one address found more than half of a day's blocks on ${peaks.length} days, peaking at ${worst.top.toFixed(1)}% on ${wd}. From the full chain archive, through block ${fmt(SNAP.history.archivedHeight)}.`;
 })();
 for (const b of document.querySelectorAll('[data-h]')) b.addEventListener('click', () => { S.hist = b.dataset.h; for (const o of document.querySelectorAll('[data-h]')) o.setAttribute('aria-pressed', String(o === b)); drawHistory(); });
-for (const [id, sec] of [['w24', DAY], ['w6', 6 * HOUR]]) $(id).addEventListener('click', () => { S.win = sec; $('w24').setAttribute('aria-pressed', String(sec === DAY)); $('w6').setAttribute('aria-pressed', String(sec !== DAY)); render(); });
+const WINS = [['w24', DAY], ['w6', 6 * HOUR], ['w7d', '7'], ['w30d', '30'], ['wall', 'all']];
+for (const [id, sec] of WINS) $(id).addEventListener('click', () => { S.win = sec; for (const [o, v] of WINS) $(o).setAttribute('aria-pressed', String(v === sec)); render(); });
 $('presets').innerHTML = PRESETS.map((p) => `<button type="button" data-hs="${p.hs}">${p.label} · ${fmt(p.hs)}</button>`).join('');
 $('presets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('calc-hs').value = fmt(Number(b.dataset.hs)); renderCalc(); });
 $('calc-hs').addEventListener('input', renderCalc);
@@ -1772,7 +1885,7 @@ function renderAcct() {
       + `<p class="muted" style="margin-top:8px">of blocks in the last 24 hours: ${mine.length} of ${day.total}${mine.length ? `, about ${brc(BigInt(Math.round(share * 576 * 50 * 1e8)), false)} BRC a day at this pace` : ''}. Last block found ${lastB ? ago(now() - seenAt(lastB)) : `at #${fmt(a.lm)}`}.</p>`
       + `<div class="days" role="img" aria-label="Blocks found per day, last 30 days">${a.d.map((n, i) => `<i class="${n ? '' : 'z'}" style="height:${n ? Math.max(4, (100 * n) / mx) : 3}%" title="${new Date(Date.parse(M.d0 + 'T00:00:00Z') + i * DAY * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}: ${n} block${n === 1 ? '' : 's'}"></i>`).join('')}</div>`
       + `<div class="axis"><span>30 days ago</span><span>Today</span></div>`
-      + (found.length ? `<ul class="mini-list">${found.map((b) => `<li><span>Block #${fmt(b.h)} · ${ago(now() - seenAt(b))}</span><span>+${brc(rewardWei(b.h), false)} BRC</span></li>`).join('')}</ul>` : '');
+      + (found.length ? `<ul class="mini-list">${found.map((b) => `<li><span><a href="#block=${b.h}">Block #${fmt(b.h)}</a> · ${ago(now() - seenAt(b))}</span><span>+${brc(rewardWei(b.h), false)} BRC</span></li>`).join('')}</ul>` : '');
   }
   // payers
   const payers = a.p.slice().sort((x, y) => (y[1] > x[1] ? 1 : y[1] < x[1] ? -1 : 0)).slice(0, 5);
@@ -1781,13 +1894,16 @@ function renderAcct() {
   renderBalance();
   // activity
   const what = { in: 'Received', out: 'Sent', lock: 'Locked in a script', redeem: 'Script payout', mined: 'Found a block' };
-  const rows = a.r.slice(0, 40);
+  renderSave(); renderPending();
+  const F = M.filter || 'all', pick = a.r.filter(([, , k]) => F === 'all' || (F === 'in' ? k === 'in' || k === 'redeem' : F === 'out' ? k === 'out' || k === 'lock' : k === F));
+  const rows = pick.slice(0, M.more ? pick.length : 15);
+  $('aa-more').hidden = rows.length >= pick.length;
   $('aa-rows').innerHTML = rows.length ? rows.map(([h, t, k, c, w, fe]) => {
     const sign = k === 'in' || k === 'redeem' || k === 'mined' ? '+' : '−', cls = sign === '+' ? 'amt-in' : 'amt-out';
-    return `<tr class="${a.fresh && h > M.started && performance.now() - a.fresh < 3000 ? 'fresh' : ''}"><td class="muted">${when(t)}</td><td>${fmt(h)}</td><td>${what[k]}</td><td>${c ? nameLink(c) : '–'}</td><td class="r"><span class="${cls}">${sign}${brc(w, false)}</span>${fe > 0n ? `<small>fee ${brc(fe, false)}</small>` : ''}</td></tr>`;
+    return `<tr class="${a.fresh && h > M.started && performance.now() - a.fresh < 3000 ? 'fresh' : ''}"><td class="muted">${when(t)}</td><td><a href="#block=${h}">${fmt(h)}</a></td><td>${what[k]}</td><td>${c ? nameLink(c) : '–'}</td><td class="r"><span class="${cls}">${sign}${brc(w, false)}</span>${fe > 0n ? `<small>fee ${brc(fe, false)}</small>` : ''}</td></tr>`;
   }).join('') : '<tr><td colspan="5" class="muted">Nothing yet.</td></tr>';
   const total = a.ni + a.no + a.m;
-  $('aa-note').textContent = total > rows.length ? `Showing the latest ${rows.length} of ${fmt(total)}.` : '';
+  $('aa-note').textContent = total > a.r.length ? `Pulse keeps the latest ${fmt(a.r.length)} of ${fmt(total)} entries here. The daily spreadsheet above covers everything.` : '';
 }
 /* Balance over time: sums of the hourly flows over rolling periods, and the balance walked back from now. */
 const PERIODS = [[1, 'Last 24 hours'], [7, '7 days'], [30, '30 days'], [365, 'Year']];
@@ -1846,6 +1962,9 @@ function route() {
     setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial();
     $('stamp-receipt').value = t; checkAny(); return;
   }
+  const bm = location.hash.match(/^#block=(\d{1,9})$/);
+  if (bm && Number(bm[1]) > 0) { setView('block'); M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bm[1])); return; }
+  BV.tok++;
   if (location.hash === '#stamp') { setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial(); return; }
   const m = location.hash.match(/^#my(?:=([0-9a-fA-F]{64}))?$/);
   if (!m) {
@@ -1853,7 +1972,7 @@ function route() {
     const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView();
     return;
   }
-  setView('my'); scrollTo(0, 0); renderTry();
+  setView('my'); scrollTo(0, 0); renderTry(); renderBook(); M.more = false; $('a-savebox').hidden = true;
   const addr = (m[1] || store.get() || '').toLowerCase();
   if (addr) show(addr, M.pasted === addr); else { $('acct').hidden = true; M.addr = null; setTimeout(() => $('addr-in').focus(), 50); }
 }
@@ -1867,6 +1986,7 @@ $('lookup').addEventListener('submit', (e) => {
   M.pasted = v;
   if (location.hash === `#my=${v}`) show(v, true); else location.hash = `my=${v}`;
 });
+$('strip').addEventListener('click', (e) => { const h = e.target.dataset.h; if (h) location.hash = `block=${h}`; });
 $('try').addEventListener('click', (e) => { const b = e.target.closest('button[data-a]'); if (b) { M.pasted = null; location.hash = `my=${b.dataset.a}`; } });
 $('forget').addEventListener('click', () => { store.set(null); $('remembered').hidden = true; });
 $('a-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(M.addr); $('a-copy').textContent = 'Copied'; setTimeout(() => ($('a-copy').textContent = 'Copy address'), 1500); } catch {} });
@@ -2509,7 +2629,7 @@ async function goLive(before) {
       const t = await get(S.source, '/tip'), have = last().h;
       if (!Number.isSafeInteger(t.height) || t.height > have + 5000) throw new Error('implausible tip');
       if (t.height < have - 2) throw new Error('helper behind');
-      if (t.height > have) { const at = Date.now() / 1000; S.freshFrom = have + 1; merge(await range(S.source, Math.max(have - 3, t.height - 899), t.height)); for (const b of S.blocks) if (b.h > have && !S.seen[b.h]) S.seen[b.h] = at; render(); }
+      if (t.height > have) { const at = Date.now() / 1000; S.freshFrom = have + 1; const raws = await rawRange(S.source, Math.max(have - 3, t.height - 899), t.height), nb = raws.map(decode), old = nb.find((x) => { const w = S.blocks.find((b) => b.h === x.h); return w && (w.miner !== x.miner || w.ts !== x.ts); }); if (old) S.reorg = { h: old.h, at }; merge(nb); setTimeout(() => onNewBlocks(raws.filter((x) => parseInt(x.slice(0, 8), 16) > have)), 0); for (const b of S.blocks) if (b.h > have && !S.seen[b.h]) S.seen[b.h] = at; render(); }
       if (n % 10 === 0) { const q = await probe(); try { S.peers = (await get(S.source, '/stats')).peerCount; } catch {} choose(q); }
     } catch { choose(await probe()); }
   }, 6000);
@@ -2929,7 +3049,9 @@ function gvShow() {
   gvSteps(); gvRules(); gvEnterState(); gvHow(); gvWall(); gvPool(); gvLoadLists();
 }
 if (GIVE) {
-  $('give-link').hidden = false; $('give-cta').hidden = false;
+  // Once the prize is paid the giveaway is news, not an invitation: it moves from the top of the page to the BRC Works tiles.
+  $('give-link').hidden = gvPaid(); $('give-cta').hidden = gvPaid();
+  if (gvPaid()) for (const t of document.querySelectorAll('.give-tile span')) t.textContent = 'It\'s over: see who won, and check the draw yourself.';
   for (const t of document.querySelectorAll('.give-tile')) t.hidden = false;
   LABELS[GIVE.mailbox] = { name: 'BRC Works giveaway mailbox', official: true };
   LABELS[GIVE.pool] = { name: 'BRC Works prize pool', official: true };
@@ -2974,6 +3096,7 @@ function startReplay() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) retry(); });
 }
 
+/*__MORE__*/
 render(); drawHistory(); S.valReady = true; S.valTip = last().h; drawValue(); ringFrame(); setInterval(ringFrame, 100); route();
 setInterval(() => { if (S.mode === 'live') tick(); }, 1000);
 let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { drawHistory(); drawValue(); drawTrace(); if (M.addr && M.acc) drawBalance(M.per); }, 120); }).observe(document.body);

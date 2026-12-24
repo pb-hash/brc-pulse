@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 _site/
 /btc.json
+build-test/

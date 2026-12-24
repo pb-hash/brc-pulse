@@ -14,6 +14,7 @@ no third-party requests.
 
     python3 build.py history.json --preview out.html --accounts site/a   # preview variant (no CSP, Google fonts,
                                                                         # a few sample My BRC addresses embedded)
+    python3 build.py history.json --tops _site/a/top.json   # with holders, leaderboard and records built in
     python3 build.py history.json --site _site          # the published site: page, preview image (My BRC index
                                                         # files are written into _site/a by tools/accounts.py)
 """
@@ -134,8 +135,13 @@ def main():
     give_path = opt('--giveaway') or os.path.join(HERE, 'giveaway', 'config.json')
     give = json.load(open(give_path)) if os.path.exists(give_path) else None
     btc = load_btc(opt('--btc'))
+    opt_tops = opt('--tops')
     hist = json.load(open(args[0] if args else 'history.json'))
     snap, probes = snapshot(hist)
+    # Holders, leaderboard and records (tools/accounts.py runs first in the hourly build). Without them the page fetches its own.
+    tops_path = opt_tops or (os.path.join(site, 'a', 'top.json') if site else None)
+    if tops_path and os.path.exists(tops_path):
+        snap['tops'] = json.load(open(tops_path))
     tpl = open(os.path.join(HERE, 'src', 'template.html')).read()
     # drand checking and the giveaway code, built from BRC Post's src/drand-core.js and src/giveaway-core.js
     # (see vendor/README.txt).
@@ -144,6 +150,10 @@ def main():
     i18n = open(os.path.join(HERE, 'src', 'i18n.js')).read().replace('export function createI18n', 'function createI18n')
     zh = json.dumps(json.load(open(os.path.join(HERE, 'src', 'zh.json'))), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     tpl = tpl.replace('/*__I18N__*/', i18n + '\nconst BRCI18n = createI18n({ dict: ' + zh + ' });')
+    # Search, block pages, waiting payments, saved addresses, alerts and the chain check: src/more.js and src/more.css.
+    # The QR code maker is qrcode-generator (MIT), see vendor/README.txt.
+    tpl = tpl.replace('/*__MORE__*/', open(os.path.join(HERE, 'src', 'more.js')).read()).replace('/*__MORECSS__*/', open(os.path.join(HERE, 'src', 'more.css')).read())
+    tpl = tpl.replace('/*__QR__*/', open(os.path.join(HERE, 'vendor', 'qrcode.js')).read().strip())
     tpl = tpl.replace('/*__DRAND__*/', kit + '\nvar BRCDrand = BRCKit.drand, BRCGiveaway = BRCKit.giveaway, BRCChain = BRCKit.chain;')
     # Version (VERSION file) and a build code from the page's code alone, so it changes
     # whenever the code does and never because of the hourly data.

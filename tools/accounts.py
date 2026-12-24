@@ -13,6 +13,10 @@ Amounts are integers in wei (1 BRC = 1e8 wei).
 Also keeps each address's flows hour by hour for its whole history (mined, received, sent including fees),
 so the page can show what changed over the last day, week, month or year and draw the balance over time.
 
+Also writes top.json for the "Who holds BRC", leaderboard, records and history cards: the 100 largest
+balances, how many addresses hold how much, blocks found per address over 7 days, 30 days and all time,
+chain records since the public launch, and holders and active addresses per day.
+
 Writes one JSON file per address prefix (first 3 hex characters, 4,096 shards), so the page downloads
 only the shard for the address it is asked about. Every record carries its balance and nonce at the
 archived height; the page then applies newer blocks itself from the live helper servers.
@@ -26,6 +30,9 @@ DEAD = '000000000000000000000000000000000000000000000000000000000000dead'
 PREFIX = 3
 RECENT = 60          # most recent activity rows kept per address
 DAYS = 30            # daily mined history kept per address
+TOP = 100            # largest balances and busiest miners listed in top.json
+LAUNCH = 1780531200  # Jun 4, 2026 00:00 UTC, the public launch: records start here
+BANDS = [0, 1, 10, 50, 100, 1000, 10000, 100000]   # balance bands, in BRC
 
 
 def reward(height):
@@ -77,6 +84,15 @@ def main():
     height = ts = 0
     supply = 0
     base_hour = None
+    held = 0                                  # addresses with a balance above zero, right now
+    by_day = {}                               # day -> [holders at the end of the day, addresses active that day]
+    active, cur_day = set(), None
+    found = []                                # (time, miner) of every block, for the leaderboard windows
+    records = dict(wait=None, tx=None, move=None, streak=None)
+    prev_ts, run = None, [None, 0, 0]         # run: miner, length, first height of the current streak
+
+    def best(k, v, *row):
+        if records[k] is None or v > records[k][0]: records[k] = [v, *row]
 
     def touch(addr, h):
         a = A[addr]
@@ -92,10 +108,20 @@ def main():
             if h != height + 1 and not (h == 1 and height == 0):
                 raise SystemExit(f'archive gap before block {h}')
             height, ts = h, t
+            d = datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%d')
+            # Miners set block times, so a block can be stamped a little before the day rolled over: days only move forward.
+            if cur_day is None or d > cur_day:
+                active, cur_day = set(), d
             fees = 0
+            before = {}
+            def note(addr):
+                if addr not in before: before[addr] = A[addr]['bal'] if addr in A else 0
             for kind, x, raw in parse_txs(b, n, 152):
                 fees += x['fee']
                 if kind in 'tl':
+                    note(x['frm'])
+                    if kind == 't': note(x['to'])
+                    if t >= LAUNCH and kind == 't': best('move', x['amount'], h, t, x['frm'], x['to'])
                     s = touch(x['frm'], h)
                     if s['nonce'] != x['nonce']:
                         raise SystemExit(f'nonce mismatch at {h} for {x["frm"]}')
@@ -117,11 +143,13 @@ def main():
                 else:
                     amount = locks.pop(x['lock'])
                     pay = amount - x['fee']
+                    note(x['to'])
                     r = touch(x['to'], h)
                     if pay > 0:
                         r['bal'] += pay; r['inWei'] += pay; r['nIn'] += 1
                         r['hours'][t // 3600][1] += pay
                     r['recent'].append([h, t, 'redeem', '', pay, 0])
+            note(miner)
             m = touch(miner, h)
             got = reward(h) + fees
             supply += reward(h)
@@ -132,6 +160,18 @@ def main():
             m['lastMined'] = h
             m['recent'].append([h, t, 'mined', '', got, 0])
             m['days'][datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%d')] += 1
+            for addr, was in before.items():
+                held += (A[addr]['bal'] > 0) - (was > 0)
+                active.add(addr)
+            by_day[cur_day] = [held, len(active)]
+            found.append((t, miner))
+            if run[0] == miner: run[1] += 1
+            else: run = [miner, 1, h]
+            if t >= LAUNCH:
+                if prev_ts is not None: best('wait', t - prev_ts, h, t, miner)
+                if n: best('tx', n, h, t, miner)
+                best('streak', run[1], run[2], t, miner)
+            prev_ts = t
 
     total = sum(a['bal'] for a in A.values()) + sum(locks.values())
     if total != supply:
@@ -142,6 +182,8 @@ def main():
     ranked = sorted((a['bal'], k) for k, a in A.items())
     rank = {k: len(ranked) - i for i, (_, k) in enumerate(ranked)}
     holders = sum(1 for a in A.values() if a['bal'] > 0)
+    if holders != held:
+        raise SystemExit(f'holder count check failed: {held} counted block by block, {holders} at the end')
     shards = collections.defaultdict(dict)
     for k, a in A.items():
         rec = dict(b=str(a['bal']), n=a['nonce'], m=a['mined'], mw=str(a['minedWei']), iw=str(a['inWei']), ow=str(a['outWei']),
@@ -162,6 +204,21 @@ def main():
     meta = dict(h=height, t=ts, days=span, holders=holders, addresses=len(A),
                 supply=str(supply), locked=str(sum(locks.values())), prefix=PREFIX)
     open(os.path.join(out, 'meta.json'), 'w').write(json.dumps(meta, separators=(',', ':')))
+    bands = [[lo, 0, 0] for lo in BANDS]
+    for a in A.values():
+        if a['bal'] > 0:
+            b = next(b for b in reversed(bands) if a['bal'] >= b[0] * COIN)
+            b[1] += 1; b[2] += a['bal']
+    def board(days):
+        c = collections.Counter(m for t, m in found if days is None or t > ts - days * 86400)
+        return dict(total=sum(c.values()), miners=len(c), top=[[m, n] for m, n in c.most_common(25)])
+    top = dict(h=height, t=ts, hd=holders, supply=str(supply), locked=str(sum(locks.values())),
+               top=[[k, str(b), A[k]['mined']] for b, k in reversed(ranked[-TOP:]) if b > 0],
+               bands=[[lo, n, str(w)] for lo, n, w in bands],
+               miners={'7': board(7), '30': board(30), 'all': board(None)},
+               rec={k: ([str(v[0])] + v[1:] if k == 'move' else v) for k, v in records.items() if v},
+               days=[[d, *v] for d, v in sorted(by_day.items())])
+    open(os.path.join(out, 'top.json'), 'w').write(json.dumps(top, separators=(',', ':')))
     print('height', height, 'addresses', len(A), 'holders', meta['holders'], 'shards', len(shards), 'bytes', size,
           'largest shard', max(len(json.dumps(dict(a=r))) for r in shards.values()), 'supply check ok')
 

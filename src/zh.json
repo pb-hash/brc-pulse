@@ -478,7 +478,7 @@
 "Use this corrected receipt from now on:": "从现在起请使用这张修正后的回执：",
 "Wait": "等待",
 "Waiting for the first block after the draw round, to check the release address fixed only one list. Try again in a few minutes.": "正在等待开奖轮次之后的第一个区块，以确认发布地址只固定了一份名单。请过几分钟再试。",
-"What": "内容",
+"What": "类型",
 "What changed, counting blocks found, coins received and coins sent (fees included). Pick a period.": "变化情况，包括找到的区块、收到的币和发出的币（含手续费）。选择一个时间段。",
 "What to check": "要检查什么",
 "What your hardware can expect at today's network hashrate. Your hashrate shows on the Mine tab of the BrowserCoin app.": "按当前的全网算力，你的硬件大概能获得多少。你的算力显示在 BrowserCoin 应用的「Mine」标签页上。",
@@ -627,788 +627,401 @@
 "{0} There was nothing to claim, and anyone can see the payment on the chain.": "{0} 无需领取，任何人都可以在链上看到这笔付款。",
 "No need to trust anyone.": "无需相信任何人。",
 "This page is rerunning the draw to confirm it…": "本页正在重新开奖以确认……",
-"This page's own rerun of the draw picked a different address.": "本页自己重新开奖选出的是另一个地址。"
+"This page's own rerun of the draw picked a different address.": "本页自己重新开奖选出的是另一个地址。",
+"Play a sound too": "同时播放声音",
+"About 576 a day.": "每天约 576 个。",
+"Any block is found": "找到任何一个区块",
+"The usual wait is 2:30.": "通常等待 2:30。",
+"No block arrives for 20 minutes": "20 分钟没有新区块",
+"Over 24 hours. That miner could rewrite recent history.": "按 24 小时计算。这样的矿工有能力改写最近的历史。",
+"One miner passes half of all blocks": "一个矿工找到的区块超过一半",
+"I find a block, or coins arrive or leave": "我找到区块，或有币转入、转出",
+"Tell me when…": "出现以下情况时提醒我…",
+"Save the picture": "保存图片",
+"This is only the address, which is safe to share. Check that the characters match before sending a large amount.": "这里只有地址，可以放心分享。大额转账前请核对每个字符。",
+"Receive BRC here": "用这个地址收 BRC",
+"It's over: see who won, and check the draw yourself.": "活动已结束：看看谁中奖了，也可以自己核对抽取结果。",
+"Loading…": "加载中…",
+"The chain's extremes since the public launch on June 4.": "6 月 4 日公开上线以来链上的极值。",
+"Records": "纪录",
+"How many addresses hold how much": "持有不同数量的地址各有多少",
+"Largest 50 hold": "前 50 名持有",
+"Largest 10 hold": "前 10 名持有",
+"Addresses with BRC": "持有 BRC 的地址",
+"Every address and its balance, worked out from the whole chain.": "根据整条链算出的每个地址及其余额。",
+"Who holds BRC": "谁持有 BRC",
+"Download the daily numbers": "下载每日数据",
+"Active": "活跃地址",
+"Holders": "持有者",
+"Payments": "付款",
+"Block number": "区块号",
+"The block number your app shows": "你的应用显示的区块号",
+"Block ID (optional)": "区块 ID（可选）",
+"The block's ID, optional": "区块的 ID，可选",
+"Compare": "比较",
+"Type the block number your BrowserCoin app shows. Add the block's ID, from the app's Explorer, to be sure it is on the same chain.": "输入你的 BrowserCoin 应用显示的区块号。再加上应用 Explorer 里的区块 ID，就能确认它在同一条链上。",
+"Is my app in sync?": "我的应用同步了吗？",
+"At today's network hashrate, which changes all the time. Your numbers stay on this device.": "按今天的全网算力计算，它一直在变。你填的数字只留在这台设备上。",
+"Time to reach your goal": "达到目标需要",
+"Power bill": "电费",
+"Power used": "耗电量",
+"Its estimated value": "估算价值",
+"You earn, on average": "平均收入",
+"Price per kWh, $": "每度电价格（美元）",
+"Power use, watts": "功耗（瓦）",
+"Goal, BRC": "目标（BRC）",
+"Pool fee, %": "矿池费用（%）",
+"Month": "月",
+"Week": "周",
+"Day": "天",
+"Longer view, a goal, and the power bill": "更长周期、目标和电费",
+"Shown once Pulse is live.": "Pulse 实时连接后显示。",
+"To": "收款方",
+"From": "付款方",
+"Recent blocks without payments": "最近没有付款的区块",
+"Adding up to": "合计",
+"Waiting now": "正在等待",
+"Sent, but not in a block yet. The highest fee is first in line.": "已发送，但还没进入区块。手续费最高的排在最前。",
+"Payments waiting": "等待中的付款",
+"All": "全部",
+"30 d": "30 天",
+"7 d": "7 天",
+"Download as a spreadsheet": "下载为表格",
+"Show more": "显示更多",
+"Show": "显示",
+"Download every day as a spreadsheet": "把每天的数据下载为表格",
+"Remove from list": "从列表移除",
+"Save": "保存",
+"Rename": "改名",
+"QR code": "二维码",
+"QR code of the address": "地址二维码",
+"A name, like Desktop miner": "起个名字，例如“台式矿机”",
+"A name for this address": "这个地址的名字",
+"Kept on this device only.": "只保存在这台设备上。",
+"Change the name you gave it": "修改你起的名字",
+"← Back to the dashboard": "← 返回主页",
+"Do others agree?": "其他服务器一致吗？",
+"Copy link": "复制链接",
+"Couldn't copy": "无法复制",
+"Later →": "后一个 →",
+"← Earlier": "← 前一个",
+"Your saved addresses": "你保存的地址",
+"Saved address": "已保存的地址",
+"All together": "合计",
+"Adding up…": "正在合计…",
+"Compare it with the network": "和网络比较一下",
+"Search": "搜索",
+"Block number, address or name": "区块号、地址或名字",
+"Search for a block, an address or a name": "搜索区块、地址或名字",
+"Matches": "匹配结果",
+"Theme: same as your device": "主题：跟随设备",
+"Theme: light": "主题：浅色",
+"Theme: dark": "主题：深色",
+"Theme": "主题",
+"Alerts": "提醒",
+"Alerts are on": "提醒已开启",
+"Longest wait for a block": "等待区块最久",
+"Most blocks in a row by one miner": "同一矿工连续找到的区块最多",
+"Most payments in one block": "单个区块付款最多",
+"Largest payment (a burn)": "最大一笔付款（销毁）",
+"Largest payment": "最大一笔付款",
+"Busiest day": "付款最多的一天",
+"Highest daily hashrate": "单日最高算力",
+"from": "从",
+"Nobody can spend it": "没有人能动用",
+"Show 10": "显示 10 个",
+"Show 5": "显示 5 个",
+"Nothing is waiting. Every payment is in a block.": "没有等待中的付款。所有付款都已进入区块。",
+"Most recent blocks were mined without any payments in them, so a payment can wait several blocks. It is not lost.": "最近大多数区块里都没有装入付款，所以一笔付款可能要等几个区块。它没有丢。",
+"A payment is safe once it is in a block and a few more blocks follow it.": "付款进入区块、后面再跟上几个区块，就安全了。",
+"Reading the block…": "正在读取区块…",
+"Asking the other helper servers…": "正在询问其他辅助服务器…",
+"Settled": "已确定",
+"Settling": "确认中",
+"Just found": "刚找到",
+"Found by": "找到者",
+"Earned by the miner": "矿工所得",
+"Fees": "手续费",
+"Wait since the block before": "距上一个区块",
+"Blocks on top of it": "后续区块数",
+"Hashes it took, on average": "平均所需哈希次数",
+"Size": "大小",
+"Block ID": "区块 ID",
+"Block before": "上一个区块",
+"In the order the miner put them.": "按矿工放入的顺序。",
+"No payments in this block": "这个区块没有付款",
+"The miner still earns the block reward. Payments that were waiting stay in line for the next block.": "矿工照样获得区块奖励。等待中的付款继续排队等下一个区块。",
+"Payment": "付款",
+"Script lock": "脚本锁定",
+"Script": "脚本",
+"Only one server could be asked": "只问到一台服务器",
+"Careful: another helper server has a different block here. The chain may be split at this point.": "注意：另一台辅助服务器在这里的区块不同。链可能在这里分叉了。",
+"Couldn't reach a helper server. Check your connection and try again.": "无法连接辅助服务器。请检查网络后重试。",
+"Keep this address in your list, on this device only": "把这个地址存进列表，只在这台设备上",
+"Waiting for a block": "等待进入区块",
+"Not in the balance yet. It counts once a miner puts it in a block.": "还没计入余额。矿工把它放进区块后才算。",
+"a script": "脚本",
+"Sending to": "正在转给",
+"Coming from": "正在转入，来自",
+"That's a wallet file or backup, which holds a secret key. Don't paste it anywhere. Pulse only needs an address or a block number.": "这是钱包文件或备份，里面有私钥。不要粘贴到任何地方。Pulse 只需要地址或区块号。",
+"Several addresses match. Pick one from the list.": "有多个地址匹配。请从列表中选一个。",
+"Nothing matches. Try a block number, a whole address (64 characters), or the start of a busy miner's address.": "没有匹配结果。试试区块号、完整地址（64 个字符），或活跃矿工地址的开头。",
+"Couldn't load the list of holders. Pulse will try again by itself.": "无法加载持有者列表。Pulse 会自动重试。",
+"Your list is full: 50 addresses. Remove one first.": "列表已满：50 个地址。请先移除一个。",
+"This browser doesn't let the page remember things, so the name lasts only until you close it.": "这个浏览器不允许网页保存内容，所以名字只保留到你关闭页面为止。",
+"Alerts reach you while Pulse is open in a tab, even in the background.": "只要 Pulse 开在某个标签页里，即使在后台也能提醒你。",
+"Your browser blocks notifications from this page, so alerts show only on the page itself. You can allow them in the browser's site settings.": "浏览器屏蔽了这个网页的通知，所以提醒只显示在页面上。你可以在浏览器的网站设置里允许通知。",
+"This browser can't show notifications from a page, so alerts show on the page itself.": "这个浏览器不能显示网页通知，所以提醒显示在页面上。",
+"Your browser will ask whether Pulse may show notifications.": "浏览器会询问是否允许 Pulse 显示通知。",
+"Watches your saved addresses, right here in your browser.": "在你的浏览器里关注你保存的地址。",
+"Look up an address in My BRC and save it first, so Pulse knows what to watch.": "请先在 My BRC 查询并保存一个地址，Pulse 才知道要关注什么。",
+"Coins arrived": "有币到账",
+"Coins sent": "有币转出",
+"One miner has passed half": "一个矿工已超过一半",
+"No new block for 20 minutes": "20 分钟没有新区块",
+"Type the block number your BrowserCoin app shows.": "请输入你的 BrowserCoin 应用显示的区块号。",
+"A block ID is 64 characters, 0–9 and a–f. You can also leave it empty.": "区块 ID 是 64 个字符，由 0–9 和 a–f 组成。也可以留空。",
+"Pulse isn't connected right now, so it can't compare. Try again when it says Live.": "Pulse 现在没有连接，无法比较。等显示“实时”后再试。",
+"Couldn't read that block just now. Try again in a moment.": "暂时读不到那个区块。请稍后再试。",
+"Payments per day": "每日付款数",
+"Balance over the selected period": "所选时间段内的余额"
 },
 "p": [
-[
-"Likely between %N1 and %N2 sats. What these coins cost to make, compared with Bitcoin: not a price.",
-"大约在 %N1 到 %N2 聪之间。这是这些币的生产成本与比特币相比的估算，不是价格。"
-],
-[
-"Likely between $%N1 and $%N2. What these coins cost to make, compared with Bitcoin: not a price.",
-"大约在 $%N1 到 $%N2 之间。这是这些币的生产成本与比特币相比的估算，不是价格。"
-],
-[
-"%N1 sats",
-"%N1 聪"
-],
-[
-"≈ %N1 sats",
-"≈ %N1 聪"
-],
-[
-"%N1 sats · %R2",
-"%N1 聪 · %R2"
-],
-[
-"%R1 · %N2 BTC",
-"%R1 · %N2 BTC"
-],
-[
-"Likely between %N1 and %N2 sats",
-"大约在 %N1 到 %N2 聪之间"
-],
-[
-"Likely between %R1 and %R2",
-"大约在 %R1 到 %R2 之间"
-],
-[
-"Estimated value %R1 · %N2 sats",
-"估算价值 %R1 · %N2 聪"
-],
-[
-"Every block's difficulty says how much work it took to find. Over the last 24 hours, one new BRC took about %N1 hashes.",
-"每个区块的难度说明了找到它需要多少工作量。过去 24 小时里，每产出一枚新的 BRC 平均需要约 %N1 次哈希。"
-],
-[
-"A Sandglass hash uses about 0.05 joules on today's mining hardware: about 0.03 on server processors, up to 0.10 on graphics cards (from the Sandglass benchmarks). So one BRC takes about %N1 watt-hours, about %N2 phone charges.",
-"在如今的挖矿硬件上，一次 Sandglass 哈希约耗电 0.05 焦耳：服务器处理器约 0.03，显卡最高约 0.10（数据来自 Sandglass 基准测试）。所以一枚 BRC 约需 %N1 瓦时，相当于给手机充电约 %N2 次。"
-],
-[
-"Bitcoin works the same way. At today's difficulty one new bitcoin takes about %R1 hashes, and Bitcoin's mining machines use about 20 joules per trillion hashes (18 to 25 across the fleet). So one bitcoin takes about %N2 gigawatt-hours, roughly what %N3 US homes use in a year.",
-"比特币也是同样的道理。按今天的难度，每产出一枚新的比特币约需 %R1 次哈希，而比特币矿机每万亿次哈希约耗电 20 焦耳（全网矿机在 18 到 25 之间）。所以一枚比特币约需 %N2 吉瓦时，大致相当于 %N3 户美国家庭一年的用电量。"
-],
-[
-"Divide one by the other: one BRC takes as much energy to make as %N1 sats of Bitcoin. At %R2 a bitcoin, that's about %R3.",
-"两者相除：生产一枚 BRC 所需的能源，相当于生产 %N1 聪比特币所需的能源。按每枚比特币 %R2 计算，约合 %R3。"
-],
-[
-"This is what a BRC costs to make, not a quote: BRC has no exchange, and trades happen person to person. It goes up when more mining power joins, because every coin then takes more work. The range comes from the energy per hash, which is estimated, not measured. Bitcoin's price, difficulty and reward come from mempool.space, fetched when this page was built (%R1, more than two days ago). Your browser never contacts it. The chart starts at the Sandglass fork: before it, BrowserCoin used a different hash, which these energy figures don't describe.",
-"这是生产一枚 BRC 的成本，而不是报价：BRC 没有交易所，交易都是个人之间进行的。挖矿算力增加时它会上涨，因为每枚币都需要更多工作量。范围来自每次哈希的耗能，这是估计值，而非实测。比特币的价格、难度和区块奖励来自 mempool.space，在构建本页面时获取（%R1，已超过两天）。你的浏览器从不连接它。图表从 Sandglass 分叉开始：在此之前 BrowserCoin 使用的是另一种哈希，这些能耗数据并不适用。"
-],
-[
-"This is what a BRC costs to make, not a quote: BRC has no exchange, and trades happen person to person. It goes up when more mining power joins, because every coin then takes more work. The range comes from the energy per hash, which is estimated, not measured. Bitcoin's price, difficulty and reward come from mempool.space, fetched when this page was built (%R1). Your browser never contacts it. The chart starts at the Sandglass fork: before it, BrowserCoin used a different hash, which these energy figures don't describe.",
-"这是生产一枚 BRC 的成本，而不是报价：BRC 没有交易所，交易都是个人之间进行的。挖矿算力增加时它会上涨，因为每枚币都需要更多工作量。范围来自每次哈希的耗能，这是估计值，而非实测。比特币的价格、难度和区块奖励来自 mempool.space，在构建本页面时获取（%R1）。你的浏览器从不连接它。图表从 Sandglass 分叉开始：在此之前 BrowserCoin 使用的是另一种哈希，这些能耗数据并不适用。"
-],
-[
-"{0} these rules and the draw round were signed by the BRC Works release address%1. The entry list is signed the same way at least 6 hours before the draw, and until the draw the release address signs nothing else except release postmarks published on this page (each provably a BRC Works release, never a list), so the list can't be swapped afterwards. Its whole history is public%2. Apart from release postmarks, it should only ever hold this giveaway's launch and list; if it shows anything else, such as an earlier launch that was dropped, ask the organizer why.",
-"{0}这些规则和开奖轮次已由 BRC Works 发布地址签名%1。参与名单也会在开奖前至少 6 小时以同样方式签名；在开奖之前，除了本页面公布的发布版本邮戳（每一个都可证明是 BRC Works 发布版本，绝不是名单）之外，发布地址不会签名任何其他内容，所以名单事后无法被调换。它的全部历史都是公开的%2。除发布版本邮戳外，它应该只包含本次赠币活动的启动和名单；如果它显示了其他任何内容，例如一次被放弃的早期启动，请询问组织者原因。"
-],
-[
-"these rules and the draw round were signed by the BRC Works release address%1. The entry list is signed the same way at least 6 hours before the draw, and until the draw the release address signs nothing else except release postmarks published on this page (each provably a BRC Works release, never a list), so the list can't be swapped afterwards. Its whole history is public%2. Apart from release postmarks, it should only ever hold this giveaway's launch and list; if it shows anything else, such as an earlier launch that was dropped, ask the organizer why.",
-"这些规则和开奖轮次已由 BRC Works 发布地址签名%1。参与名单会在开奖前至少 6 小时以同样的方式签名；在开奖之前，除了本页公布的发布版本邮戳（每个都可证明是 BRC Works 的发布版本，绝不是名单）之外，发布地址不会签署任何其他内容，因此名单事后无法被调换。它的全部历史都是公开的%2。除发布版本邮戳外，它只应包含本次赠币活动的启动和名单；如果出现了其他内容，比如一个被放弃的早期启动，请向组织者问清原因。"
-],
-[
-"{0} any address that held at least 50 BRC at block %1, or was paid by a mining pool (Cryptec Pool or Tabpool) in the 30 days up to that block. That block had passed before the giveaway was announced, so nobody could split coins into extra addresses for it. That's %2 addresses.",
-"{0}在区块 %1 时持有至少 50 BRC 的任何地址，或在截至该区块的 30 天内收到过矿池（Cryptec Pool 或 Tabpool）支付的任何地址。这个区块在赠币活动公布之前就已经过去了，所以没人能为此把币拆分到更多地址里。共 %2 个地址。"
-],
-[
-"any address that held at least 50 BRC at block %1, or was paid by a mining pool (Cryptec Pool or Tabpool) in the 30 days up to that block. That block had passed before the giveaway was announced, so nobody could split coins into extra addresses for it. That's %2 addresses.",
-"在区块 %1 时持有至少 50 BRC 的任何地址，或在截至该区块的 30 天内收到过矿池（Cryptec Pool 或 Tabpool）支付的任何地址。该区块在赠币活动公布之前就已经过去了，所以没人能为此把币拆分到更多地址。共有 %2 个地址。"
-],
-[
-"{0} drand beacon round %1, published at %2. The winner is SHA-256(\"BRC Works giveaway draw v1\", the entry list's fingerprint, the round and its signature) modulo the number of entries, counting from the first address in sorted order. Anyone can rerun it here.",
-"{0} drand 信标第 %1 轮，发布于 %2。中奖者为 SHA-256(\"BRC Works giveaway draw v1\", 参与名单的指纹, 轮次及其签名) 对参与数量取模，从排序后的第一个地址开始计数。任何人都可以在这里重新运行。"
-],
-[
-"drand beacon round %1, published at %2. The winner is SHA-256(\"BRC Works giveaway draw v1\", the entry list's fingerprint, the round and its signature) modulo the number of entries, counting from the first address in sorted order. Anyone can rerun it here.",
-"drand 信标第 %1 轮，发布于 %2。中奖者 = SHA-256(\"BRC Works giveaway draw v1\"、参与名单的指纹、轮次及其签名) 对参与数量取模，从排序后的第一个地址开始计数。任何人都可以在这里重新计算。"
-],
-[
-"From the launch to the draw, the release address made %1 locks other than published release postmarks. Only two are allowed: the launch and this list, so nobody could fix several lists and pick one later. No winner is shown.",
-"从发起到开奖，发布地址除已公布的发布版本邮戳外还做了 %1 次锁定。只允许两次：发起和这份名单，这样就没人能固定多份名单、事后再挑一份。因此不显示中奖者。"
-],
-[
-"Pulse can't reach the helper servers right now, so it replays the last %1 real blocks before the %2 snapshot at %3× speed. It keeps trying and switches to live by itself as soon as one answers.",
-"Pulse 目前无法连接辅助服务器，所以它以 %3× 速度回放 %2 快照之前最后 %1 个真实区块。它会继续尝试，一旦有服务器响应就会自动切换到实时。"
-],
-[
-"Nobody else could have written this exact text.%1 It proves which address signed it, not whose address that is: if they also sent their mailbox link signed on the chain, paste that here to check.",
-"没有其他人能写出这段完全相同的文字。%1它证明的是哪个地址签了名，而不是这个地址属于谁：如果对方也发来了在链上签名的信箱链接，把它粘贴到这里核对。"
-],
-[
-"Sealed letter #%1 of %2 in the mailbox%3. When the entry list is published, check your address is on it before the draw: after the list is fixed on the chain it can't change.",
-"信箱中的密封信 #%1（共 %2 封）%3。参与名单公布后，请在开奖前确认你的地址在名单上：名单在链上确定后就无法更改。"
-],
-[
-"This address didn't hold 50 BRC at block %1, and wasn't paid by a mining pool in the 30 days before it, so it can't enter. Check you pasted your mining or payout address.",
-"这个地址在区块 %1 时没有持有 50 BRC，在此之前的 30 天内也没有收到过矿池支付，所以不能参与。请检查你粘贴的是不是你的挖矿地址或出款地址。"
-],
-[
-"%1 %2 not answering. That is the likely cause of the \"1/2 helper server\" message in the app. Mining continues through the other helpers and direct peer links.",
-"%1 没有响应。这很可能就是官方应用里出现「1/2 helper server」提示的原因。挖矿会通过其他辅助服务器和直接的节点连接继续进行。"
-],
-[
-"The time beacon proves it was made after %1, but the block holding it claims a time more than an hour earlier. So it has no reliable \"existed by\" time.",
-"时间信标证明它是在 %1 之后创建的，但包含它的区块声称的时间却早了一个多小时。所以它没有可靠的「存在于某时间之前」的时间。"
-],
-[
-"Since the public launch, one address found more than half of a day's blocks on %1 days, peaking at %2% on %3. From the full chain archive, through block %4.",
-"自公开上线以来，有 %1 天单个地址找到了当天一半以上的区块，最高在 %3 达到 %2%。数据来自完整的链存档，截至区块 %4。"
-],
-[
-"Snapshot taken %1 from %2. This view can't reach the network. Opened as a file or on its own website, the page switches to live updates by itself.",
-"快照于 %1 从 %2 获取。此视图无法连接网络。以文件形式打开或在它自己的网站上打开时，页面会自动切换为实时更新。"
-],
-[
-"The lock holding this message was made by %1, not by %2. Anyone can copy a shared message into a lock of their own, so this proves nothing about %3.",
-"包含这条消息的锁定是由 %1 创建的，而不是 %2。任何人都可以把公开的消息复制到自己的锁定中，所以这不能证明任何关于 %3 的事。"
-],
-[
-"That looks like part of an address: it has %1 of the 64 characters, so the end was probably cut off when copying. Copy it again, all of it.",
-"这看起来只是地址的一部分：64 个字符里只有 %1 个，复制时结尾可能被截掉了。请重新完整复制。"
-],
-[
-"Against %1 of network hashrate over the last 24 hours. Averages only: solo mining is a lottery, and a pool smooths it into a daily share.%2",
-"按过去 24 小时 %1 的全网算力计算。仅为平均值：单独挖矿全凭运气，矿池会把它平摊成每日的一份收益。%2"
-],
-[
-"The release message is genuine, but the file you added is a different file: it may have been changed. Get %1 only from its official page.",
-"发布消息是真实的，但你添加的文件不是同一个文件：它可能被改动过。请只从官方页面获取 %1。"
-],
-[
-"drand, a public randomness beacon run by independent organisations, publishes round {0} at {1}%3. Nobody can know it before then.",
-"drand 是由多个独立机构运营的公共随机信标，将于 {1} 发布第 {0} 轮%3。在此之前，没人能知道它。"
-],
-[
-"This %1 isn't anywhere on the chain since postmarks began in July 2026. The coins were never locked, or the receipt was edited.",
-"自 2026 年 7 月邮戳功能上线以来，链上任何地方都找不到这个%1。这些币从未被锁定过，或者回执被改动过。"
-],
-[
-"Careful: this address looks like %1 (%2…%3), but it isn't. Someone may be imitating it. Don't send coins here unless you are sure.",
-"注意：这个地址看起来像 %1（%2…%3），但其实不是。可能有人在仿冒它。除非你确定无误，否则不要向这里发送币。"
-],
-[
-"{0} on %1. Nobody, including the organizer, can know it or change it in advance, and anyone can check the result on this page.",
-"{0} %1。任何人（包括组织者）都无法提前知道或更改它，任何人都可以在本页面核对结果。"
-],
-[
-"The list was fixed on the chain by %1, too close to the draw at %2. It must be at least 6 hours earlier, so no winner is shown.",
-"名单在链上确定的时间不早于 %1，离 %2 的开奖太近。必须至少提前 6 小时，因此不显示中奖者。"
-],
-[
-"%1 signed this link on the chain in block %2, and mailbox %3 signed it too. Letters sealed to that mailbox reach the owner of %4.",
-"%1 在区块 %2 中于链上签名了这个链接，信箱 %3 也签了名。密封给该信箱的信件会送达 %4 的所有者。"
-],
-[
-"Line %1 of the code has a typo: it doesn't match its check [%2]. Compare that line with the paper, watching for 0/D and 8/B.",
-"代码第 %1 行有输入错误：与它的校验 [%2] 不符。请把这一行和纸上的内容对照，留意 0/D 和 8/B。"
-],
-[
-"on %1. Nobody, including the organizer, can know it or change it in advance, and anyone can check the result on this page.",
-"，时间为 %1。没有人（包括组织者）能提前知道或更改它，任何人都可以在此页面上核对结果。"
-],
-[
-"That has %1 characters, but an address has exactly 64. Something extra was copied with it. Copy just the address.",
-"这里有 %1 个字符，但地址正好是 64 个字符。复制时多带了别的内容。请只复制地址。"
-],
-[
-"The postmark is real (block %1), but it's for a different file, or this one changed after it was postmarked.",
-"邮戳是真实的（区块 %1），但它对应的是另一个文件，或者这个文件在加盖邮戳后被改动过。"
-],
-[
-"This release message was signed by %1, which is not the BRC Works release address. Don't use this file.",
-"这条发布消息是由 %1 签名的，它不是 BRC Works 的发布地址。不要使用这个文件。"
-],
-[
-"Mailbox address {0}%2. Anyone can download every sealed letter from the BRC Mailbox to check the count.",
-"信箱地址 {0}%2。任何人都可以从 BRC Mailbox 下载所有密封信来核对数量。"
-],
-[
-"%1 other helper server%2 it in block %3, but %4 doesn't. Don't rely on it until they agree. Try again later.",
-"另外 %1 个辅助服务器显示它在区块 %3 中，但 %4 没有。在它们一致之前，先别依赖这个结果。请稍后再试。"
-],
-[
-"The draw round in the list commitment (%1) is not the one fixed at launch (%2), so no winner is shown.",
-"名单承诺中的开奖轮次（%1）与上线时确定的轮次（%2）不一致，因此不显示中奖者。"
-],
-[
-"%1 payment%2 into the pool so far. Its balance is read straight from the chain, block by block.",
-"到目前为止共有 %1 笔付款进入奖池。奖池余额直接从链上逐个区块读取。"
-],
-[
-"Live from %1, checked every 6 seconds. History through block %2 comes from the chain archive.",
-"实时数据来自 %1，每 6 秒检查一次。截至区块 %2 的历史数据来自区块链存档。"
-],
-[
-"Open to the %1 addresses that held 50 BRC or more at block %2, or were paid by a mining pool.",
-"面向 %1 个地址开放：在区块 %2 时持有至少 50 BRC，或收到过矿池支付的地址。"
-],
-[
-"Found {0} of the last %N1 blocks, none in the last few hours. About {1} of mining power. {2}",
-"在最近 %N1 个区块中找到了 {0} 个，过去几小时内没有新的。约占挖矿算力的 {1}。{2}"
-],
-[
-"It says block %1, but it isn't there. Delete the \"Block:\" line to look for it everywhere.",
-"上面写的是区块 %1，但那里没有。删除「Block:」这一行，即可在所有区块中查找。"
-],
-[
-"Only one operator's helper servers could be checked, so this can't be confirmed yet. %1",
-"只能检查到同一个运营者的辅助服务器，所以暂时还无法确认。%1"
-],
-[
-"The block holding the %1 cannot be confirmed by two independent helper operators yet.",
-"包含%1的区块暂时还无法由两个独立的辅助服务器运营者确认。"
-],
-[
-"%2. Anyone can download every sealed letter from the BRC Mailbox to check the count.",
-"%2。任何人都可以从 BRC 信箱下载所有密封信来核对数量。"
-],
-[
-"Nobody else could have put this exact message on the chain. Signed in block %1, by %2.",
-"没有其他人能把这条完全相同的消息放到链上。在区块 %1 中签名，时间不晚于 %2。"
-],
-[
-"This BRC Wallet file has a version (%1) BRC Vault doesn't know; it reads version 2.",
-"这个 BRC Wallet 文件的版本（%1）BRC Vault 无法识别；它只能读取版本 2。"
-],
-[
-"This was signed on the chain by %1, an address made to look like %2. Don't trust it.",
-"这是由 %1 在链上签名的，这个地址被故意做得像 %2。不要相信它。"
-],
-[
-"%1 Almost final: %2 of 6 confirmations. This page checks again at every new block.",
-"%1 即将最终确认：已有 %2/6 个确认。每出一个新区块，本页都会再检查一次。"
-],
-[
-"Found {0} of the last %N1 blocks, the latest {1}. About {2} of mining power. {3}",
-"在最近 %N1 个区块中找到了 {0} 个，最近一个在 {1}。约占挖矿算力的 {2}。{3}"
-],
-[
-"Word %1 isn't on the recovery word list. Check its spelling against the paper.",
-"第 %1 个词不在助记词列表中。请对照纸上的内容检查拼写。"
-],
-[
-"Round %N1, %2 (%N3 seconds old: this computer's clock or the relays may be off)",
-"第 %N1 轮，%2（已过 %N3 秒：可能是这台电脑的时钟或中继服务器有偏差）"
-],
-[
-"It's %1, which holds coins. A letter sealed to it can never be opened.",
-"这是 %1，它持有币。密封给它的信件永远无法打开。"
-],
-[
-"Signed on the chain by the BRC Works release address in block %1, by %2.%3",
-"已由 BRC Works 发布地址在区块 %1 中于链上签名，时间不晚于 %2。%3"
-],
-[
-"The mailbox didn't take the letter (error %1). Try again in a minute.",
-"信箱没有收下这封信（错误 %1）。请过一分钟再试。"
-],
-[
-"At least %1 characters. A short sentence you'll remember works well.",
-"至少 %1 个字符。用一句你记得住的短句就很好。"
-],
-[
-"You entered this address on %1; entering again doesn't add a chance.",
-"你已在 %1 用这个地址参与过；再次参与不会增加机会。"
-],
-[
-"It was signed by %1, an address made to look like %2. Don't trust it.",
-"它由 %1 签名，这是一个故意仿冒 %2 的地址。不要相信它。"
-],
-[
-"This backup is version %1; this copy of BRC Vault reads version %2.",
-"这个备份是版本 %1；当前这份 BRC Vault 读取的是版本 %2。"
-],
-[
-"(%1 seconds old: this computer's clock or the relays may be off)",
-"（已过 %1 秒：这台电脑的时钟或中继可能不准）"
-],
-[
-"This mailbox, %1, is made to look like %2. Don't send it anything.",
-"这个信箱 %1 被故意做得像 %2。不要向它发送任何内容。"
-],
-[
-"That is %1 words. BrowserCoin recovery words are a list of 24.",
-"这是 %1 个词。BrowserCoin 助记词一共是 24 个。"
-],
-[
-"%1 community helper%2 not answering. Both official seeds are up.",
-"%1 个社区辅助服务器没有响应。两个官方种子服务器都在线。"
-],
-[
-"The %1 in this backup is damaged (expected %2 hex characters).",
-"此备份中的%1已损坏（应为 %2 个十六进制字符）。"
-],
-[
-"It was sealed to %1, which holds coins and is not a mailbox.",
-"它被密封给了 %1，这个地址持有币，不是信箱。"
-],
-[
-"of blocks in the last 24 hours: %1 of %2%3. Last block found %4.",
-"的区块（过去 24 小时）：%2 个中的 %1 个%3。最近一次找到区块：%4。"
-],
-[
-"The %1 was not signed by the BRC Works release address.",
-"%1不是由 BRC Works 发布地址签名的。"
-],
-[
-"The receipt's \"%1:\" should be %2 characters, 0–9 and a–f.",
-"回执中的「%1:」应为 %2 个字符，只能是 0–9 和 a–f。"
-],
-[
-"The release address's lock for the %1 isn't in block %2.",
-"发布地址为%1创建的锁定不在区块 %2 中。"
-],
-[
-"in block %1 by %2, by the BRC Works release address, {0}",
-"在区块 %1 中（%2），由 BRC Works 发布地址签名，{0}"
-],
-[
-"The %1 has no \"Block:\" line, so it cannot be checked.",
-"%1没有「Block:」这一行，因此无法验证。"
-],
-[
-"in block %1 by %2, by the BRC Works release address,",
-"在区块 %1 中（不晚于 %2），由 BRC Works 发布地址，"
-],
-[
-"seed mod %1 = %2, so address number %3 in sorted order",
-"种子 mod %1 = %2，因此是排序后的第 %3 个地址"
-],
-[
-"Nobody else could have written this exact text.%1",
-"没有其他人能写出这段完全相同的文字。%1"
-],
-[
-"This %1 isn't in the block its receipt names.",
-"这个%1不在其回执所写的区块中。"
-],
-[
-"%1 independent operators agree on this block",
-"%1 个独立运营方对这个区块看法一致"
-],
-[
-"No activity found for this address yet (%1).",
-"这个地址暂时还没有任何活动（%1）。"
-],
-[
-"Block %1 isn't on the chain at this helper.",
-"这个辅助服务器的链上没有区块 %1。"
-],
-[
-"Expected %1 bytes (%2 hex characters), got %3.",
-"应为 %1 字节（%2 个十六进制字符），实际为 %3。"
-],
-[
-"On the list: entry %1 of %2 in sorted order.%3",
-"在名单上：按排序是第 %1 个，共 %2 个。%3"
-],
-[
-"The last %N1 blocks (about two weeks). {0}",
-"最近 %N1 个区块（约两周）。{0}"
-],
-[
-"The %1 in this backup code are damaged.",
-"此备份码中的%1已损坏。"
-],
-[
-"since the last block · %1 past expected",
-"距上一个区块 · 已超出预期 %1"
-],
-[
-"found %N1 of the last %N2 blocks (%N3 hours).",
-"在最近 %N2 个区块（%N3 小时）中找到了 %N1 个。"
-],
-[
-"%R1: over 1 GB, too large to check here",
-"%R1：超过 1 GB，太大，无法在这里检查"
-],
-[
-"The receipt's \"%1:\" line is missing.",
-"回执中缺少 \"%1:\" 这一行。"
-],
-[
-"Couldn't check the \"After\" block: %1",
-"无法检查「之后」区块：%1"
-],
-[
-"%3. Nobody can know it before then.",
-"%3。在那之前，没有人能知道它。"
-],
-[
-"Looking on the chain… blocks %1 to %2",
-"正在链上查找…区块 %1 至 %2"
-],
-[
-"This file isn't %1 %2. Don't open it.",
-"这个文件不是 %1 %2。不要打开它。"
-],
-[
-"%1 found %2 of the last %3 blocks (%4).",
-"%1 在最近 %3 个区块中找到了 %2 个（%4）。"
-],
-[
-", about %1 BRC a day at this pace",
-"，按这个速度每天约 %1 BRC"
-],
-[
-"#%1 · waited %2 · %3 · %4 transaction%5",
-"#%1 · 等待了 %2 · %3 · %4 笔交易"
-],
-[
-"Found {0} of the last %2 blocks",
-"在最近 %2 个区块中找到了 {0}"
-],
-[
-"%1 entries, fingerprint {0} {1}",
-"共 %1 个报名，指纹 {0} {1}"
-],
-[
-"Not BRC Works. It imitates %1.",
-"不是 BRC Works。它在冒充 %1。"
-],
-[
-"Real. This file existed by %1.",
-"真实。这个文件在 %1 之前就已存在。"
-],
-[
-"· as of block %1, catching up…",
-"· 截至区块 %1，正在同步…"
-],
-[
-"%1 of 2 official helpers down",
-"2 个官方辅助服务器中有 %1 个离线"
-],
-[
-"Prize sent: %1 BRC in block %2.",
-"奖金已发送：%1 BRC，在区块 %2 中。"
-],
-[
-"%1 report a different block %2",
-"%1 个报告了不同的区块 %2"
-],
-[
-"Found, not confirmed yet. %1",
-"已找到，尚未确认。%1"
-],
-[
-"#%1 by balance of %2 holders ·",
-"在 %2 个持有者中余额排名第 %1 ·"
-],
-[
-"Use at least %1 characters.",
-"请至少使用 %1 个字符。"
-],
-[
-"%1 blocks, before pool fees",
-"%1 个区块，未扣除矿池费"
-],
-[
-"One miner has %1% of blocks",
-"单个矿工挖出了 %1% 的区块"
-],
-[
-"This mailbox belongs to %1.",
-"这个信箱属于 %1。"
-],
-[
-"round %2, signature checked",
-"第 %2 轮，签名已验证"
-],
-[
-"Showing the latest %1 of %2.",
-"显示最新的 %1 条（共 %2 条）。"
-],
-[
-"%1 tab%2 on the seed helper",
-"种子辅助服务器上有 %1 个标签页"
-],
-[
-"Mining concentrated (%1%)",
-"挖矿过于集中（%1%）"
-],
-[
-"Top miner near half (%1%)",
-"头部矿工接近一半（%1%）"
-],
-[
-"%1 community helper%2 down",
-"%1 个社区辅助服务器离线"
-],
-[
-"About %1 · %2 blocks to go",
-"约 %1 · 还剩 %2 个区块"
-],
-[
-"%1 entries, fingerprint",
-"%1 份报名，指纹"
-],
-[
-"A sealed letter for %1.",
-"一封给 %1 的密封信。"
-],
-[
-"Postmarked in block %1.%2",
-"已在区块 %1 中盖邮戳。%2"
-],
-[
-"between %1 and %2 UTC on %3",
-"%3 UTC %1 到 %2 之间"
-],
-[
-"Cryptec Pool: %N1 blocks",
-"Cryptec Pool：%N1 个区块"
-],
-[
-"The %1 can't be read: %2",
-"无法读取%1：%2"
-],
-[
-"Everyone else%1 miners",
-"其他所有人%1 个矿工"
-],
-[
-"Downloaded %1 letters",
-"已下载 %1 封信件"
-],
-[
-"of the last %2 blocks",
-"（过去 %2 个区块中）"
-],
-[
-"Entries closed {0}.%2",
-"已于 {0} 截止报名。%2"
-],
-[
-"%1 · %2 after the last%3",
-"%1 · 距上一个区块 %2%3"
-],
-[
-"Real. Made after %1.",
-"真实。制作时间晚于 %1。"
-],
-[
-"· real blocks at %1×",
-"· 真实区块，%1× 速度"
-],
-[
-"· %N1:%N2 after the last",
-"· 比上一个晚 %N1:%N2"
-],
-[
-"%1 sent · %2 BRC fees",
-"已发送 %1 · 手续费 %2 BRC"
-],
-[
-"A mailbox link: %1.",
-"一个信箱链接：%1。"
-],
-[
-"Preset from the %1.",
-"预设取自 %1。"
-],
-[
-"%1 {0}, block time %3",
-"%1 {0}，出块时间 %3"
-],
-[
-"· live to block %1",
-"· 实时同步到区块 %1"
-],
-[
-"%1 · #%2 · BRC Pulse",
-"%1 · #%2 · BRC Pulse"
-],
-[
-"Reading block %1…",
-"正在读取区块 %1…"
-],
-[
-"Block #%1 · %2+%3 BRC",
-"区块 #%1 · %2+%3 BRC"
-],
-[
-"%1 blocks behind",
-"落后 %1 个区块"
-],
-[
-"%1 found block #%2",
-"%1 找到了区块 #%2"
-],
-[
-"The official %1.",
-"官方%1。"
-],
-[
-"live to block %1",
-"已实时同步到区块 %1"
-],
-[
-"· last letter %1",
-"· 最后一封信 %1"
-],
-[
-"Largest miner%2%",
-"最大矿工%2%"
-],
-[
-", block time %3",
-"，区块时间 %3"
-],
-[
-", letter ID %1…",
-"，信件 ID %1…"
-],
-[
-"An address: %1.",
-"一个地址：%1。"
-],
-[
-"Block #%1 found",
-"已找到区块 #%1"
-],
-[
-"Last active #%1",
-"最近活跃于区块 #%1"
-],
-[
-"between %1 and %2",
-"%1 到 %2 之间"
-],
-[
-"in block %1 {0}",
-"在区块 %1 中{0}"
-],
-[
-"%N1 transactions",
-"%N1 笔交易"
-],
-[
-"%1% of the way",
-"已完成 %1%"
-],
-[
-"Blocks %1 pace",
-"区块进度：%1"
-],
-[
-"Real. Made %1.",
-"真实。制作于 %1。"
-],
-[
-"as of block %1",
-"截至区块 %1"
-],
-[
-"pays out at %1",
-"满 %1 时支付"
-],
-[
-"%N1 transaction",
-"%N1 笔交易"
-],
-[
-"%1 BRC earned",
-"已赚取 %1 BRC"
-],
-[
-"Signed by %1.",
-"由 %1 签名。"
-],
-[
-"used %1 time%2",
-"已使用 %1 次"
-],
-[
-"%R1: reading…",
-"%R1：读取中…"
-],
-[
-"in block %1",
-"在区块 %1 中"
-],
-[
-"%N1h %N2m ago",
-"%N1 小时 %N2 分钟前"
-],
-[
-"%N1 h %N2 min",
-"%N1 小时 %N2 分钟"
-],
-[
-"%N1 blocks",
-"%N1 个区块"
-],
-[
-"%N1 miners",
-"%N1 个矿工"
-],
-[
-"%N1% mined",
-"已挖出 %N1%"
-],
-[
-"%N1m ago",
-"%N1 分钟前"
-],
-[
-"%N1s ago",
-"%N1 秒前"
-],
-[
-"(in %1)",
-"（还有 %1）"
-],
-[
-"%N1 ms",
-"%N1 毫秒"
-],
-[
-"%N1d %N2h",
-"%N1 天 %N2 小时"
-],
-[
-"%N1h %N2m",
-"%N1 小时 %N2 分钟"
-],
-[
-"%N1m %N2s",
-"%N1 分 %N2 秒"
-],
-[
-"%R1 answers but is behind, at block %N2, so Pulse reads from the other helpers. Mining is not affected.",
-"%R1 有响应，但进度落后，停在区块 %N2，所以 Pulse 改为从其他辅助服务器读取。挖矿不受影响。"
-],
-[
-"%R1 answer but are behind, so Pulse reads from the other helpers. Mining is not affected.",
-"%R1 有响应，但进度落后，所以 Pulse 改为从其他辅助服务器读取。挖矿不受影响。"
-],
-[
-"%N1 helper behind",
-"%N1 个辅助服务器落后"
-],
-[
-"%N1 helpers behind",
-"%N1 个辅助服务器落后"
-],
-[
-"Estimated value: %1",
-"估算价值：%1"
-],
-[
-"Block %N1",
-"区块 %N1"
-],
-[
-"The giveaway is over. {0} The winner, how the draw worked and how to check it yourself are below.",
-"赠币活动已结束。{0} 中奖者、开奖过程以及如何自己验证，见下文。"
-],
-[
-"The whole prize pool, %N1 BRC, was sent to the winner in block %N2.",
-"整个奖池 %N1 BRC 已在第 %N2 区块发送给中奖者。"
-],
-[
-"· sent to the winner in block %N1",
-"· 已在第 %N1 区块发送给中奖者"
-],
-[
-"%N1 payments came into the pool. All of it, %N2 BRC, was sent to the winner in block %N3. Its balance is read straight from the chain, block by block.",
-"共有 %N1 笔付款进入奖池。全部 %N2 BRC 已在第 %N3 区块发送给中奖者。奖池余额直接从链上逐个区块读取。"
-],
-[
-"✓ Confirmed by this page's own rerun of the draw, drand round %N1.",
-"✓ 已由本页自己重新开奖确认，drand 第 %N1 轮。"
-]
+["Block #%N1", "区块 #%N1"],
+["%N1 days ago", "%N1 天前"],
+["Under %N1 BRC", "不到 %N1 BRC"],
+["Over %N1 BRC", "超过 %N1 BRC"],
+["%N1 to %N2 BRC", "%N1 到 %N2 BRC"],
+["Show %N1", "显示 %N1 个"],
+["Show all %N1", "显示全部 %N1 个"],
+["%N1 payments", "%N1 笔付款"],
+["%N1 of 100", "100 个中有 %N1 个"],
+["%N1 bytes", "%N1 字节"],
+["fee %N1", "手续费 %N1"],
+["%N1, moving %N2 BRC", "%N1 笔，共 %N2 BRC"],
+["Payments in this block (%N1)", "这个区块里的付款（%N1）"],
+["Share of all coins in circulation, burned coins left out. One person can have many addresses, and a pool's address holds its miners' coins. Counted through block %N1, updated hourly.", "占全部流通币的比例，不含已销毁的币。一个人可以有很多地址，矿池地址里存的是矿工们的币。统计到区块 %N1，每小时更新。"],
+["Same chain everywhere: %N1 helper servers agree on block #%N2.", "各处都是同一条链：%N1 台辅助服务器的区块 #%N2 一致。"],
+["The helper servers disagree about block #%N1: %R2. The chain may be split. Wait before relying on a new payment.", "辅助服务器对区块 #%N1 说法不一：%R2。链可能分叉了。先不要依赖新的付款。"],
+["Yes, servers run by %N1 different people have the same block", "一致，由 %N1 个不同的人运营的服务器都有同一个区块"],
+["Pulse keeps the latest %N1 of %N2 entries here. The daily spreadsheet above covers everything.", "Pulse 在这里只保留 %N2 条记录中最新的 %N1 条。上面的每日表格包含全部。"],
+["Block %N1 hasn't been found yet. The chain is at %N2.", "区块 %N1 还没有被找到。链目前在 %N2。"],
+["The helper server didn't return block %N1. Try again in a moment.", "辅助服务器没有返回区块 %N1。请稍后再试。"],
+["The chain is at block %N1, so block %N2 doesn't exist yet.", "链目前在区块 %N1，所以区块 %N2 还不存在。"],
+["Your app is %N1 blocks ahead of every helper server. It is most likely on its own copy of the chain, and coins mined there won't count. Reload the app and let it catch up.", "你的应用比所有辅助服务器都超前 %N1 个区块。它很可能在自己的一条链上，在那里挖到的币不算数。请重新加载应用，让它重新同步。"],
+["Block #%N1 hasn't reached the helper servers yet. Try again in a minute.", "区块 #%N1 还没到达辅助服务器。请一分钟后再试。"],
+["Yes. Your app has the same block #%N1 as the network, but it is %N2 blocks behind. Keep it open to catch up.", "一致。你的应用和网络的区块 #%N1 相同，但落后 %N2 个区块。请保持打开，让它追上。"],
+["Yes. Your app has the same block #%N1 as the network.", "一致。你的应用和网络的区块 #%N1 相同。"],
+["No. The network has a different block #%N1, so your app is on a split-off copy of the chain. Coins mined there won't count. Reload the app and let it catch up.", "不一致。网络上的区块 #%N1 不同，说明你的应用在一条分叉的链上。在那里挖到的币不算数。请重新加载应用，让它重新同步。"],
+["Your app is %N1 blocks behind, about %2. Keep it open and let it catch up: blocks it finds before then won't count.", "你的应用落后 %N1 个区块，大约 %2。请保持打开让它追上：在那之前找到的区块不算数。"],
+["Your app is up to date with the network (block #%N1). To be sure it's the same chain, add the block's ID too.", "你的应用已和网络同步（区块 #%N1）。想确认是同一条链，请再填上区块 ID。"],
+["You found block #%N1", "你找到了区块 #%N1"],
+["%R1 found %N2% of blocks in the last 24 hours.", "%R1 在过去 24 小时找到了 %N2% 的区块。"],
+["The last one was #%N1. The usual wait is 2:30.", "上一个是 #%N1。通常等待 2:30。"],
+["Two blocks raced at #%N1, now resolved", "#%N1 曾有两个区块竞争，已解决"],
+["Block #%N1 · BRC Pulse", "区块 #%N1 · BRC Pulse"],
+["and %N1 more", "还有 %N1 笔"],
+["Sending to %R1", "正在转给 %R1"],
+["Coming from %R1", "来自 %R1 的转入"],
+["Sending to {0}", "正在转给 {0}"],
+["Coming from {0}", "来自 {0} 的转入"],
+["found %N1 of the last %N2 blocks (7 days).", "在最近 %N2 个区块中找到了 %N1 个（7 天）。"],
+["found %N1 of the last %N2 blocks (30 days).", "在最近 %N2 个区块中找到了 %N1 个（30 天）。"],
+["found %N1 of all %N2 blocks (since the first block).", "在全部 %N2 个区块中找到了 %N1 个（从第一个区块起）。"],
+["Likely between %N1 and %N2 sats. What these coins cost to make, compared with Bitcoin: not a price.", "大约在 %N1 到 %N2 聪之间。这是这些币的生产成本与比特币相比的估算，不是价格。"],
+["Likely between $%N1 and $%N2. What these coins cost to make, compared with Bitcoin: not a price.", "大约在 $%N1 到 $%N2 之间。这是这些币的生产成本与比特币相比的估算，不是价格。"],
+["%N1 sats", "%N1 聪"],
+["≈ %N1 sats", "≈ %N1 聪"],
+["%N1 sats · %R2", "%N1 聪 · %R2"],
+["%R1 · %N2 BTC", "%R1 · %N2 BTC"],
+["Likely between %N1 and %N2 sats", "大约在 %N1 到 %N2 聪之间"],
+["Likely between %R1 and %R2", "大约在 %R1 到 %R2 之间"],
+["Estimated value %R1 · %N2 sats", "估算价值 %R1 · %N2 聪"],
+["Every block's difficulty says how much work it took to find. Over the last 24 hours, one new BRC took about %N1 hashes.", "每个区块的难度说明了找到它需要多少工作量。过去 24 小时里，每产出一枚新的 BRC 平均需要约 %N1 次哈希。"],
+["A Sandglass hash uses about 0.05 joules on today's mining hardware: about 0.03 on server processors, up to 0.10 on graphics cards (from the Sandglass benchmarks). So one BRC takes about %N1 watt-hours, about %N2 phone charges.", "在如今的挖矿硬件上，一次 Sandglass 哈希约耗电 0.05 焦耳：服务器处理器约 0.03，显卡最高约 0.10（数据来自 Sandglass 基准测试）。所以一枚 BRC 约需 %N1 瓦时，相当于给手机充电约 %N2 次。"],
+["Bitcoin works the same way. At today's difficulty one new bitcoin takes about %R1 hashes, and Bitcoin's mining machines use about 20 joules per trillion hashes (18 to 25 across the fleet). So one bitcoin takes about %N2 gigawatt-hours, roughly what %N3 US homes use in a year.", "比特币也是同样的道理。按今天的难度，每产出一枚新的比特币约需 %R1 次哈希，而比特币矿机每万亿次哈希约耗电 20 焦耳（全网矿机在 18 到 25 之间）。所以一枚比特币约需 %N2 吉瓦时，大致相当于 %N3 户美国家庭一年的用电量。"],
+["Divide one by the other: one BRC takes as much energy to make as %N1 sats of Bitcoin. At %R2 a bitcoin, that's about %R3.", "两者相除：生产一枚 BRC 所需的能源，相当于生产 %N1 聪比特币所需的能源。按每枚比特币 %R2 计算，约合 %R3。"],
+["This is what a BRC costs to make, not a quote: BRC has no exchange, and trades happen person to person. It goes up when more mining power joins, because every coin then takes more work. The range comes from the energy per hash, which is estimated, not measured. Bitcoin's price, difficulty and reward come from mempool.space, fetched when this page was built (%R1, more than two days ago). Your browser never contacts it. The chart starts at the Sandglass fork: before it, BrowserCoin used a different hash, which these energy figures don't describe.", "这是生产一枚 BRC 的成本，而不是报价：BRC 没有交易所，交易都是个人之间进行的。挖矿算力增加时它会上涨，因为每枚币都需要更多工作量。范围来自每次哈希的耗能，这是估计值，而非实测。比特币的价格、难度和区块奖励来自 mempool.space，在构建本页面时获取（%R1，已超过两天）。你的浏览器从不连接它。图表从 Sandglass 分叉开始：在此之前 BrowserCoin 使用的是另一种哈希，这些能耗数据并不适用。"],
+["This is what a BRC costs to make, not a quote: BRC has no exchange, and trades happen person to person. It goes up when more mining power joins, because every coin then takes more work. The range comes from the energy per hash, which is estimated, not measured. Bitcoin's price, difficulty and reward come from mempool.space, fetched when this page was built (%R1). Your browser never contacts it. The chart starts at the Sandglass fork: before it, BrowserCoin used a different hash, which these energy figures don't describe.", "这是生产一枚 BRC 的成本，而不是报价：BRC 没有交易所，交易都是个人之间进行的。挖矿算力增加时它会上涨，因为每枚币都需要更多工作量。范围来自每次哈希的耗能，这是估计值，而非实测。比特币的价格、难度和区块奖励来自 mempool.space，在构建本页面时获取（%R1）。你的浏览器从不连接它。图表从 Sandglass 分叉开始：在此之前 BrowserCoin 使用的是另一种哈希，这些能耗数据并不适用。"],
+["{0} these rules and the draw round were signed by the BRC Works release address%1. The entry list is signed the same way at least 6 hours before the draw, and until the draw the release address signs nothing else except release postmarks published on this page (each provably a BRC Works release, never a list), so the list can't be swapped afterwards. Its whole history is public%2. Apart from release postmarks, it should only ever hold this giveaway's launch and list; if it shows anything else, such as an earlier launch that was dropped, ask the organizer why.", "{0}这些规则和开奖轮次已由 BRC Works 发布地址签名%1。参与名单也会在开奖前至少 6 小时以同样方式签名；在开奖之前，除了本页面公布的发布版本邮戳（每一个都可证明是 BRC Works 发布版本，绝不是名单）之外，发布地址不会签名任何其他内容，所以名单事后无法被调换。它的全部历史都是公开的%2。除发布版本邮戳外，它应该只包含本次赠币活动的启动和名单；如果它显示了其他任何内容，例如一次被放弃的早期启动，请询问组织者原因。"],
+["these rules and the draw round were signed by the BRC Works release address%1. The entry list is signed the same way at least 6 hours before the draw, and until the draw the release address signs nothing else except release postmarks published on this page (each provably a BRC Works release, never a list), so the list can't be swapped afterwards. Its whole history is public%2. Apart from release postmarks, it should only ever hold this giveaway's launch and list; if it shows anything else, such as an earlier launch that was dropped, ask the organizer why.", "这些规则和开奖轮次已由 BRC Works 发布地址签名%1。参与名单会在开奖前至少 6 小时以同样的方式签名；在开奖之前，除了本页公布的发布版本邮戳（每个都可证明是 BRC Works 的发布版本，绝不是名单）之外，发布地址不会签署任何其他内容，因此名单事后无法被调换。它的全部历史都是公开的%2。除发布版本邮戳外，它只应包含本次赠币活动的启动和名单；如果出现了其他内容，比如一个被放弃的早期启动，请向组织者问清原因。"],
+["{0} any address that held at least 50 BRC at block %1, or was paid by a mining pool (Cryptec Pool or Tabpool) in the 30 days up to that block. That block had passed before the giveaway was announced, so nobody could split coins into extra addresses for it. That's %2 addresses.", "{0}在区块 %1 时持有至少 50 BRC 的任何地址，或在截至该区块的 30 天内收到过矿池（Cryptec Pool 或 Tabpool）支付的任何地址。这个区块在赠币活动公布之前就已经过去了，所以没人能为此把币拆分到更多地址里。共 %2 个地址。"],
+["any address that held at least 50 BRC at block %1, or was paid by a mining pool (Cryptec Pool or Tabpool) in the 30 days up to that block. That block had passed before the giveaway was announced, so nobody could split coins into extra addresses for it. That's %2 addresses.", "在区块 %1 时持有至少 50 BRC 的任何地址，或在截至该区块的 30 天内收到过矿池（Cryptec Pool 或 Tabpool）支付的任何地址。该区块在赠币活动公布之前就已经过去了，所以没人能为此把币拆分到更多地址。共有 %2 个地址。"],
+["{0} drand beacon round %1, published at %2. The winner is SHA-256(\"BRC Works giveaway draw v1\", the entry list's fingerprint, the round and its signature) modulo the number of entries, counting from the first address in sorted order. Anyone can rerun it here.", "{0} drand 信标第 %1 轮，发布于 %2。中奖者为 SHA-256(\"BRC Works giveaway draw v1\", 参与名单的指纹, 轮次及其签名) 对参与数量取模，从排序后的第一个地址开始计数。任何人都可以在这里重新运行。"],
+["drand beacon round %1, published at %2. The winner is SHA-256(\"BRC Works giveaway draw v1\", the entry list's fingerprint, the round and its signature) modulo the number of entries, counting from the first address in sorted order. Anyone can rerun it here.", "drand 信标第 %1 轮，发布于 %2。中奖者 = SHA-256(\"BRC Works giveaway draw v1\"、参与名单的指纹、轮次及其签名) 对参与数量取模，从排序后的第一个地址开始计数。任何人都可以在这里重新计算。"],
+["From the launch to the draw, the release address made %1 locks other than published release postmarks. Only two are allowed: the launch and this list, so nobody could fix several lists and pick one later. No winner is shown.", "从发起到开奖，发布地址除已公布的发布版本邮戳外还做了 %1 次锁定。只允许两次：发起和这份名单，这样就没人能固定多份名单、事后再挑一份。因此不显示中奖者。"],
+["Pulse can't reach the helper servers right now, so it replays the last %1 real blocks before the %2 snapshot at %3× speed. It keeps trying and switches to live by itself as soon as one answers.", "Pulse 目前无法连接辅助服务器，所以它以 %3× 速度回放 %2 快照之前最后 %1 个真实区块。它会继续尝试，一旦有服务器响应就会自动切换到实时。"],
+["Nobody else could have written this exact text.%1 It proves which address signed it, not whose address that is: if they also sent their mailbox link signed on the chain, paste that here to check.", "没有其他人能写出这段完全相同的文字。%1它证明的是哪个地址签了名，而不是这个地址属于谁：如果对方也发来了在链上签名的信箱链接，把它粘贴到这里核对。"],
+["Sealed letter #%1 of %2 in the mailbox%3. When the entry list is published, check your address is on it before the draw: after the list is fixed on the chain it can't change.", "信箱中的密封信 #%1（共 %2 封）%3。参与名单公布后，请在开奖前确认你的地址在名单上：名单在链上确定后就无法更改。"],
+["This address didn't hold 50 BRC at block %1, and wasn't paid by a mining pool in the 30 days before it, so it can't enter. Check you pasted your mining or payout address.", "这个地址在区块 %1 时没有持有 50 BRC，在此之前的 30 天内也没有收到过矿池支付，所以不能参与。请检查你粘贴的是不是你的挖矿地址或出款地址。"],
+["%1 %2 not answering. That is the likely cause of the \"1/2 helper server\" message in the app. Mining continues through the other helpers and direct peer links.", "%1 没有响应。这很可能就是官方应用里出现「1/2 helper server」提示的原因。挖矿会通过其他辅助服务器和直接的节点连接继续进行。"],
+["The time beacon proves it was made after %1, but the block holding it claims a time more than an hour earlier. So it has no reliable \"existed by\" time.", "时间信标证明它是在 %1 之后创建的，但包含它的区块声称的时间却早了一个多小时。所以它没有可靠的「存在于某时间之前」的时间。"],
+["Since the public launch, one address found more than half of a day's blocks on %1 days, peaking at %2% on %3. From the full chain archive, through block %4.", "自公开上线以来，有 %1 天单个地址找到了当天一半以上的区块，最高在 %3 达到 %2%。数据来自完整的链存档，截至区块 %4。"],
+["Snapshot taken %1 from %2. This view can't reach the network. Opened as a file or on its own website, the page switches to live updates by itself.", "快照于 %1 从 %2 获取。此视图无法连接网络。以文件形式打开或在它自己的网站上打开时，页面会自动切换为实时更新。"],
+["The lock holding this message was made by %1, not by %2. Anyone can copy a shared message into a lock of their own, so this proves nothing about %3.", "包含这条消息的锁定是由 %1 创建的，而不是 %2。任何人都可以把公开的消息复制到自己的锁定中，所以这不能证明任何关于 %3 的事。"],
+["That looks like part of an address: it has %1 of the 64 characters, so the end was probably cut off when copying. Copy it again, all of it.", "这看起来只是地址的一部分：64 个字符里只有 %1 个，复制时结尾可能被截掉了。请重新完整复制。"],
+["Against %1 of network hashrate over the last 24 hours. Averages only: solo mining is a lottery, and a pool smooths it into a daily share.%2", "按过去 24 小时 %1 的全网算力计算。仅为平均值：单独挖矿全凭运气，矿池会把它平摊成每日的一份收益。%2"],
+["The release message is genuine, but the file you added is a different file: it may have been changed. Get %1 only from its official page.", "发布消息是真实的，但你添加的文件不是同一个文件：它可能被改动过。请只从官方页面获取 %1。"],
+["drand, a public randomness beacon run by independent organisations, publishes round {0} at {1}%3. Nobody can know it before then.", "drand 是由多个独立机构运营的公共随机信标，将于 {1} 发布第 {0} 轮%3。在此之前，没人能知道它。"],
+["This %1 isn't anywhere on the chain since postmarks began in July 2026. The coins were never locked, or the receipt was edited.", "自 2026 年 7 月邮戳功能上线以来，链上任何地方都找不到这个%1。这些币从未被锁定过，或者回执被改动过。"],
+["Careful: this address looks like %1 (%2…%3), but it isn't. Someone may be imitating it. Don't send coins here unless you are sure.", "注意：这个地址看起来像 %1（%2…%3），但其实不是。可能有人在仿冒它。除非你确定无误，否则不要向这里发送币。"],
+["{0} on %1. Nobody, including the organizer, can know it or change it in advance, and anyone can check the result on this page.", "{0} %1。任何人（包括组织者）都无法提前知道或更改它，任何人都可以在本页面核对结果。"],
+["The list was fixed on the chain by %1, too close to the draw at %2. It must be at least 6 hours earlier, so no winner is shown.", "名单在链上确定的时间不早于 %1，离 %2 的开奖太近。必须至少提前 6 小时，因此不显示中奖者。"],
+["%1 signed this link on the chain in block %2, and mailbox %3 signed it too. Letters sealed to that mailbox reach the owner of %4.", "%1 在区块 %2 中于链上签名了这个链接，信箱 %3 也签了名。密封给该信箱的信件会送达 %4 的所有者。"],
+["Line %1 of the code has a typo: it doesn't match its check [%2]. Compare that line with the paper, watching for 0/D and 8/B.", "代码第 %1 行有输入错误：与它的校验 [%2] 不符。请把这一行和纸上的内容对照，留意 0/D 和 8/B。"],
+["on %1. Nobody, including the organizer, can know it or change it in advance, and anyone can check the result on this page.", "，时间为 %1。没有人（包括组织者）能提前知道或更改它，任何人都可以在此页面上核对结果。"],
+["That has %1 characters, but an address has exactly 64. Something extra was copied with it. Copy just the address.", "这里有 %1 个字符，但地址正好是 64 个字符。复制时多带了别的内容。请只复制地址。"],
+["The postmark is real (block %1), but it's for a different file, or this one changed after it was postmarked.", "邮戳是真实的（区块 %1），但它对应的是另一个文件，或者这个文件在加盖邮戳后被改动过。"],
+["This release message was signed by %1, which is not the BRC Works release address. Don't use this file.", "这条发布消息是由 %1 签名的，它不是 BRC Works 的发布地址。不要使用这个文件。"],
+["Mailbox address {0}%2. Anyone can download every sealed letter from the BRC Mailbox to check the count.", "信箱地址 {0}%2。任何人都可以从 BRC Mailbox 下载所有密封信来核对数量。"],
+["%1 other helper server%2 it in block %3, but %4 doesn't. Don't rely on it until they agree. Try again later.", "另外 %1 个辅助服务器显示它在区块 %3 中，但 %4 没有。在它们一致之前，先别依赖这个结果。请稍后再试。"],
+["The draw round in the list commitment (%1) is not the one fixed at launch (%2), so no winner is shown.", "名单承诺中的开奖轮次（%1）与上线时确定的轮次（%2）不一致，因此不显示中奖者。"],
+["%1 payment%2 into the pool so far. Its balance is read straight from the chain, block by block.", "到目前为止共有 %1 笔付款进入奖池。奖池余额直接从链上逐个区块读取。"],
+["Live from %1, checked every 6 seconds. History through block %2 comes from the chain archive.", "实时数据来自 %1，每 6 秒检查一次。截至区块 %2 的历史数据来自区块链存档。"],
+["Open to the %1 addresses that held 50 BRC or more at block %2, or were paid by a mining pool.", "面向 %1 个地址开放：在区块 %2 时持有至少 50 BRC，或收到过矿池支付的地址。"],
+["Found {0} of the last %N1 blocks, none in the last few hours. About {1} of mining power. {2}", "在最近 %N1 个区块中找到了 {0} 个，过去几小时内没有新的。约占挖矿算力的 {1}。{2}"],
+["It says block %1, but it isn't there. Delete the \"Block:\" line to look for it everywhere.", "上面写的是区块 %1，但那里没有。删除「Block:」这一行，即可在所有区块中查找。"],
+["Only one operator's helper servers could be checked, so this can't be confirmed yet. %1", "只能检查到同一个运营者的辅助服务器，所以暂时还无法确认。%1"],
+["The block holding the %1 cannot be confirmed by two independent helper operators yet.", "包含%1的区块暂时还无法由两个独立的辅助服务器运营者确认。"],
+["%2. Anyone can download every sealed letter from the BRC Mailbox to check the count.", "%2。任何人都可以从 BRC 信箱下载所有密封信来核对数量。"],
+["Nobody else could have put this exact message on the chain. Signed in block %1, by %2.", "没有其他人能把这条完全相同的消息放到链上。在区块 %1 中签名，时间不晚于 %2。"],
+["This BRC Wallet file has a version (%1) BRC Vault doesn't know; it reads version 2.", "这个 BRC Wallet 文件的版本（%1）BRC Vault 无法识别；它只能读取版本 2。"],
+["This was signed on the chain by %1, an address made to look like %2. Don't trust it.", "这是由 %1 在链上签名的，这个地址被故意做得像 %2。不要相信它。"],
+["%1 Almost final: %2 of 6 confirmations. This page checks again at every new block.", "%1 即将最终确认：已有 %2/6 个确认。每出一个新区块，本页都会再检查一次。"],
+["Found {0} of the last %N1 blocks, the latest {1}. About {2} of mining power. {3}", "在最近 %N1 个区块中找到了 {0} 个，最近一个在 {1}。约占挖矿算力的 {2}。{3}"],
+["Word %1 isn't on the recovery word list. Check its spelling against the paper.", "第 %1 个词不在助记词列表中。请对照纸上的内容检查拼写。"],
+["Round %N1, %2 (%N3 seconds old: this computer's clock or the relays may be off)", "第 %N1 轮，%2（已过 %N3 秒：可能是这台电脑的时钟或中继服务器有偏差）"],
+["It's %1, which holds coins. A letter sealed to it can never be opened.", "这是 %1，它持有币。密封给它的信件永远无法打开。"],
+["Signed on the chain by the BRC Works release address in block %1, by %2.%3", "已由 BRC Works 发布地址在区块 %1 中于链上签名，时间不晚于 %2。%3"],
+["The mailbox didn't take the letter (error %1). Try again in a minute.", "信箱没有收下这封信（错误 %1）。请过一分钟再试。"],
+["At least %1 characters. A short sentence you'll remember works well.", "至少 %1 个字符。用一句你记得住的短句就很好。"],
+["You entered this address on %1; entering again doesn't add a chance.", "你已在 %1 用这个地址参与过；再次参与不会增加机会。"],
+["It was signed by %1, an address made to look like %2. Don't trust it.", "它由 %1 签名，这是一个故意仿冒 %2 的地址。不要相信它。"],
+["This backup is version %1; this copy of BRC Vault reads version %2.", "这个备份是版本 %1；当前这份 BRC Vault 读取的是版本 %2。"],
+["(%1 seconds old: this computer's clock or the relays may be off)", "（已过 %1 秒：这台电脑的时钟或中继可能不准）"],
+["This mailbox, %1, is made to look like %2. Don't send it anything.", "这个信箱 %1 被故意做得像 %2。不要向它发送任何内容。"],
+["That is %1 words. BrowserCoin recovery words are a list of 24.", "这是 %1 个词。BrowserCoin 助记词一共是 24 个。"],
+["%1 community helper%2 not answering. Both official seeds are up.", "%1 个社区辅助服务器没有响应。两个官方种子服务器都在线。"],
+["The %1 in this backup is damaged (expected %2 hex characters).", "此备份中的%1已损坏（应为 %2 个十六进制字符）。"],
+["It was sealed to %1, which holds coins and is not a mailbox.", "它被密封给了 %1，这个地址持有币，不是信箱。"],
+["of blocks in the last 24 hours: %1 of %2%3. Last block found %4.", "的区块（过去 24 小时）：%2 个中的 %1 个%3。最近一次找到区块：%4。"],
+["The %1 was not signed by the BRC Works release address.", "%1不是由 BRC Works 发布地址签名的。"],
+["The receipt's \"%1:\" should be %2 characters, 0–9 and a–f.", "回执中的「%1:」应为 %2 个字符，只能是 0–9 和 a–f。"],
+["The release address's lock for the %1 isn't in block %2.", "发布地址为%1创建的锁定不在区块 %2 中。"],
+["in block %1 by %2, by the BRC Works release address, {0}", "在区块 %1 中（%2），由 BRC Works 发布地址签名，{0}"],
+["The %1 has no \"Block:\" line, so it cannot be checked.", "%1没有「Block:」这一行，因此无法验证。"],
+["in block %1 by %2, by the BRC Works release address,", "在区块 %1 中（不晚于 %2），由 BRC Works 发布地址，"],
+["seed mod %1 = %2, so address number %3 in sorted order", "种子 mod %1 = %2，因此是排序后的第 %3 个地址"],
+["Nobody else could have written this exact text.%1", "没有其他人能写出这段完全相同的文字。%1"],
+["This %1 isn't in the block its receipt names.", "这个%1不在其回执所写的区块中。"],
+["%1 independent operators agree on this block", "%1 个独立运营方对这个区块看法一致"],
+["No activity found for this address yet (%1).", "这个地址暂时还没有任何活动（%1）。"],
+["Block %1 isn't on the chain at this helper.", "这个辅助服务器的链上没有区块 %1。"],
+["Expected %1 bytes (%2 hex characters), got %3.", "应为 %1 字节（%2 个十六进制字符），实际为 %3。"],
+["On the list: entry %1 of %2 in sorted order.%3", "在名单上：按排序是第 %1 个，共 %2 个。%3"],
+["The last %N1 blocks (about two weeks). {0}", "最近 %N1 个区块（约两周）。{0}"],
+["The %1 in this backup code are damaged.", "此备份码中的%1已损坏。"],
+["since the last block · %1 past expected", "距上一个区块 · 已超出预期 %1"],
+["found %N1 of the last %N2 blocks (%N3 hours).", "在最近 %N2 个区块（%N3 小时）中找到了 %N1 个。"],
+["%R1: over 1 GB, too large to check here", "%R1：超过 1 GB，太大，无法在这里检查"],
+["The receipt's \"%1:\" line is missing.", "回执中缺少 \"%1:\" 这一行。"],
+["Couldn't check the \"After\" block: %1", "无法检查「之后」区块：%1"],
+["%3. Nobody can know it before then.", "%3。在那之前，没有人能知道它。"],
+["Looking on the chain… blocks %1 to %2", "正在链上查找…区块 %1 至 %2"],
+["This file isn't %1 %2. Don't open it.", "这个文件不是 %1 %2。不要打开它。"],
+["%1 found %2 of the last %3 blocks (%4).", "%1 在最近 %3 个区块中找到了 %2 个（%4）。"],
+[", about %1 BRC a day at this pace", "，按这个速度每天约 %1 BRC"],
+["#%1 · waited %2 · %3 · %4 transaction%5", "#%1 · 等待了 %2 · %3 · %4 笔交易"],
+["Found {0} of the last %2 blocks", "在最近 %2 个区块中找到了 {0}"],
+["%1 entries, fingerprint {0} {1}", "共 %1 个报名，指纹 {0} {1}"],
+["Not BRC Works. It imitates %1.", "不是 BRC Works。它在冒充 %1。"],
+["Real. This file existed by %1.", "真实。这个文件在 %1 之前就已存在。"],
+["· as of block %1, catching up…", "· 截至区块 %1，正在同步…"],
+["%1 of 2 official helpers down", "2 个官方辅助服务器中有 %1 个离线"],
+["Prize sent: %1 BRC in block %2.", "奖金已发送：%1 BRC，在区块 %2 中。"],
+["%1 report a different block %2", "%1 个报告了不同的区块 %2"],
+["Found, not confirmed yet. %1", "已找到，尚未确认。%1"],
+["#%1 by balance of %2 holders ·", "在 %2 个持有者中余额排名第 %1 ·"],
+["Use at least %1 characters.", "请至少使用 %1 个字符。"],
+["%1 blocks, before pool fees", "%1 个区块，未扣除矿池费"],
+["One miner has %1% of blocks", "单个矿工挖出了 %1% 的区块"],
+["This mailbox belongs to %1.", "这个信箱属于 %1。"],
+["round %2, signature checked", "第 %2 轮，签名已验证"],
+["Showing the latest %1 of %2.", "显示最新的 %1 条（共 %2 条）。"],
+["%1 tab%2 on the seed helper", "种子辅助服务器上有 %1 个标签页"],
+["Mining concentrated (%1%)", "挖矿过于集中（%1%）"],
+["Top miner near half (%1%)", "头部矿工接近一半（%1%）"],
+["%1 community helper%2 down", "%1 个社区辅助服务器离线"],
+["About %1 · %2 blocks to go", "约 %1 · 还剩 %2 个区块"],
+["%1 entries, fingerprint", "%1 份报名，指纹"],
+["A sealed letter for %1.", "一封给 %1 的密封信。"],
+["Postmarked in block %1.%2", "已在区块 %1 中盖邮戳。%2"],
+["between %1 and %2 UTC on %3", "%3 UTC %1 到 %2 之间"],
+["Cryptec Pool: %N1 blocks", "Cryptec Pool：%N1 个区块"],
+["The %1 can't be read: %2", "无法读取%1：%2"],
+["Everyone else%1 miners", "其他所有人%1 个矿工"],
+["Downloaded %1 letters", "已下载 %1 封信件"],
+["of the last %2 blocks", "（过去 %2 个区块中）"],
+["Entries closed {0}.%2", "已于 {0} 截止报名。%2"],
+["%1 · %2 after the last%3", "%1 · 距上一个区块 %2%3"],
+["Real. Made after %1.", "真实。制作时间晚于 %1。"],
+["· real blocks at %1×", "· 真实区块，%1× 速度"],
+["· %N1:%N2 after the last", "· 比上一个晚 %N1:%N2"],
+["%1 sent · %2 BRC fees", "已发送 %1 · 手续费 %2 BRC"],
+["A mailbox link: %1.", "一个信箱链接：%1。"],
+["Preset from the %1.", "预设取自 %1。"],
+["%1 {0}, block time %3", "%1 {0}，出块时间 %3"],
+["· live to block %1", "· 实时同步到区块 %1"],
+["%1 · #%2 · BRC Pulse", "%1 · #%2 · BRC Pulse"],
+["Reading block %1…", "正在读取区块 %1…"],
+["Block #%1 · %2+%3 BRC", "区块 #%1 · %2+%3 BRC"],
+["%1 blocks behind", "落后 %1 个区块"],
+["%1 found block #%2", "%1 找到了区块 #%2"],
+["The official %1.", "官方%1。"],
+["live to block %1", "已实时同步到区块 %1"],
+["· last letter %1", "· 最后一封信 %1"],
+["Largest miner%2%", "最大矿工%2%"],
+[", block time %3", "，区块时间 %3"],
+[", letter ID %1…", "，信件 ID %1…"],
+["An address: %1.", "一个地址：%1。"],
+["Block #%1 found", "已找到区块 #%1"],
+["Last active #%1", "最近活跃于区块 #%1"],
+["between %1 and %2", "%1 到 %2 之间"],
+["in block %1 {0}", "在区块 %1 中{0}"],
+["%N1 transactions", "%N1 笔交易"],
+["%1% of the way", "已完成 %1%"],
+["Blocks %1 pace", "区块进度：%1"],
+["Real. Made %1.", "真实。制作于 %1。"],
+["as of block %1", "截至区块 %1"],
+["pays out at %1", "满 %1 时支付"],
+["%N1 transaction", "%N1 笔交易"],
+["%1 BRC earned", "已赚取 %1 BRC"],
+["Signed by %1.", "由 %1 签名。"],
+["used %1 time%2", "已使用 %1 次"],
+["%R1: reading…", "%R1：读取中…"],
+["in block %1", "在区块 %1 中"],
+["%N1h %N2m ago", "%N1 小时 %N2 分钟前"],
+["%N1 h %N2 min", "%N1 小时 %N2 分钟"],
+["%N1 blocks", "%N1 个区块"],
+["%N1 miners", "%N1 个矿工"],
+["%N1% mined", "已挖出 %N1%"],
+["%N1m ago", "%N1 分钟前"],
+["%N1s ago", "%N1 秒前"],
+["(in %1)", "（还有 %1）"],
+["%N1 ms", "%N1 毫秒"],
+["%N1d %N2h", "%N1 天 %N2 小时"],
+["%N1h %N2m", "%N1 小时 %N2 分钟"],
+["%N1m %N2s", "%N1 分 %N2 秒"],
+["%R1 answers but is behind, at block %N2, so Pulse reads from the other helpers. Mining is not affected.", "%R1 有响应，但进度落后，停在区块 %N2，所以 Pulse 改为从其他辅助服务器读取。挖矿不受影响。"],
+["%R1 answer but are behind, so Pulse reads from the other helpers. Mining is not affected.", "%R1 有响应，但进度落后，所以 Pulse 改为从其他辅助服务器读取。挖矿不受影响。"],
+["%N1 helper behind", "%N1 个辅助服务器落后"],
+["%N1 helpers behind", "%N1 个辅助服务器落后"],
+["Estimated value: %1", "估算价值：%1"],
+["Block %N1", "区块 %N1"],
+["The giveaway is over. {0} The winner, how the draw worked and how to check it yourself are below.", "赠币活动已结束。{0} 中奖者、开奖过程以及如何自己验证，见下文。"],
+["The whole prize pool, %N1 BRC, was sent to the winner in block %N2.", "整个奖池 %N1 BRC 已在第 %N2 区块发送给中奖者。"],
+["· sent to the winner in block %N1", "· 已在第 %N1 区块发送给中奖者"],
+["%N1 payments came into the pool. All of it, %N2 BRC, was sent to the winner in block %N3. Its balance is read straight from the chain, block by block.", "共有 %N1 笔付款进入奖池。全部 %N2 BRC 已在第 %N3 区块发送给中奖者。奖池余额直接从链上逐个区块读取。"],
+["✓ Confirmed by this page's own rerun of the draw, drand round %N1.", "✓ 已由本页自己重新开奖确认，drand 第 %N1 轮。"]
 ]
 }
