@@ -13,7 +13,8 @@ Or download it: dist/brc-pulse.html, save it, and open the saved file. It
 English / 中文: the button in the top bar switches the page to Simplified Chinese.
 It changes only the words shown, never keys, addresses, codes or what you type.
 
-BRC Works: Vault (https://pb-hash.github.io/brc-vault/) · Pulse.
+BRC Works: Vault (https://pb-hash.github.io/brc-vault/) · Post
+(https://brc-post.github.io/) · Pulse.
 Independent tools by pb-hash. Not part of the official BrowserCoin project.
 
 What it shows
@@ -35,6 +36,13 @@ What it shows
 - History since launch from the full chain archive: concentration, hashrate
   and miners per day.
 - Supply, burned coins, script locks and the countdown to the first halving.
+
+- Search, and a page for every block (#block=123456) and payment
+  (#block=123456&p=7).
+- Payments waiting for a block, the last 7 days against the 7 before, who holds
+  BRC, and the chain's records.
+- Is my app in sync? Compares the block your app shows with the network.
+- Alerts while the page is open, if you turn them on.
 
 Check it
 --------
@@ -60,7 +68,7 @@ the dashboard to look it up.
 - Your address never leaves your browser in full: the index is split into
   small files by the first three characters of the address, and the page finds
   yours on your device. It is remembered on your device only, until you click
-  Forget.
+  Forget. Saved addresses and their names are kept the same way.
 
 Estimated value
 ---------------

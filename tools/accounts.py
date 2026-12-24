@@ -84,7 +84,7 @@ def main():
     height = ts = 0
     supply = 0
     base_hour = None
-    held = 0                                  # addresses with a balance above zero, right now
+    held = 0                                  # addresses with a balance above zero right now, the burn address left out
     by_day = {}                               # day -> [holders at the end of the day, addresses active that day]
     active, cur_day = set(), None
     found = []                                # (time, miner) of every block, for the leaderboard windows
@@ -161,7 +161,7 @@ def main():
             m['recent'].append([h, t, 'mined', '', got, 0])
             m['days'][datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%d')] += 1
             for addr, was in before.items():
-                held += (A[addr]['bal'] > 0) - (was > 0)
+                if addr != DEAD: held += (A[addr]['bal'] > 0) - (was > 0)
                 active.add(addr)
             by_day[cur_day] = [held, len(active)]
             found.append((t, miner))
@@ -182,8 +182,9 @@ def main():
     ranked = sorted((a['bal'], k) for k, a in A.items())
     rank = {k: len(ranked) - i for i, (_, k) in enumerate(ranked)}
     holders = sum(1 for a in A.values() if a['bal'] > 0)
-    if holders != held:
-        raise SystemExit(f'holder count check failed: {held} counted block by block, {holders} at the end')
+    real = holders - (DEAD in A and A[DEAD]['bal'] > 0)
+    if real != held:
+        raise SystemExit(f'holder count check failed: {held} counted block by block, {real} at the end')
     shards = collections.defaultdict(dict)
     for k, a in A.items():
         rec = dict(b=str(a['bal']), n=a['nonce'], m=a['mined'], mw=str(a['minedWei']), iw=str(a['inWei']), ow=str(a['outWei']),

@@ -5,6 +5,45 @@ features, first number for changes to the page's data sources or security
 model. Test builds carry "-test.N" and are never published. The build code
 comes from the page's code alone, so the hourly data never changes it.
 
+2.3.0 (in progress, Dec 24, 2026)
+  - Search: a block number, a recent block ID, an address, part of a busy
+    address, a pool, or a name you gave. Press / to jump to it.
+  - Every block has its own page (#block=123456): who found it, when, what the
+    miner earned, every payment in it, its ID, and whether the other helper
+    servers have the same block. Arrow keys move between blocks. Every payment
+    has its own link too (#block=123456&p=7), to show someone it arrived.
+  - Payments waiting: what has been sent but isn't in a block yet, and how many
+    recent blocks were mined without any payments. My BRC shows your own
+    waiting payments above the balance.
+  - Is my app in sync? Type the block number your app shows (and its ID, to be
+    sure) and Pulse says whether it is current, behind, or on a split-off copy
+    of the chain, where mined coins don't count. The Helpers card also checks
+    every minute that the helper servers have the same chain.
+  - Who holds BRC: how many addresses hold how much, the 99 largest, and what
+    the largest 10 and 50 hold. Records: the chain's extremes since launch.
+  - Who is finding blocks: 7 days, 30 days and all time, next to 24 and 6 hours.
+  - The last 7 days against the 7 before, with Copy as text for sharing.
+  - Since launch: payments, holders and active addresses per day, and the daily
+    numbers as a spreadsheet.
+  - My BRC: save addresses with names and see them added up, a QR code to
+    receive, activity filters, and spreadsheets of your activity and of every
+    day since the address began.
+  - Alerts, while Pulse is open in a tab: a saved address finds a block or
+    coins move, one miner passes half, no block for 20 minutes, any block.
+  - Mining calculator: week, month and year, pool fee, a goal, and the power
+    bill.
+  - Light or dark by choice (it followed the device before), and an icon when
+    added to a phone's home screen.
+  - The finished giveaway moves from the top of the page to the BRC Works tiles.
+  - Easier to read: weak grey text is darker, in both themes.
+  - New in the hourly index: a/top.json (tools/accounts.py), also built into the
+    page. Counting holders block by block is checked against the final balances.
+  - Names, saved addresses, alert choices and calculator numbers stay in this
+    browser. New requests to the helper servers: /mempool, and one block a
+    minute from each for the chain check.
+  - Tests: tests/more_page_test.py plays the helper servers from the chain
+    archive, so it needs no network.
+
 2.2.2 (Dec 20, 2026)
   - Build only, the page is unchanged: the hourly "Publish site" build no
     longer fails when a helper answers its first check and then stalls while

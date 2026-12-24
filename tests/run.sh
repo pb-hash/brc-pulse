@@ -19,4 +19,9 @@ for v in paid paid-wrong; do
 done
 python3 tests/giveaway_page_test.py build-test/gv-open.html build-test/gv-drawn.html $POST/build/giveaway-chain.json $POST/build/giveaway-fixture.json $POST/build/seal-core.mjs build-test build-test/gv-drawn-nocommit.html build-test/gv-drawn-late.html build-test/gv-open-nolaunch.html build-test/gv-drawn-moved.html build-test/gv-drawn-rel.html build-test/gv-paid.html build-test/gv-paid-wrong.html
 python3 tests/i18n_page_test.py build-test/stamps.html build-test/gv-open.html $POST/build/seal-core.mjs build-test/i18n
+# Search, blocks, waiting payments, saved addresses, alerts: needs the chain archive and its index (tools/).
+if [ -d archive ] && [ -f _site/a/top.json ]; then
+  python3 build.py history.json --tops _site/a/top.json > /dev/null && cp dist/brc-pulse.html build-test/more.html
+  python3 tests/more_page_test.py build-test/more.html archive _site/a build-test/more
+else echo "SKIPPED tests/more_page_test.py: run tools/fetch_archive.py archive and tools/accounts.py archive _site/a first"; fi
 git checkout -q dist   # test builds never replace the published page

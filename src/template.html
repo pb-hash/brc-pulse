@@ -16,8 +16,8 @@
   --sunken: #f0f2f5;
   --ink: #101318;
   --ink-2: #3a414c;
-  --muted: #69717d;
-  --faint: #9aa1ab;
+  --muted: #5d6470;
+  --faint: #6c7480;
   --hairline: #e3e6eb;
   --hairline-strong: #d3d8df;
   --mark: #353535;
@@ -40,7 +40,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas: #0f1115; --surface: #171a20; --sunken: #13161b; --ink: #eef0f4; --ink-2: #c0c5ce; --muted: #8b929e; --faint: #626976;
+    --canvas: #0f1115; --surface: #171a20; --sunken: #13161b; --ink: #eef0f4; --ink-2: #c0c5ce; --muted: #8b929e; --faint: #8a919e;
     --hairline: #252a33; --hairline-strong: #323844; --mark: #e8eaee; --mark-hi: #ffffff; --mark-lo: #bfc3cc; --brand: #7d7aff; --brand-deep: #a09eff; --brand-tint: #1f1f42;
     --good: #34c495; --good-tint: #10281f; --caution: #e5a845; --caution-tint: #2b2211; --danger: #f2735e; --danger-tint: #321612;
     --c1: #7d7aff; --c2: #d6d9df; --c3: #bdbbff; --c4: #2fc2b6; --c5: #f0aa50; --c6: #8f96a2; --c7: #ef7aa2; --c8: #5aa3ea; --c9: #c48a57; --c10: #82c46a; --rest: #323844;
@@ -49,7 +49,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --canvas: #0f1115; --surface: #171a20; --sunken: #13161b; --ink: #eef0f4; --ink-2: #c0c5ce; --muted: #8b929e; --faint: #626976;
+  --canvas: #0f1115; --surface: #171a20; --sunken: #13161b; --ink: #eef0f4; --ink-2: #c0c5ce; --muted: #8b929e; --faint: #8a919e;
   --hairline: #252a33; --hairline-strong: #323844; --mark: #e8eaee; --mark-hi: #ffffff; --mark-lo: #bfc3cc; --brand: #7d7aff; --brand-deep: #a09eff; --brand-tint: #1f1f42;
   --good: #34c495; --good-tint: #10281f; --caution: #e5a845; --caution-tint: #2b2211; --danger: #f2735e; --danger-tint: #321612;
   --c1: #7d7aff; --c2: #d6d9df; --c3: #bdbbff; --c4: #2fc2b6; --c5: #f0aa50; --c6: #8f96a2; --c7: #ef7aa2; --c8: #5aa3ea; --c9: #c48a57; --c10: #82c46a; --rest: #323844;
@@ -715,8 +715,9 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <dl class="kv b-kv" id="b-kv"></dl>
       <dl class="stamp-facts" id="b-ids"></dl>
       <dl class="stamp-facts"><div><dt>Do others agree?</dt><dd id="b-agree" role="status"></dd></div></dl>
+      <div class="b-pay" id="b-pay" hidden></div>
       <h2 class="b-h" id="b-txh"></h2><p class="fine b-p" id="b-txp"></p>
-      <div class="tbl" id="b-tbl"><table><thead><tr><th>What</th><th>From</th><th>To</th><th class="r">Amount</th></tr></thead><tbody id="b-rows"></tbody></table></div>
+      <div class="tbl" id="b-tbl"><table><thead><tr><th>What</th><th>From</th><th>To</th><th class="r">Amount</th><th><span class="sr">Link</span></th></tr></thead><tbody id="b-rows"></tbody></table></div>
       <button type="button" class="btn-ghost" id="b-all" style="margin-top:14px" hidden></button>
     </div>
   </section>
@@ -965,6 +966,16 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <div class="tbl"><table><thead><tr><th>Block</th><th>Found</th><th class="r">Wait</th><th>Miner</th><th class="r" title="Coin transfers and script transactions in the block. The 50 BRC reward is not counted.">Transactions</th></tr></thead><tbody id="recent"></tbody></table></div>
     </section>
   </div>
+
+  <section class="card pad" id="week" aria-labelledby="wk-h">
+    <div class="sh">
+      <svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>
+      <h2 id="wk-h">The last 7 days</h2>
+      <div class="tools"><button type="button" class="btn-ghost" id="wk-copy">Copy as text</button></div>
+      <p id="wk-p">Compared with the 7 days before.</p>
+    </div>
+    <div class="wk" id="wk"></div>
+  </section>
 
   <section class="card pad" id="waiting" aria-labelledby="wt-h">
     <div class="sh">
@@ -1962,8 +1973,8 @@ function route() {
     setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial();
     $('stamp-receipt').value = t; checkAny(); return;
   }
-  const bm = location.hash.match(/^#block=(\d{1,9})$/);
-  if (bm && Number(bm[1]) > 0) { setView('block'); M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bm[1])); return; }
+  const bm = location.hash.match(/^#block=(\d{1,9})(?:&p=(\d{1,5}))?$/);
+  if (bm && Number(bm[1]) > 0) { setView('block'); if (M.addr) BV.from = M.addr; M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bm[1]), bm[2] ? Number(bm[2]) : 0); return; }
   BV.tok++;
   if (location.hash === '#stamp') { setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial(); return; }
   const m = location.hash.match(/^#my(?:=([0-9a-fA-F]{64}))?$/);

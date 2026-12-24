@@ -43,7 +43,7 @@ function useTops(d) {
   if (!d || !Array.isArray(d.top) || !d.miners || (TOPS.d && d.h <= TOPS.d.h)) return;
   d.top = d.top.filter((x) => isAddr(x[0]) && /^\d+$/.test(x[1])); TOPS.d = d;
   const by = new Map((d.days || []).map((x) => [x[0], x])); for (const x of DAYS) { const e = by.get(x.d); if (e) { x.holders = e[1]; x.active = e[2]; } }
-  renderHolders(); renderRecords(); if (S.valReady) { drawHistory(); if (typeof S.win === 'string') render(); }
+  renderHolders(); renderRecords(); renderWeek(); if (S.valReady) { drawHistory(); if (typeof S.win === 'string') render(); }
 }
 async function loadTops() {
   if (TOPS.busy || Date.now() < TOPS.retryAt) return TOPS.d;
@@ -94,6 +94,26 @@ function renderRecords() {
   $('rec-list').innerHTML = rows.map(([a, b, c]) => `<li><span><b>${a}</b><small>${c}</small></span><span>${b}</span></li>`).join('');
 }
 
+/* ---- the last 7 full days against the 7 before, and the same as text to share ---- */
+function weekStats() {
+  const a = DAYS.slice(-7), b = DAYS.slice(-14, -7); if (a.length < 7 || b.length < 7) return null;
+  const sum = (d, k) => d.reduce((s, x) => s + (x[k] || 0), 0), end = (d, k) => d[d.length - 1][k], pct = (x, y) => (y ? (100 * (x - y)) / y : 0);
+  const w = [['Blocks found', fmt(sum(a, 'blocks')), pct(sum(a, 'blocks'), sum(b, 'blocks'))], ['Average hashrate', rate(sum(a, 'hr') / 7, true), pct(sum(a, 'hr'), sum(b, 'hr'))], ['Payments', fmt(sum(a, 'tx')), pct(sum(a, 'tx'), sum(b, 'tx'))]];
+  if (end(a, 'holders') != null && end(b, 'holders') != null) { const n = end(a, 'holders') - end(b, 'holders'); w.push(['Addresses with BRC', fmt(end(a, 'holders')), null, `${n > 0 ? '+' : n < 0 ? '−' : ''}${fmt(Math.abs(n))}`]); }
+  return { w, from: a[0].d, to: a[6].d };
+}
+const chg = (p) => (Math.abs(p) < 0.5 ? 'About the same' : `${p > 0 ? '+' : '−'}${Math.abs(p) >= 1000 ? fmt(Math.abs(p)) : Math.abs(p).toFixed(0)}%`);
+const wkDay = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+function renderWeek() {
+  const x = weekStats(); $('week').hidden = !x; if (!x) return;
+  $('wk-p').textContent = `${wkDay(x.from)} to ${wkDay(x.to)}, compared with the 7 days before.`;
+  $('wk').innerHTML = x.w.map(([k, v, p, d]) => `<div><span class="label">${k}</span><b>${v}</b><span class="wk-c ${(p ?? parseFloat(d.replace('−', '-'))) > 0.5 ? 'amt-in' : (p ?? parseFloat(d.replace('−', '-'))) < -0.5 ? 'amt-out' : ''}">${d || chg(p)}</span></div>`).join('');
+}
+$('wk-copy').addEventListener('click', () => {
+  const x = weekStats(); if (!x) return; const day = windowOf(DAY), top = (100 * day.ranked[0][1]) / day.total;
+  copyText($('wk-copy'), [`BrowserCoin, ${wkDay(x.from)} to ${wkDay(x.to)}`, ...x.w.map(([k, v, p, d]) => `${k}: ${v} (${d || chg(p).toLowerCase()})`), `Largest miner right now: ${top.toFixed(0)}% of blocks`, `Block ${fmt(last().h)}, ${fmt(HALVING - last().h)} to the first halving`, 'https://pb-hash.github.io/brc-pulse/'].join('\n'));
+});
+
 /* ---- one transaction, wherever it comes from ---- */
 function parseOne(x) {   // a raw transaction in hex, as the helpers' waiting list gives it
   if (typeof x !== 'string' || x.length < 304 || x.length > 40000 || x.length % 2 || !/^[0-9a-f]+$/.test(x)) return null;
@@ -132,9 +152,9 @@ function renderPending() {
 }
 
 /* ---- a block's own page: #block=123456 ---- */
-const BV = { h: 0, tok: 0, all: false, d: null };
-async function showBlock(h) {
-  const tok = ++BV.tok; BV.h = h; BV.all = false; BV.d = null; const tip = last().h;
+const BV = { h: 0, tok: 0, all: false, d: null, p: 0, from: null };
+async function showBlock(h, p = 0) {
+  const tok = ++BV.tok; BV.h = h; BV.p = p; BV.all = false; BV.d = null; const tip = last().h;
   $('b-title').innerHTML = `<span class="h">#</span>${fmt(h)}`; $('b-prev').disabled = h <= 1; $('b-next').disabled = h >= tip;
   $('b-body').hidden = true; $('b-msg').hidden = false; $('b-msg').className = 'msg'; $('b-msg').textContent = 'Reading the block…'; document.title = `Block #${fmt(h)} · BRC Pulse`;
   try {
@@ -162,12 +182,16 @@ function renderBlock() {
   $('b-ids').innerHTML = `<div><dt>Block ID</dt><dd>${id(blk.id)}</dd></div><div><dt>Block before</dt><dd>${h > 1 ? `<a href="#block=${h - 1}">${id(D.prev)}</a>` : id(D.prev)}</dd></div>`;
   $('b-txh').textContent = txs.length ? `Payments in this block (${fmt(txs.length)})` : 'No payments in this block';
   $('b-txp').textContent = txs.length ? 'In the order the miner put them.' : 'The miner still earns the block reward. Payments that were waiting stay in line for the next block.';
-  const show = BV.all ? txs : txs.slice(0, 50), mine = new Set([store.get(), ...BOOK.list.map((x) => x.a)]);
+  // One payment, linked to: #block=123456&p=7 is the seventh payment in that block.
+  const one = BV.p ? txs[BV.p - 1] : null, box = $('b-pay'); box.hidden = !BV.p;
+  if (BV.p) box.innerHTML = one ? `<span class="label">Payment ${BV.p} of ${txs.length}</span><b>${brc(paid(one), false)} BRC</b><dl><dt>From</dt><dd>${one.from ? `<a class="mono wrapid" href="#my=${one.from}">${one.from}</a>` : 'a script'}</dd><dt>To</dt><dd>${one.to ? `<a class="mono wrapid" href="#my=${one.to}">${one.to}</a>` : 'a script'}</dd><dt>Fee</dt><dd>${brc(one.fee, false)} BRC</dd></dl><p class="fine">${deep >= 10 ? 'Settled: it is in the chain, with enough blocks after it.' : 'In the chain. Give it a few more blocks to settle.'}</p><button type="button" class="btn-ghost" data-pay="${BV.p}">Copy a link to this payment</button>` : `<p class="fine">There is no payment ${BV.p} in this block.</p>`;
+  const show = BV.all || BV.p > 50 ? txs : txs.slice(0, 50), mine = new Set([BV.from, store.get(), ...BOOK.list.map((x) => x.a)]);
   $('b-tbl').hidden = !txs.length;
-  $('b-rows').innerHTML = show.map((t) => `<tr class="${mine.has(t.from) || mine.has(t.to) ? 'mine' : ''}"><td>${kindSay[t.k]}</td><td>${t.from ? nameLink(t.from) : '–'}</td><td>${t.to ? nameLink(t.to) : '–'}</td><td class="r"><b>${brc(paid(t), false)}</b><small>fee ${brc(t.fee, false)}</small></td></tr>`).join('');
-  $('b-all').hidden = txs.length <= 50 || BV.all; $('b-all').textContent = `Show all ${fmt(txs.length)}`;
+  $('b-rows').innerHTML = show.map((t, i) => `<tr class="${i + 1 === BV.p ? 'mine picked' : mine.has(t.from) || mine.has(t.to) ? 'mine' : ''}"><td>${kindSay[t.k]}</td><td>${t.from ? nameLink(t.from) : '–'}</td><td>${t.to ? nameLink(t.to) : '–'}</td><td class="r"><b>${brc(paid(t), false)}</b><small>fee ${brc(t.fee, false)}</small></td><td class="lk"><a href="#block=${h}&p=${i + 1}" aria-label="Open payment ${i + 1}" title="Open this payment"><svg aria-hidden="true"><use href="#i-go"/></svg></a></td></tr>`).join('');
+  $('b-all').hidden = txs.length <= 50 || BV.all || BV.p > 50; $('b-all').textContent = `Show all ${fmt(txs.length)}`;
 }
 $('b-all').addEventListener('click', () => { BV.all = true; renderBlock(); });
+$('b-pay').addEventListener('click', (e) => { const b = e.target.closest('button[data-pay]'); if (b) copyText(b, `https://pb-hash.github.io/brc-pulse/#block=${BV.h}&p=${b.dataset.pay}`); });
 $('b-prev').addEventListener('click', () => { location.hash = `block=${BV.h - 1}`; });
 $('b-next').addEventListener('click', () => { location.hash = `block=${BV.h + 1}`; });
 $('b-link').addEventListener('click', () => copyText($('b-link'), `https://pb-hash.github.io/brc-pulse/#block=${BV.h}`));
@@ -396,7 +420,7 @@ $('cm-per').addEventListener('click', (e) => { const b = e.target.closest('butto
 for (const id of ['c-fee', 'c-goal', 'c-w', 'c-kwh']) $(id).addEventListener('input', () => { renderCalcMore(); prefs.set('brc-pulse:calc', { fee: $('c-fee').value, goal: $('c-goal').value, w: $('c-w').value, kwh: $('c-kwh').value }); });
 { const c = prefs.get('brc-pulse:calc', null); if (c) for (const [k, id] of [['fee', 'c-fee'], ['goal', 'c-goal'], ['w', 'c-w'], ['kwh', 'c-kwh']]) if (typeof c[k] === 'string' && c[k].length < 12) $(id).value = c[k]; }
 
-useTops(SNAP.tops);
+useTops(SNAP.tops); renderWeek();
 
 /* ---- the clock behind all of it ---- */
 let moreTip = 0;

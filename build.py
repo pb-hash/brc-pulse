@@ -218,7 +218,7 @@ def main():
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
         '<!-- Only this page\'s own script runs, and it can only talk to the BrowserCoin helper servers, the drand beacon and the BRC Mailbox. -->',
         f'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-{sha}\'; style-src \'unsafe-inline\'; '
-        f'font-src data:; img-src data:; connect-src {connect} https://pb-hash.github.io; base-uri \'none\'; form-action \'none\'">',
+        f'font-src data:; img-src data: https://pb-hash.github.io/brc-pulse/; manifest-src https://pb-hash.github.io/brc-pulse/; connect-src {connect} https://pb-hash.github.io; base-uri \'none\'; form-action \'none\'">',
         '<meta name="referrer" content="no-referrer">',
         '<meta name="theme-color" content="#f5f6f8">',
         '<meta property="og:type" content="website">',
@@ -229,6 +229,9 @@ def main():
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
+        # Add to Home Screen: name and icon only, no service worker, nothing kept or run in the background.
+        f'<link rel="apple-touch-icon" href="{SITE}icon.png">',
+        f'<link rel="manifest" href="{SITE}manifest.webmanifest">',
     ]) + '\n'
     html = '<!doctype html>\n<html lang="en">\n' + html.replace('<!--__HEAD__-->\n', head)
     if site:
@@ -236,6 +239,9 @@ def main():
         open(os.path.join(site, 'index.html'), 'w').write(html)
         open(os.path.join(site, '.nojekyll'), 'w').write('')
         shutil.copy(os.path.join(HERE, 'brand', 'brc-pulse-social.png'), os.path.join(site, 'og.png'))
+        shutil.copy(os.path.join(HERE, 'brand', 'brc-pulse-app-icon.png'), os.path.join(site, 'icon.png'))
+        json.dump(dict(name='BRC Pulse', short_name='BRC Pulse', description=DESC, start_url='./', scope='./', display='standalone', background_color='#f5f6f8', theme_color='#f5f6f8',
+                       icons=[dict(src='icon.png', sizes='any', type='image/png')]), open(os.path.join(site, 'manifest.webmanifest'), 'w'))
         # The giveaway's published lists, next to the page (giveaway/eligible.json, giveaway/entries.json).
         gdir = os.path.join(HERE, 'giveaway')
         if os.path.isdir(gdir):
