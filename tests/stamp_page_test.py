@@ -234,7 +234,8 @@ with sync_playwright() as pw:
     check(fx['chainLink'])
     expect(page.locator('#stamp-verdict')).to_contain_text('This mailbox belongs to', timeout=30000)
     expect(page.locator('#stamp-facts')).to_contain_text("the mailbox's own signature agrees")
-    assert '#to=' in page.locator('#v-acts a').get_attribute('href')
+    hrefs = [x.get_attribute('href') for x in page.locator('#v-acts a').all()]; assert len(hrefs) == 2 and hrefs[0].startswith('https://brc-post.github.io/mail/#to=') and hrefs[1].startswith('https://brc-post.github.io/#to='), hrefs
+    assert json.loads(page.evaluate("localStorage.getItem('brc-pulse:boxes')") or '{}') in ({}, {fx['linkCoin'] if 'linkCoin' in fx else fx['owner']: hrefs[0].split('=')[1]})
     ok('a mailbox link is checked on both sides: the coin address on the chain, the mailbox by its signature')
     check(fx['chainCopy'])
     expect(page.locator('#stamp-verdict')).to_contain_text('Not on the chain yet.', timeout=30000)
@@ -310,7 +311,7 @@ console.log(JSON.stringify({{ signed: c.signMessage(w, "I'm the one you met at t
     expect(vd).to_contain_text('A sealed letter for ' + g['to'][:6])
     page.fill('#stamp-receipt', 'https://brc-post.github.io/#to=' + g['to']); page.click('#stamp-go')
     expect(vd).to_contain_text('A mailbox link: ' + g['to'][:6])
-    assert page.locator('#v-acts a').get_attribute('href') == 'https://brc-post.github.io/#to=' + g['to']
+    assert [x.get_attribute('href') for x in page.locator('#v-acts a').all()] == ['https://brc-post.github.io/mail/#to=' + g['to'], 'https://brc-post.github.io/#to=' + g['to']]
     ok('a sealed letter says whose mailbox it is for; a mailbox link offers to write to it in BRC Post')
     spaced = ' '.join(fx['relAddress'][i:i + 8] for i in range(0, 64, 8)).upper()
     page.fill('#stamp-receipt', spaced); page.click('#stamp-go')

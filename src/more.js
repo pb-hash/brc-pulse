@@ -154,8 +154,8 @@ function renderPending() {
 
 /* ---- a block's own page: #block=123456 ---- */
 const BV = { h: 0, tok: 0, all: false, d: null, p: 0, from: null };
-async function showBlock(h, p = 0) {
-  const tok = ++BV.tok; BV.h = h; BV.p = p; BV.all = false; BV.d = null; const tip = last().h;
+async function showBlock(h, p = 0, want = null) {
+  const tok = ++BV.tok; BV.h = h; BV.p = p; BV.want = want; BV.all = false; BV.d = null; const tip = last().h;
   $('b-title').innerHTML = `<span class="h">#</span>${fmt(h)}`; $('b-prev').disabled = h <= 1; $('b-next').disabled = h >= tip;
   $('b-body').hidden = true; $('b-msg').hidden = false; $('b-msg').className = 'msg'; $('b-msg').textContent = 'Reading the block…'; document.title = `Block #${fmt(h)} · BRC Pulse`;
   try {
@@ -172,6 +172,19 @@ async function showBlock(h, p = 0) {
     $('b-agree').className = c.disagree ? 'amt-out' : '';
   } catch (e) { if (tok === BV.tok) { $('b-msg').hidden = false; $('b-msg').className = 'msg danger'; $('b-msg').textContent = /fetch|abort|HTTP|network|load failed/i.test(e.message) ? "Couldn't reach a helper server. Check your connection and try again." : e.message; } }
 }
+/* A payment link from BRC Mail can also say what was asked for (&to=address&amt=12.5), so the two can be compared here. */
+const toUnits = (s) => { const [i, f = ''] = s.split('.'); return BigInt(i) * 100000000n + BigInt(f.padEnd(8, '0')); };
+function wantLine(t) {
+  const w = BV.want; if (!w || !t) return '';
+  const got = paid(t), ask = toUnits(w.amt), who = t.to === w.to, fake = who ? null : lookalikeOf(w.to);
+  const say = !who ? 'This payment went to a different address than the one that asked.' : got < ask ? `This is less than what was asked for: ${brc(ask, false)} BRC.` : got > ask ? `It went to the address that asked, and it is more than the ${brc(ask, false)} BRC asked for.` : 'It matches: the right address and the right amount.';
+  return `<p class="want ${who && got >= ask ? 'ok' : 'no'}">${say}</p>${fake ? '<p class="want no">Careful: the address that asked imitates an official BRC Works address.</p>' : ''}<p class="fine">Compared with the address and amount in your link. Check they are the ones you agreed on.</p>`;
+}
+/* Mailboxes whose link was found on the chain here: coin address -> mailbox. A coin address alone is never treated as a mailbox. */
+const boxes = () => { const v = prefs.get('brc-pulse:boxes', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
+function keepBox(coin, mb) { const v = boxes(); v[coin] = mb; const k = Object.keys(v); if (k.length > 200) delete v[k[0]]; prefs.set('brc-pulse:boxes', v); }
+function renderBox(a) { const mb = boxes()[a], n = $('a-box'); n.hidden = !(isAddr(mb) && !lookalikeOf(a)); if (!n.hidden) $('a-box-mail').href = `${MAIL_URL}#to=${mb}`; }
+$('a-box-forget').addEventListener('click', () => { const v = boxes(); delete v[M.addr]; prefs.set('brc-pulse:boxes', Object.keys(v).length ? v : null); renderBox(M.addr); });
 function renderBlock() {
   const D = BV.d; if (!D) return; const { h, blk, txs, d } = D, fees = txs.reduce((s, t) => s + t.fee, 0n), moved = txs.reduce((s, t) => s + paid(t), 0n), deep = Math.max(0, last().h - h);
   const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`, id = (x) => `<span class="mono wrapid">${x}</span>`;
@@ -185,7 +198,7 @@ function renderBlock() {
   $('b-txp').textContent = txs.length ? 'In the order the miner put them.' : 'The miner still earns the block reward. Payments that were waiting stay in line for the next block.';
   // One payment, linked to: #block=123456&p=7 is the seventh payment in that block.
   const one = BV.p ? txs[BV.p - 1] : null, box = $('b-pay'); box.hidden = !BV.p;
-  if (BV.p) box.innerHTML = one ? `<span class="label">Payment ${BV.p} of ${txs.length}</span><b>${brc(paid(one), false)} BRC</b><dl><dt>From</dt><dd>${one.from ? `<a class="mono wrapid" href="#my=${one.from}">${one.from}</a>` : 'a script'}</dd><dt>To</dt><dd>${one.to ? `<a class="mono wrapid" href="#my=${one.to}">${one.to}</a>` : 'a script'}</dd><dt>Fee</dt><dd>${brc(one.fee, false)} BRC</dd></dl><p class="fine">${deep >= 10 ? 'Settled: it is in the chain, with enough blocks after it.' : 'In the chain. Give it a few more blocks to settle.'}</p><button type="button" class="btn-ghost" data-pay="${BV.p}">Copy a link to this payment</button>` : `<p class="fine">There is no payment ${BV.p} in this block.</p>`;
+  if (BV.p) box.innerHTML = one ? `<span class="label">Payment ${BV.p} of ${txs.length}</span><b>${brc(paid(one), false)} BRC</b><dl><dt>From</dt><dd>${one.from ? `<a class="mono wrapid" href="#my=${one.from}">${one.from}</a>` : 'a script'}</dd><dt>To</dt><dd>${one.to ? `<a class="mono wrapid" href="#my=${one.to}">${one.to}</a>` : 'a script'}</dd><dt>Fee</dt><dd>${brc(one.fee, false)} BRC</dd></dl>${wantLine(one)}<p class="fine">${deep >= 10 ? 'Settled: it is in the chain, with enough blocks after it.' : 'In the chain. Give it a few more blocks to settle.'}</p><button type="button" class="btn-ghost" data-pay="${BV.p}">Copy a link to this payment</button>` : `<p class="fine">There is no payment ${BV.p} in this block.</p>`;
   const show = BV.all || BV.p > 50 ? txs : txs.slice(0, 50), mine = new Set([BV.from, store.get(), ...BOOK.list.map((x) => x.a)]);
   $('b-tbl').hidden = !txs.length;
   $('b-rows').innerHTML = show.map((t, i) => `<tr class="${i + 1 === BV.p ? 'mine picked' : mine.has(t.from) || mine.has(t.to) ? 'mine' : ''}"><td>${kindSay[t.k]}</td><td>${t.from ? nameLink(t.from) : '–'}</td><td>${t.to ? nameLink(t.to) : '–'}</td><td class="r"><b>${brc(paid(t), false)}</b><small>fee ${brc(t.fee, false)}</small></td><td class="lk"><a href="#block=${h}&p=${i + 1}" aria-label="Open payment ${i + 1}" title="Open this payment"><svg aria-hidden="true"><use href="#i-go"/></svg></a></td></tr>`).join('');

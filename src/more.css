@@ -52,3 +52,7 @@ dialog.sheet { width: min(430px, calc(100vw - 28px)); max-height: calc(100dvh - 
 /* White words on the lighter indigo of the dark theme were hard to read: filled buttons keep the deeper one. */
 :root[data-theme="dark"] :is(.lookup button, .stamp-form .go, .presets button[aria-pressed="true"]), :root[data-theme="dark"] body[data-view="my"] .nav a.my-link { background: #5956fd; border-color: #5956fd; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.lookup button, .stamp-form .go, .presets button[aria-pressed="true"]), :root:not([data-theme="light"]) body[data-view="my"] .nav a.my-link { background: #5956fd; border-color: #5956fd; } }
+
+.want { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; font-weight: 600; } .want.ok { background: var(--good-tint); color: var(--good); } .want.no { background: var(--danger-tint, rgba(180, 35, 24, .1)); color: var(--danger); }
+.a-box { font-size: .9rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0; } .a-box[hidden] { display: none; } .link-btn { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 26rem) { .family a, .family .cur { padding: 0 5px !important; } }

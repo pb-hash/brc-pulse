@@ -810,7 +810,18 @@
 "This address imitates a known one, so Pulse won't save it. Look at the warning on this page.": "这个地址在模仿一个已知地址，所以 Pulse 不会保存它。请看本页的警告。",
 "That name belongs to a known address. Pick another.": "这个名字属于一个已知地址。请换一个。",
 "Asking the helper servers…": "正在询问辅助服务器…",
-"The helper servers disagree with each other right now, so the chain may be split and there is no sure answer. Wait before relying on a new payment, and compare again in a few minutes.": "辅助服务器目前说法不一，链可能分叉了，现在没有确定的答案。先不要依赖新的付款，几分钟后再比较。"
+"The helper servers disagree with each other right now, so the chain may be split and there is no sure answer. Wait before relying on a new payment, and compare again in a few minutes.": "辅助服务器目前说法不一，链可能分叉了，现在没有确定的答案。先不要依赖新的付款，几分钟后再比较。",
+"Mail delivers it": "Mail 负责投递",
+"Open BRC Mail, private letters and chats": "打开 BRC Mail：私密信件和聊天",
+"Write to them in BRC Mail": "在 BRC Mail 中写信给对方",
+"Seal a letter in BRC Post": "在 BRC Post 中密封一封信",
+"Deliver it · BRC Mail": "投递 · BRC Mail",
+"Private letters and chats that arrive by themselves. No email address or phone number; same mailbox as BRC Post.": "自动送达的私密信件和聊天。不需要邮箱地址或电话号码；与 BRC Post 使用同一个信箱。",
+"You checked this address's mailbox on the chain.": "你已在链上核实过这个地址的信箱。",
+"This payment went to a different address than the one that asked.": "这笔付款去了另一个地址，不是请求付款的地址。",
+"It matches: the right address and the right amount.": "相符：地址和金额都正确。",
+"Careful: the address that asked imitates an official BRC Works address.": "小心：请求付款的地址在模仿 BRC Works 官方地址。",
+"Compared with the address and amount in your link. Check they are the ones you agreed on.": "与链接中的地址和金额对比。请确认这就是你们约定的。"
 },
 "p": [
 ["Your app has a different block #%N1. The newest blocks can race for a moment, so compare again in a few minutes. If it still differs then, your app is on a split-off copy of the chain.", "你的应用的区块 #%N1 不同。最新的区块有时会短暂竞争，请几分钟后再比较。如果到时仍不同，说明你的应用在一条分叉的链上。"],
@@ -1056,6 +1067,8 @@
 ["The whole prize pool, %N1 BRC, was sent to the winner in block %N2.", "整个奖池 %N1 BRC 已在第 %N2 区块发送给中奖者。"],
 ["· sent to the winner in block %N1", "· 已在第 %N1 区块发送给中奖者"],
 ["%N1 payments came into the pool. All of it, %N2 BRC, was sent to the winner in block %N3. Its balance is read straight from the chain, block by block.", "共有 %N1 笔付款进入奖池。全部 %N2 BRC 已在第 %N3 区块发送给中奖者。奖池余额直接从链上逐个区块读取。"],
-["✓ Confirmed by this page's own rerun of the draw, drand round %N1.", "✓ 已由本页自己重新开奖确认，drand 第 %N1 轮。"]
+["✓ Confirmed by this page's own rerun of the draw, drand round %N1.", "✓ 已由本页自己重新开奖确认，drand 第 %N1 轮。"],
+["This is less than what was asked for: %N1 BRC.", "少于请求的金额：%N1 BRC。"],
+["It went to the address that asked, and it is more than the %N1 BRC asked for.", "付到了请求付款的地址，并且多于请求的 %N1 BRC。"]
 ]
 }

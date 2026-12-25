@@ -98,7 +98,10 @@ with sync_playwright() as p:
     ok('a block is compared with the helper servers of other operators')
     page.locator('#b-rows tr').nth(6).locator('td.lk a').click(); t7 = txs_of(87649)[6]
     expect(page.locator('#b-pay')).to_contain_text('Payment 7 of 163'); expect(page.locator('#b-pay')).to_contain_text(t7[8:72]); expect(page.locator('#b-pay')).to_contain_text(t7[72:136]); page.click('#b-pay button')
-    assert page.evaluate('navigator.clipboard.readText()') == SITE + '#block=87649&p=7'; page.goto(SITE + '#block=87649&p=900'); expect(page.locator('#b-pay')).to_contain_text('There is no payment 900'); page.goto(SITE + '#block=87649'); expect(page.locator('#b-pay')).to_be_hidden(); expect(page.locator('#b-body')).to_be_visible()
+    assert page.evaluate('navigator.clipboard.readText()') == SITE + '#block=87649&p=7'; page.goto(SITE + '#block=87649&p=900'); expect(page.locator('#b-pay')).to_contain_text('There is no payment 900'); 
+    page.goto(SITE + '#block=87649&p=7'); expect(page.locator('#b-pay b').first).to_contain_text('BRC'); assert page.locator('#b-pay .want').count() == 0; to = page.locator('#b-pay dd a').last.inner_text(); amt = page.locator('#b-pay b').first.inner_text().replace(' BRC', '').replace(',', '')
+    for (a, v, say) in ((to, amt, 'It matches'), (to, '99999999', 'less than what was asked'), (to, '0.00000001', 'more than'), ('cd' * 32, amt, 'different address')): page.goto('about:blank'); page.goto(SITE + f'#block=87649&p=7&to={a}&amt={v}'); expect(page.locator('#b-pay .want').first).to_contain_text(say)
+    page.goto('about:blank'); page.goto(SITE + '#block=87649'); expect(page.locator('#b-pay')).to_be_hidden(); expect(page.locator('#b-body')).to_be_visible()
     ok('one payment has its own link, with both full addresses')
     page.keyboard.press('ArrowLeft'); expect(page.locator('#b-title')).to_have_text('#87,648')
     page.keyboard.press('ArrowRight'); expect(page.locator('#b-title')).to_have_text('#87,649')

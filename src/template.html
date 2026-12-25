@@ -619,6 +619,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
 <symbol id="i-genuine" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 9.5h8l5 5v12h-13z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 20l2.5 2.5 4.5-5" fill="none" stroke="var(--brand)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-works" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 13h16M10 18.5h16M10 24h10" stroke="currentColor" stroke-width="2.6"/><circle cx="25" cy="24" r="2.9" fill="var(--brand)"/></symbol>
 <symbol id="i-gift" viewBox="0 0 36 36"><rect x="2.5" y="2.5" width="31" height="31" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10.5 17.5v8h15v-8M9 13.5h18v4H9zM18 13.5v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="10" r="2.6" fill="var(--brand)"/></symbol>
+<symbol id="mail-mark" viewBox="307.6 90 1316 1316"><path d="M560.2 143.9H1371A198.7 198.7 0 0 1 1569.700 342.600V990A198.700 198.700 0 0 1 1371 1188.700H905L640 1370V1188.700H560.200A198.700 198.700 0 0 1 361.500 990V342.600A198.700 198.700 0 0 1 560.200 143.900Z" fill="none" stroke="currentColor" stroke-width="107.8" stroke-linejoin="round"/><path d="M544.800 380L965.600 700L1386.400 380" fill="none" stroke="currentColor" stroke-width="107.800" stroke-linecap="round" stroke-linejoin="round"/><circle cx="965.600" cy="735" r="170" fill="var(--brand)"/></symbol>
 <symbol id="post-mark" viewBox="307.6 90 1316 1316"><rect x="361.5" y="143.9" width="1208.2" height="1208.2" rx="198.7" fill="none" stroke="currentColor" stroke-width="107.8"/><path d="M544.8 430.0L965.6 790.0L1386.4 430.0" fill="none" stroke="currentColor" stroke-width="107.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="965.6" cy="820.0" r="190.0" fill="var(--brand)"/></symbol>
 <symbol id="i-ok" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="currentColor" opacity=".14"/><path d="M6.5 11.3l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-go" viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -640,6 +641,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
       <span class="cur" aria-current="page"><svg aria-hidden="true"><use href="#pulse-mark"/></svg><span class="wordmark"><span class="wm-l">BRC</span><span class="wm-b">PULSE</span></span></span>
       <a href="https://pb-hash.github.io/brc-vault/" target="_blank" rel="noopener" aria-label="Open BRC Vault"><svg aria-hidden="true"><use href="#vault-mark"/></svg><span class="wordmark"><span class="wm-l">BRC</span><span class="wm-b">VAULT</span></span></a>
       <a href="https://brc-post.github.io/" target="_blank" rel="noopener" aria-label="Open BRC Post"><svg aria-hidden="true"><use href="#post-mark"/></svg><span class="wordmark"><span class="wm-l">BRC</span><span class="wm-b">POST</span></span></a>
+      <a href="https://brc-post.github.io/mail/" target="_blank" rel="noopener" aria-label="Open BRC Mail, private letters and chats"><svg aria-hidden="true"><use href="#mail-mark"/></svg><span class="wordmark"><span class="wm-l">BRC</span><span class="wm-b">MAIL</span></span></a>
     </nav>
     <button type="button" class="tb-btn" id="bell" aria-label="Alerts" title="Alerts"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.500V9a5 5 0 0 1 10 0v4.500l1.500 1.500h-13zM8.500 17.200h3"/></svg></button>
     <button type="button" class="tb-btn" id="theme" aria-label="Theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.700"/><path class="th-half" d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/><circle class="th-full" cx="10" cy="10" r="4" fill="currentColor"/></svg></button>
@@ -731,6 +733,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
         <div class="who"><span class="gv-idc" id="a-idc" aria-hidden="true" title="The same picture appears for this address in BRC Vault and BRC Post"></span><b id="a-name">Address</b><span class="tag pool" id="a-tag" hidden>Pool</span></div>
         <div class="addr" id="a-addr"></div>
         <p class="lookalike-warn" id="a-lookalike" hidden></p>
+        <p class="a-box" id="a-box" hidden><span>You checked this address's mailbox on the chain.</span> <a id="a-box-mail" target="_blank" rel="noopener">Write to them in BRC Mail</a> <button type="button" class="link-btn" id="a-box-forget">Forget it</button></p>
         <div class="bal" id="a-bal">–</div>
         <div class="aval" id="a-val" hidden><span id="a-val-main"></span><span class="alt" id="a-val-alt"></span><span class="seg aval-seg" role="group" aria-label="Show the value in"><button type="button" data-v="sats" aria-pressed="true">Sats</button><button type="button" data-v="usd" aria-pressed="false">Dollars</button></span><span class="fine" id="a-val-fine"></span></div>
         <p class="sub" id="a-sub"></p>
@@ -1148,6 +1151,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
     <div class="works-tiles">
       <a href="https://pb-hash.github.io/brc-vault/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#vault-mark"/></svg><b>Keep it · BRC Vault</b><span>Your wallet lives in one browser. Back up the coins you mine: a password-protected file or a paper copy, offline.</span></a>
       <a href="https://brc-post.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#post-mark"/></svg><b>Seal it · BRC Post</b><span>Sign messages, send sealed letters only one mailbox can open, and postmark files to prove when they existed.</span></a>
+      <a href="https://brc-post.github.io/mail/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#mail-mark"/></svg><b>Deliver it · BRC Mail</b><span>Private letters and chats that arrive by themselves. No email address or phone number; same mailbox as BRC Post.</span></a>
       <a href="#stamp"><svg aria-hidden="true"><use href="#i-stamp"/></svg><b>Check it · here on Pulse</b><span>Is it real? Postmarks, signatures, mailboxes and BRC Works files, checked against the chain.</span></a>
       <a href="#giveaway" class="give-tile" hidden><svg aria-hidden="true"><use href="#i-gift"/></svg><b>The block 100,000 giveaway</b><span>Enter with just your address. No key, nothing to sign.</span></a>
     </div>
@@ -1157,7 +1161,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
 <footer class="wrap">
   <span class="fl"><svg aria-hidden="true"><use href="#pulse-mark"/></svg><span>BRC Pulse <span id="app-version"><!--__VERSION__--></span>, build <span class="mono"><!--__BUILD__--></span></span></span>
   <div class="works">
-    <p><b>BRC Works:</b> <a href="https://pb-hash.github.io/brc-vault/" target="_blank" rel="noopener">Vault keeps it</a> · <a href="https://brc-post.github.io/" target="_blank" rel="noopener">Post seals it</a> · <span aria-current="page">Pulse checks it</span></p>
+    <p><b>BRC Works:</b> <a href="https://pb-hash.github.io/brc-vault/" target="_blank" rel="noopener">Vault keeps it</a> · <a href="https://brc-post.github.io/" target="_blank" rel="noopener">Post seals it</a> · <span aria-current="page">Pulse checks it</span> · <a href="https://brc-post.github.io/mail/" target="_blank" rel="noopener">Mail delivers it</a></p>
     <p><b>The BRC Works rule:</b> only BRC Vault ever asks for a key that holds coins, and only to back it up on your device. If anything else asks for your key, it isn't us.</p>
     <p>Independent tools by <a href="https://github.com/pb-hash" target="_blank" rel="noopener">pb-hash</a>. Not part of the official BrowserCoin project. · <a href="https://github.com/pb-hash/brc-pulse" target="_blank" rel="noopener">Source</a></p>
   </div>
@@ -1863,6 +1867,7 @@ function renderAcct() {
   const fake = lookalikeOf(A);
   $('a-lookalike').hidden = !fake;
   if (fake) $('a-lookalike').textContent = `Careful: this address looks like ${fake.name} (${fake.address.slice(0, 6)}…${fake.address.slice(-6)}), but it isn't. Someone may be imitating it. Don't send coins here unless you are sure.`;
+  renderBox(A);
   const bal = $('a-bal'), html = brc(a.bal);
   if (bal.innerHTML !== html) { bal.innerHTML = html; if (a.fresh && performance.now() - a.fresh < 3000) replay(bal, 'bump'); }
   // Estimated value (2.1.0): this balance at the dashboard's Estimated value, what a BRC costs to make
@@ -1975,8 +1980,8 @@ function route() {
     setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial();
     $('stamp-receipt').value = t; checkAny(); return;
   }
-  const bm = location.hash.match(/^#block=(\d{1,9})(?:&p=(\d{1,5}))?$/);
-  if (bm && Number(bm[1]) > 0) { setView('block'); if (M.addr) BV.from = M.addr; M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bm[1]), bm[2] ? Number(bm[2]) : 0); return; }
+  const bm = location.hash.match(/^#block=(\d{1,9})(?:&p=(\d{1,5})(?:&to=([0-9a-f]{64})&amt=(\d{1,8}(?:\.\d{1,8})?))?)?$/);
+  if (bm && Number(bm[1]) > 0) { setView('block'); if (M.addr) BV.from = M.addr; M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bm[1]), bm[2] ? Number(bm[2]) : 0, bm[3] ? { to: bm[3], amt: bm[4] } : null); return; }
   BV.tok++;
   if (location.hash === '#stamp') { setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial(); return; }
   const m = location.hash.match(/^#my(?:=([0-9a-fA-F]{64}))?$/);
@@ -2196,7 +2201,7 @@ function stampMsg(text, cls = '') { const m = $('stamp-msg'); m.hidden = !text; 
 const fact = (k, v) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
 let stampSearch = null; // a search that can be continued into older blocks
 
-const POST_URL = 'https://brc-post.github.io/';
+const POST_URL = 'https://brc-post.github.io/', MAIL_URL = POST_URL + 'mail/';
 function showStamp(tone, lead, sub, facts, updated = '', extra = {}) {
   $('stamp-verdict').className = `stamp-verdict ${tone}`;
   $('stamp-verdict').innerHTML = `<div class="v-head">${extra.pic ? '<span class="gv-idc" id="v-idc" aria-hidden="true" title="The same picture appears for this address in BRC Vault and BRC Post"></span>' : ''}<div class="lead">${esc(lead)}</div></div><p class="v-sub">${esc(sub)}</p>`;
@@ -2319,7 +2324,7 @@ async function checkStamp({ text = '', r: given = null, older = false } = {}) {
       return;
     }
     const { blk, lock } = hit;
-    const facts = [];
+    const facts = []; let boxProof = null; // set only for a mailbox link the coin address really signed
     if (r.chain && lock.from !== r.owner) {
       show('bad', 'Not signed by this address.', `The lock holding this message was made by ${short(lock.from)}, not by ${short(r.owner)}. Anyone can copy a shared message into a lock of their own, so this proves nothing about ${short(r.owner)}.`, [fact('Block', fmt(blk.height)), ...chainFacts(r)], '', { pic: r.owner });
       return;
@@ -2366,7 +2371,7 @@ async function checkStamp({ text = '', r: given = null, older = false } = {}) {
       const coin = r.chain.link.coin, mb = r.chain.link.mailbox;
       lead = `This mailbox belongs to ${name(coin)}.`;
       sub = `${short(coin)} signed this link on the chain in block ${fmt(blk.height)}, and mailbox ${short(mb)} signed it too. Letters sealed to that mailbox reach the owner of ${short(coin)}.`;
-      actions.push({ href: `${POST_URL}#to=${mb}`, text: 'Write to this mailbox in BRC Post', primary: true });
+      actions.push({ href: `${MAIL_URL}#to=${mb}`, text: 'Write to them in BRC Mail', primary: true }, { href: `${POST_URL}#to=${mb}`, text: 'Seal a letter in BRC Post' }); boxProof = { coin, mb };
       facts.push(...chainFacts(r));
     } else if (r.chain) {
       lead = `Signed by ${name(r.owner)}.`;
@@ -2420,6 +2425,7 @@ async function checkStamp({ text = '', r: given = null, older = false } = {}) {
     if (!r.chain) facts.push(fact('Fingerprint', `<span class="mono">${esc(r.fingerprint)}</span>`));
     let updated = '';
     const final = conf >= 6 && cc.ops >= 2 && !cc.disagree;
+    if (final && tone === 'good' && boxProof && tok === checkTok) keepBox(boxProof.coin, boxProof.mb);
     const recvText = srcText;
     if (final && (ownerFixed || !r.block || !r.lockId) && recvText.trim()) {
       let t = recvText.trim();
@@ -2463,7 +2469,7 @@ function kindOf(text) {
   if (t.includes('-----BEGIN BRC SIGNED MESSAGE-----')) return { k: 'signed', label: 'Signed message' };
   if (t.includes('-----BEGIN BRC SEALED NOTE-----')) return { k: 'sealed', label: 'Sealed letter' };
   if (t.includes('-----BEGIN BRC WORDS LETTER-----')) return { k: 'wordsletter', label: 'Letter with secret words' };
-  const blk = t.match(/^(?:https:\/\/pb-hash\.github\.io\/brc-pulse\/)?#block=(\d{1,9})(&p=\d{1,5})?$/) || t.replace(/,/g, '').match(/^#?(\d{1,9})()$/);
+  const blk = t.match(/^(?:https:\/\/pb-hash\.github\.io\/brc-pulse\/)?#block=(\d{1,9})(&p=\d{1,5}(?:&to=[0-9a-f]{64}&amt=[\d.]{1,17})?)?$/) || t.replace(/,/g, '').match(/^#?(\d{1,9})()$/);
   if (blk) return { k: 'block', label: `Block #${fmt(Number(blk[1]))}`, go: `block=${Number(blk[1])}${blk[2] || ''}` };
   const to = t.match(/[#&?]to=([0-9a-fA-F]{64})(?![0-9a-fA-F])/);
   if (to) return { k: 'mailbox', label: 'Mailbox link', a: to[1].toLowerCase() };
@@ -2527,7 +2533,7 @@ function showMailbox(a) {
   if (off) return showStamp('bad', "This isn't a mailbox.", `It's ${off.name}, which holds coins. A letter sealed to it can never be opened.`, [lookFact(a)], '', { pic: a });
   if (look) return showStamp('bad', `Not ${look.name}.`, `This mailbox, ${short(a)}, is made to look like ${look.name}. Don't send it anything.`, [lookFact(a)], '', { pic: a });
   showStamp('info', `A mailbox link: ${short(a)}.`, "Letters sealed to it can only be opened by whoever holds its key. A link on its own doesn't say whose it is, or prove it's a mailbox: if they also sent their mailbox link signed on the chain, paste that here to check.", [lookFact(a)], '',
-    { pic: a, actions: [{ href: `${POST_URL}#to=${a}`, text: 'Write to this mailbox in BRC Post', primary: true }] });
+    { pic: a, actions: [{ href: `${MAIL_URL}#to=${a}`, text: 'Write to them in BRC Mail', primary: true }, { href: `${POST_URL}#to=${a}`, text: 'Seal a letter in BRC Post' }] });
 }
 function showAddress(a) {
   const off = officialOf(a), look = lookalikeOf(a);
