@@ -101,7 +101,8 @@ with sync_playwright() as p:
     assert page.evaluate('navigator.clipboard.readText()') == SITE + '#block=87649&p=7'; page.goto(SITE + '#block=87649&p=900'); expect(page.locator('#b-pay')).to_contain_text('There is no payment 900'); 
     page.goto(SITE + '#block=87649&p=7'); expect(page.locator('#b-pay b').first).to_contain_text('BRC'); assert page.locator('#b-pay .want').count() == 0; to = page.locator('#b-pay dd a').last.inner_text(); amt = page.locator('#b-pay b').first.inner_text().replace(' BRC', '').replace(',', '')
     for (a, v, say) in ((to, amt, 'It matches'), (to, '99999999', 'less than what was asked'), (to, '0.00000001', 'more than'), ('cd' * 32, amt, 'different address')): page.goto('about:blank'); page.goto(SITE + f'#block=87649&p=7&to={a}&amt={v}'); expect(page.locator('#b-pay .want').first).to_contain_text(say)
-    expect(page.locator('#b-pay')).to_contain_text('Is that after you asked?'); units = str(int(round(float(amt) * 1e8))); page.goto('about:blank'); page.goto(SITE + f'#block=87649&find={to}.{units}'); expect(page.locator('#b-pay')).to_contain_text('Payment 7 of 163'); assert page.url.endswith('#block=87649&p=7'), page.url
+    expect(page.locator('#b-pay')).to_contain_text('Is that after you asked?'); page.goto('about:blank'); page.goto(SITE + f'#block=87649&find={to}.10000000'); page.wait_for_selector('#b-body:not([hidden])'); assert page.locator('#b-pay').is_hidden() and page.url.endswith('#block=87649'), 'six alike: only the block'
+    one = txs_of(87649)[21]; page.goto('about:blank'); page.goto(SITE + f'#block=87649&find={one[72:136]}.{int(one[136:152], 16)}'); expect(page.locator('#b-pay')).to_contain_text('Payment 22 of 163'); assert page.url.endswith('#block=87649&p=22'), page.url
     page.goto('about:blank'); page.goto(SITE + '#block=87649'); expect(page.locator('#b-pay')).to_be_hidden(); expect(page.locator('#b-body')).to_be_visible()
     ok('one payment has its own link, with both full addresses')
     page.keyboard.press('ArrowLeft'); expect(page.locator('#b-title')).to_have_text('#87,648')
@@ -157,6 +158,12 @@ with sync_playwright() as p:
     page.goto(SITE + '#my=' + state['mempool'][0][72:136]); expect(page.locator('#a-pending')).to_contain_text('Coming from', timeout=10000)
     page.click('#a-save'); page.fill('#a-saven', '<b>Desk & miner</b>'); page.press('#a-saven', 'Enter')
     expect(page.locator('#a-name')).to_have_text('“<b>Desk & miner</b>”'); expect(page.locator('#book-list li')).to_have_count(1)
+    # ---- waiting for a payment that was asked for
+    h = next(x for x in range(TIP, 0, -1) if any(t[:8] == 'c01dfeed' for t in txs_of(x)) and x < TIP - 12); page.goto(SITE + f'#block={h}&p=1'); page.wait_for_selector('#b-pay b'); to = page.locator('#b-pay dd a').last.inner_text(); amt = page.locator('#b-pay b').first.inner_text().replace(' BRC', '').replace(',', '')
+    page.goto(SITE + f'#my={to}&want={amt}&for=Seeds%20%3Cb%3E'); w = page.locator('#a-want'); expect(w).to_contain_text('It arrived.', timeout=15000); expect(w).to_contain_text('Seeds <b>'); expect(w).to_contain_text('Settled'); w.locator('a.btn-ghost').first.click(); expect(page.locator('#b-pay b').first).to_contain_text(amt.split('.')[0])
+    page.goto(SITE + f'#my={to}&want=99999999&since=4000000000'); expect(w).to_contain_text('Waiting for the payment.', timeout=15000); page.goto(SITE + '#my=' + to); expect(page.locator('#acct')).to_be_visible(); expect(w).to_be_hidden()
+    page.click('#a-ask'); page.fill('#a-askv', 'x'); page.click('#a-askgo'); expect(page.locator('#a-askm')).to_contain_text("doesn't look right"); page.fill('#a-askv', '2,5'); page.fill('#a-askf', 'Two pots'); page.click('#a-askgo'); expect(page.locator('#a-askgo')).to_have_text('Copied'); link = page.evaluate('navigator.clipboard.readText()'); assert link.startswith(f'https://pb-hash.github.io/brc-pulse/#my={to}&want=2.5&since=') and link.endswith('&for=Two%20pots'), link
+    ok('a payment asked for is watched for: waiting, arrived, settled; and a link to ask for one')
     page.goto(SITE + '#my=' + CRYPTEC); expect(page.locator('#a-name')).to_have_text('Cryptec Pool'); page.click('#a-save'); page.click('#a-savebox button')
     expect(page.locator('#book-list li')).to_have_count(2); page.clock.run_for(3000)
     expect(page.locator('#book-sum')).to_contain_text('All together', timeout=15000)

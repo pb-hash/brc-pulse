@@ -91,7 +91,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .family span.cur { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(16,19,24,.08), 0 2px 8px rgba(16,19,24,.05); }
 .family a:hover { color: var(--ink); text-decoration: none; }
 .topbar .lang-toggle { margin-right: -12px; }
-@media (max-width: 1460px) { .family a .wordmark { display: none; } .family a { padding: 0 8px; } }
+@media (max-width: 1820px) { .family a .wordmark { display: none; } .family a { padding: 0 8px; } }
 .lang-toggle { display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 44px; padding: 0 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline); font: 600 .8rem/1 var(--sans); color: var(--ink-2); cursor: pointer; white-space: nowrap; flex: none; -webkit-tap-highlight-color: transparent; }
 .lang-toggle:hover { color: var(--ink); border-color: var(--hairline-strong); }
 .lang-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -727,6 +727,7 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
 </main>
 
 <main class="wrap my-only" id="acct" hidden>
+  <section class="card a-want" id="a-want" aria-live="polite" hidden></section>
   <section class="card" aria-labelledby="a-bal">
     <div class="acct-top">
       <div>
@@ -737,10 +738,11 @@ footer .fl svg { width: 20px; height: 20px; color: var(--mark); }
         <div class="bal" id="a-bal">–</div>
         <div class="aval" id="a-val" hidden><span id="a-val-main"></span><span class="alt" id="a-val-alt"></span><span class="seg aval-seg" role="group" aria-label="Show the value in"><button type="button" data-v="sats" aria-pressed="true">Sats</button><button type="button" data-v="usd" aria-pressed="false">Dollars</button></span><span class="fine" id="a-val-fine"></span></div>
         <p class="sub" id="a-sub"></p>
+        <form class="a-savebox" id="a-askbox" autocomplete="off" hidden><input id="a-askv" type="text" inputmode="decimal" maxlength="17" placeholder="Amount in BRC" aria-label="Amount in BRC"><input id="a-askf" type="text" maxlength="30" placeholder="What it is for" aria-label="What it is for"><button type="submit" class="btn-ghost" id="a-askgo">Copy the link</button><span class="fine" id="a-askm">Send it to whoever pays. The page it opens shows both of you when the payment arrives.</span></form>
         <form class="a-savebox" id="a-savebox" autocomplete="off" hidden><input id="a-saven" type="text" maxlength="30" placeholder="A name, like Desktop miner" aria-label="A name for this address"><button type="submit" class="btn-ghost">Save</button><span class="fine">Kept on this device only.</span></form>
         <div class="a-pending" id="a-pending" aria-live="polite" hidden></div>
       </div>
-      <div class="a-acts"><button type="button" class="btn-ghost" id="a-copy">Copy address</button><button type="button" class="btn-ghost" id="a-recv">QR code</button><button type="button" class="btn-ghost" id="a-save">Save</button><button type="button" class="btn-ghost" id="a-unsave" hidden>Remove from list</button></div>
+      <div class="a-acts"><button type="button" class="btn-ghost" id="a-copy">Copy address</button><button type="button" class="btn-ghost" id="a-recv">QR code</button><button type="button" class="btn-ghost" id="a-ask" aria-expanded="false" aria-controls="a-askbox">Ask for a payment</button><button type="button" class="btn-ghost" id="a-save">Save</button><button type="button" class="btn-ghost" id="a-unsave" hidden>Remove from list</button></div>
     </div>
     <div class="kpis">
       <div class="kpi"><span class="label">Blocks found</span><span class="v" id="a-m">–</span><span class="s" id="a-m-s"></span></div>
@@ -1867,7 +1869,7 @@ function renderAcct() {
   const fake = lookalikeOf(A);
   $('a-lookalike').hidden = !fake;
   if (fake) $('a-lookalike').textContent = `Careful: this address looks like ${fake.name} (${fake.address.slice(0, 6)}…${fake.address.slice(-6)}), but it isn't. Someone may be imitating it. Don't send coins here unless you are sure.`;
-  renderBox(A);
+  renderBox(A); renderWant();
   const bal = $('a-bal'), html = brc(a.bal);
   if (bal.innerHTML !== html) { bal.innerHTML = html; if (a.fresh && performance.now() - a.fresh < 3000) replay(bal, 'bump'); }
   // Estimated value (2.1.0): this balance at the dashboard's Estimated value, what a BRC costs to make
@@ -1987,7 +1989,10 @@ function route() {
   if (bm && Number(bm[1]) > 0) { setView('block'); if (M.addr) BV.from = M.addr; M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bm[1]), bm[2] ? Number(bm[2]) : 0, bm[3] ? { to: bm[3], amt: bm[4] } : null); return; }
   BV.tok++;
   if (location.hash === '#stamp') { setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial(); return; }
-  const m = location.hash.match(/^#my(?:=([0-9a-fA-F]{64}))?$/);
+  // Waiting for a payment: #my=address&want=12.5&since=1766600000&for=Seeds (from "Ask for BRC" in BRC Mail, or made on this page).
+  const mw = location.hash.match(/^#my=([0-9a-f]{64})&want=(\d{1,8}(?:\.\d{1,8})?)(?:&since=(\d{10}))?(?:&for=([A-Za-z0-9%._~!'()*-]{0,400}))?$/);
+  M.want = null; if (mw) { let f = ''; try { f = cleanName(decodeURIComponent(mw[4] || '')); } catch { /* odd text is left out */ } if (toUnits(mw[2]) > 0n) M.want = { a: mw[1], amt: toUnits(mw[2]), since: Number(mw[3] || 0), f }; }
+  const m = mw || location.hash.match(/^#my(?:=([0-9a-fA-F]{64}))?$/);
   if (!m) {
     setView('net'); M.addr = null; M.token++;
     const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView();

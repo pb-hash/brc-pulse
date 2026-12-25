@@ -183,6 +183,15 @@ function wantLine(t) {
   const more = BV.split ? 'Helper servers disagree about this block. Don\'t count on this payment yet.' : who && got >= ask && !sure ? `Not settled yet: ${fmt(deep)} of 10 blocks on top of it. Wait a little.` : '';
   return `<p class="want ${who && got >= ask && !BV.split ? (sure ? 'ok' : 'wait') : 'no'}">${say}</p>${more ? `<p class="want ${BV.split ? 'no' : 'wait'}">${more}</p>` : ''}<p class="fine"><b>Paid ${when}.</b> Is that after you asked? An older payment of the same amount looks the same.</p>${fake ? '<p class="want no">Careful: the address that asked imitates an official BRC Works address.</p>' : ''}<p class="fine">Compared with the address and amount in your link. Check they are the ones you agreed on.</p>`;
 }
+/* Has the payment that was asked for arrived? Every payment in to this address since then, big enough, newest first. */
+function renderWant() {
+  const w = M.want, n = $('a-want'); n.hidden = !(w && w.a === M.addr); if (n.hidden) return;
+  const hits = M.acc.r.filter(([, t, k, , v]) => k === 'in' && BigInt(v) >= w.amt && t >= w.since - 600).slice(0, 3), fake = lookalikeOf(w.a);
+  const row = ([h, t, , from, v]) => { const deep = Math.max(0, last().h - h), done = deep >= 10; return `<li><span><b>${brc(BigInt(v), false)} BRC</b> ${esc(utc(t))}<br><span class="fine">${from ? nameLink(from) : ''}</span></span><span class="${done ? 'ok' : 'wait'}">${done ? 'Settled' : `${fmt(deep)} of 10 blocks`}</span><a class="btn-ghost" href="#block=${h}&find=${w.a}.${BigInt(v)}">See this payment</a></li>`; };
+  n.innerHTML = `<h2>${hits.length ? (hits.some(([h]) => last().h - h >= 10) ? 'It arrived.' : 'It is on its way in.') : 'Waiting for the payment.'}</h2><p>${`Asked for: <b>${brc(w.amt, false)} BRC</b>`}${w.f ? ` <span class="muted" translate="no">${esc(w.f)}</span>` : ''}${w.since ? ` <span class="muted">${esc(utc(w.since))}</span>` : ''}</p>`
+    + (fake ? '<p class="want no">Careful: the address that asked imitates an official BRC Works address.</p>' : '')
+    + (hits.length ? `<ul class="mini-list">${hits.map(row).join('')}</ul><p class="fine">The chain shows amounts and addresses, not what a payment was for. Settled means 10 more blocks came after it.</p>` : '<p class="fine">Nothing of that size has come in since then. This page looks at every new block, so leave it open, or come back later. A payment still waiting to get into a block is shown further down.</p>');
+}
 /* Mailboxes whose link was found on the chain here: coin address -> mailbox. A coin address alone is never treated as a mailbox. */
 const boxes = () => { const v = prefs.get('brc-pulse:boxes', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
 function keepBox(coin, mb) { const v = boxes(); v[coin] = mb; const k = Object.keys(v); if (k.length > 200) delete v[k[0]]; prefs.set('brc-pulse:boxes', v); }
@@ -338,6 +347,13 @@ function qrSvg(text) {
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += `M${c + 4} ${r + 4}h1v1h-1z`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${z} ${z}" shape-rendering="crispEdges" role="img" aria-label="QR code of the address"><rect width="${z}" height="${z}" fill="#fff"/><path d="${p}" fill="#000"/></svg>`;
 }
+$('a-ask').addEventListener('click', () => { const f = $('a-askbox'); f.hidden = !f.hidden; $('a-ask').setAttribute('aria-expanded', String(!f.hidden)); if (!f.hidden) $('a-askv').focus(); });
+$('a-askbox').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = $('a-askv').value.trim().replace(',', '.'), f = cleanName($('a-askf').value), m = $('a-askm');
+  if (!/^\d{1,8}(\.\d{1,8})?$/.test(v) || toUnits(v) <= 0n) { m.textContent = "That amount doesn't look right."; m.classList.add('danger'); $('a-askv').focus(); return; }
+  m.textContent = 'Send it to whoever pays. The page it opens shows both of you when the payment arrives.'; m.classList.remove('danger');
+  copyText($('a-askgo'), `https://pb-hash.github.io/brc-pulse/#my=${M.addr}&want=${v}&since=${Math.floor(now())}${f ? `&for=${encodeURIComponent(f)}` : ''}`);
+});
 $('a-recv').addEventListener('click', () => {
   $('qr-pic').innerHTML = qrSvg(M.addr); $('qr-addr').textContent = M.addr.match(/.{8}/g).join(' '); identicon($('qr-idc'), M.addr); $('qr').showModal();
 });

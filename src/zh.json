@@ -823,7 +823,20 @@
 "Careful: the address that asked imitates an official BRC Works address.": "小心：请求付款的地址在模仿 BRC Works 官方地址。",
 "Compared with the address and amount in your link. Check they are the ones you agreed on.": "与链接中的地址和金额对比。请确认这就是你们约定的。",
 "Helper servers disagree about this block. Don't count on this payment yet.": "辅助服务器对这个区块意见不一。先不要当作已收到这笔付款。",
-"Is that after you asked? An older payment of the same amount looks the same.": "这是在你请求之后吗？以前金额相同的付款看起来是一样的。"
+"Is that after you asked? An older payment of the same amount looks the same.": "这是在你请求之后吗？以前金额相同的付款看起来是一样的。",
+"It arrived.": "已到账。",
+"It is on its way in.": "正在到账。",
+"Waiting for the payment.": "正在等待付款。",
+"See this payment": "查看这笔付款",
+"The chain shows amounts and addresses, not what a payment was for. Settled means 10 more blocks came after it.": "链上只显示金额和地址，不显示付款用途。“已最终确定”表示之后又有了 10 个区块。",
+"Nothing of that size has come in since then. This page looks at every new block, so leave it open, or come back later. A payment still waiting to get into a block is shown further down.": "从那以后还没有收到这个金额的付款。本页会查看每个新区块，可以一直开着，或稍后再来。还在等待进入区块的付款会显示在下面的列表中。",
+"Asked for:": "请求金额：",
+"Ask for a payment": "请求付款",
+"Amount in BRC": "金额（BRC）",
+"What it is for": "用途",
+"Copy the link": "复制链接",
+"Send it to whoever pays. The page it opens shows both of you when the payment arrives.": "发给付款的人。它打开的页面会在付款到账时显示给你们双方。",
+"That amount doesn't look right.": "这个金额看起来不对。"
 },
 "p": [
 ["Your app has a different block #%N1. The newest blocks can race for a moment, so compare again in a few minutes. If it still differs then, your app is on a split-off copy of the chain.", "你的应用的区块 #%N1 不同。最新的区块有时会短暂竞争，请几分钟后再比较。如果到时仍不同，说明你的应用在一条分叉的链上。"],
@@ -1074,6 +1087,10 @@
 ["It went to the address that asked, and it is more than the %N1 BRC asked for.", "付到了请求付款的地址，并且多于请求的 %N1 BRC。"],
 ["Not settled yet: %N1 of 10 blocks on top of it. Wait a little.", "还没有最终确定：后面已有 %N1 个区块（需要 10 个）。请稍等。"],
 ["Paid %1.", "付款时间：%1。"],
-["{0} Is that after you asked? An older payment of the same amount looks the same.", "{0} 这是在你请求之后吗？以前金额相同的付款看起来是一样的。"]
+["{0} Is that after you asked? An older payment of the same amount looks the same.", "{0} 这是在你请求之后吗？以前金额相同的付款看起来是一样的。"],
+["Asked for: {0}", "请求金额：{0}"],
+["Asked for: {0} {1}", "请求金额：{0} {1}"],
+["Asked for: {0} {1} {2}", "请求金额：{0} {1} {2}"],
+["%N1 of 10 blocks", "%N1 / 10 个区块"]
 ]
 }
