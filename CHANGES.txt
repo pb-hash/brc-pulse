@@ -5,6 +5,20 @@ features, first number for changes to the page's data sources or security
 model. Test builds carry "-test.N" and are never published. The build code
 comes from the page's code alone, so the hourly data never changes it.
 
+2.4.0 (Dec 24, 2026)
+  - Ask for a payment (My BRC): makes a link with your address, the amount and
+    what it is for. Whoever opens it sees the payment arrive and settle. The
+    same page opens from BRC Mail's "Has it arrived?".
+    It says "arrived" only for a payment after the request, 10 blocks deep, in
+    a block it read again and compared with a server run by someone else.
+  - A payment opened from BRC Mail is compared with what was asked for: the
+    right address, the right amount, less, more, and whether it has settled.
+  - Activity in My BRC opens the payment itself, not just its block.
+  - BRC Mail is in the switcher and at the foot of the page. A checked mailbox
+    link offers "Write to them in BRC Mail", also from that address's page.
+  - When a recent block is replaced, an open address page reads its payments
+    again, so a payment that dropped out is no longer listed.
+
 2.3.0 (Dec 24, 2026)
   - Search: a block number, a recent block ID, an address, part of a busy
     address, a pool, or a name you gave. Press / to jump to it.
