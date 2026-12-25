@@ -59,6 +59,8 @@ def helper(route):
         bs = [raw[h] for h in range(f, min(f + min(m, 200), state['tip'] + 1)) if h in raw]
         if state['fork'] and host == 'api1.cryptec.tech':   # a helper on its own chain: same heights, other nonces
             bs = [b[:224] + 'deadbeef' + b[232:] for b in bs]
+        if state.get('gone'):   # the chain has a different block there now, without that payment
+            bs = [b[:304 + 136] + '0' * 15 + '1' + b[304 + 152:] if int(b[:8], 16) == state['gone'] else b for b in bs]
         body = dict(blocks=bs)
     else: return route.fulfill(status=404, body='')
     route.fulfill(body=json.dumps(body), content_type='application/json', headers=H)
@@ -161,8 +163,15 @@ with sync_playwright() as p:
     # ---- waiting for a payment that was asked for
     h = next(x for x in range(TIP, 0, -1) if any(t[:8] == 'c01dfeed' for t in txs_of(x)) and x < TIP - 12); page.goto(SITE + f'#block={h}&p=1'); page.wait_for_selector('#b-pay b'); to = page.locator('#b-pay dd a').last.inner_text(); amt = page.locator('#b-pay b').first.inner_text().replace(' BRC', '').replace(',', '')
     amt = f'{int(txs_of(h)[0][136:152], 16) / 1e8:.8f}'.rstrip('0').rstrip('.')   # to the last unit: the page shows amounts rounded
-    page.goto(SITE + f'#my={to}&want={amt}&for=Seeds%20%3Cb%3E'); w = page.locator('#a-want'); expect(w).to_contain_text('This amount arrived.', timeout=15000); expect(w).to_contain_text('Seeds <b>'); expect(w).to_contain_text('Settled'); w.locator('a.btn-ghost').first.click(); expect(page.locator('#b-title')).to_contain_text('#')
-    page.goto(SITE + f'#my={to}&want=0.00000001'); expect(w).to_contain_text('A larger payment came in.', timeout=15000)
+    paid_at = int(raw[h][200:216], 16)
+    page.goto(SITE + f'#my={to}&want={amt}&for=PAID'); w = page.locator('#a-want'); expect(w).to_contain_text('Check the dates', timeout=15000); expect(w.locator('h2')).to_have_text('Payments of this size to this address.'); expect(w).to_contain_text('Note in the link:'); expect(w).to_contain_text(to)
+    page.goto(SITE + f'#my={to}&want={amt}&since={paid_at + 5}'); expect(w.locator('h2')).to_have_text('A payment from just before it was asked for.', timeout=15000)
+    page.goto(SITE + f'#my={to}&want={amt}&since={paid_at - 5}&for=Seeds%20%3Cb%3E'); expect(w).to_contain_text('This amount arrived.', timeout=15000); expect(w).to_contain_text('Seeds <b>'); expect(w).to_contain_text('Settled')
+    state['fork'] = True; page.goto(SITE + '#top'); page.goto(SITE + f'#my={to}&want={amt}&since={paid_at - 5}'); expect(w.locator('h2')).to_have_text("Don't count on this payment yet.", timeout=15000); state['fork'] = False
+    state['gone'] = h; page.goto(SITE + '#top'); page.goto(SITE + f'#my={to}&want={amt}&since={paid_at - 5}'); expect(w.locator('h2')).not_to_have_text('This amount arrived.', timeout=15000); page.wait_for_timeout(1500); assert 'This amount arrived.' not in w.inner_text() and f'block={h}&' not in w.inner_html(), w.inner_text(); state['gone'] = 0
+    ok('a payment is not called settled when servers disagree, or when its block was replaced')
+    page.goto(SITE + '#top'); page.goto(SITE + f'#my={to}&want={amt}&since={paid_at - 5}'); w.locator('a.btn-ghost').first.click(); expect(page.locator('#b-title')).to_contain_text('#')
+    page.goto(SITE + f'#my={to}&want=0.00000001&since=1700000000'); expect(w).to_contain_text('A larger payment came in.', timeout=15000)
     page.goto(SITE + f'#my={to}&want=99999999&since=4000000000'); expect(w).to_contain_text('Waiting for the payment.', timeout=15000); page.goto(SITE + '#my=' + to); expect(page.locator('#acct')).to_be_visible(); expect(w).to_be_hidden()
     page.click('#a-ask'); page.fill('#a-askv', 'x'); page.click('#a-askgo'); expect(page.locator('#a-askm')).to_contain_text("doesn't look right"); page.fill('#a-askv', '2,5'); page.fill('#a-askf', 'Two pots'); page.click('#a-askgo'); expect(page.locator('#a-askgo')).to_have_text('Copied'); link = page.evaluate('navigator.clipboard.readText()'); assert link.startswith(f'https://pb-hash.github.io/brc-pulse/#my={to}&want=2.5&since=') and link.endswith('&for=Two%20pots'), link
     ok('a payment asked for is watched for: waiting, arrived, settled; and a link to ask for one')

@@ -837,7 +837,18 @@
 "Copy the link": "复制链接",
 "Send it to whoever pays. The page it opens shows both of you when the payment arrives.": "发给付款的人。它打开的页面会在付款到账时显示给你们双方。",
 "That amount doesn't look right.": "这个金额看起来不对。",
-"A larger payment came in.": "收到一笔更大的付款。"
+"A larger payment came in.": "收到一笔更大的付款。",
+"Payments of this size to this address.": "付给这个地址的此金额付款。",
+"A payment from just before it was asked for.": "有一笔付款，时间略早于请求。",
+"Don't count on this payment yet.": "先不要当作已收到这笔付款。",
+"Note in the link:": "链接中的附言：",
+"To your address:": "付到你的地址：",
+"To this address. Is it yours?": "付到这个地址。它是你的吗？",
+"This link doesn't say when it was asked for, so an old payment looks the same as a new one. Check the dates.": "这个链接没有写明请求时间，所以旧付款和新付款看起来一样。请核对日期。",
+"This address gets many payments and only the newest are listed here, so an earlier one could be missing.": "这个地址收到的付款很多，这里只列出最新的，较早的付款可能没有显示。",
+"Dated before you asked": "时间早于你的请求",
+"Servers disagree": "服务器意见不一",
+"Checking…": "正在核对…"
 },
 "p": [
 ["Your app has a different block #%N1. The newest blocks can race for a moment, so compare again in a few minutes. If it still differs then, your app is on a split-off copy of the chain.", "你的应用的区块 #%N1 不同。最新的区块有时会短暂竞争，请几分钟后再比较。如果到时仍不同，说明你的应用在一条分叉的链上。"],
