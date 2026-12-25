@@ -186,11 +186,12 @@ function wantLine(t) {
 /* Has the payment that was asked for arrived? Every payment in to this address since then, big enough, newest first. */
 function renderWant() {
   const w = M.want, n = $('a-want'); n.hidden = !(w && w.a === M.addr); if (n.hidden) return;
-  const hits = M.acc.r.filter(([, t, k, , v]) => k === 'in' && BigInt(v) >= w.amt && t >= w.since - 600).slice(0, 3), fake = lookalikeOf(w.a);
+  const since = M.acc.r.filter(([, t, k, , v]) => k === 'in' && BigInt(v) >= w.amt && t >= w.since - 600), same = since.filter((x) => BigInt(x[4]) === w.amt), hits = (same.length ? same : since).slice(0, 3), fake = lookalikeOf(w.a);
   const row = ([h, t, , from, v]) => { const deep = Math.max(0, last().h - h), done = deep >= 10; return `<li><span><b>${brc(BigInt(v), false)} BRC</b> ${esc(utc(t))}<br><span class="fine">${from ? nameLink(from) : ''}</span></span><span class="${done ? 'ok' : 'wait'}">${done ? 'Settled' : `${fmt(deep)} of 10 blocks`}</span><a class="btn-ghost" href="#block=${h}&find=${w.a}.${BigInt(v)}">See this payment</a></li>`; };
-  n.innerHTML = `<h2>${hits.length ? (hits.some(([h]) => last().h - h >= 10) ? 'It arrived.' : 'It is on its way in.') : 'Waiting for the payment.'}</h2><p>${`Asked for: <b>${brc(w.amt, false)} BRC</b>`}${w.f ? ` <span class="muted" translate="no">${esc(w.f)}</span>` : ''}${w.since ? ` <span class="muted">${esc(utc(w.since))}</span>` : ''}</p>`
+  n.innerHTML = `<h2>${!hits.length ? 'Waiting for the payment.' : !same.length ? 'A larger payment came in.' : hits.some(([h]) => last().h - h >= 10) ? 'This amount arrived.' : 'This amount is on its way in.'}</h2><p>${`Asked for: <b>${brc(w.amt, false)} BRC</b>`}${w.f ? ` <span class="muted" translate="no">${esc(w.f)}</span>` : ''}${w.since ? ` <span class="muted">${esc(utc(w.since))}</span>` : ''}</p>`
     + (fake ? '<p class="want no">Careful: the address that asked imitates an official BRC Works address.</p>' : '')
     + (hits.length ? `<ul class="mini-list">${hits.map(row).join('')}</ul><p class="fine">The chain shows amounts and addresses, not what a payment was for. Settled means 10 more blocks came after it.</p>` : '<p class="fine">Nothing of that size has come in since then. This page looks at every new block, so leave it open, or come back later. A payment still waiting to get into a block is shown further down.</p>');
+  if (!w.seen) { w.seen = true; requestAnimationFrame(() => n.scrollIntoView({ block: 'start' })); } // what the link is about comes first
 }
 /* Mailboxes whose link was found on the chain here: coin address -> mailbox. A coin address alone is never treated as a mailbox. */
 const boxes = () => { const v = prefs.get('brc-pulse:boxes', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };

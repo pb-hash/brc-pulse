@@ -58,3 +58,5 @@ dialog.sheet { width: min(430px, calc(100vw - 28px)); max-height: calc(100dvh - 
 @media (max-width: 26rem) { .family a, .family .cur { padding: 0 5px !important; } }
 .a-want { padding: 22px 24px; border: 1.5px solid var(--brand); margin-bottom: 18px; } .a-want[hidden] { display: none; } .a-want h2 { margin: 0 0 4px; } .a-want .mini-list li { align-items: center; flex-wrap: wrap; gap: 8px 14px; } .a-want .ok { color: var(--good); font-weight: 600; } .a-want .wait { color: var(--muted); font-weight: 600; }
 .a-savebox .danger { color: var(--danger); }
+.a-want { scroll-margin-top: 170px; }
+.a-want a.btn-ghost { display: inline-flex; align-items: center; }
