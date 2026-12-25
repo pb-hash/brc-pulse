@@ -193,7 +193,8 @@ async function checkHit(w, id, h, v) {
     const raw = (await blocksNear(S.source, h)).find((x) => parseInt(x.slice(0, 8), 16) === h); if (!raw) throw new Error('missing');
     if (parseTxs(raw).some((t) => t.k === 't' && t.to === w.a && t.amt === v)) {
       const blk = await readChainBlock(raw), up = (S.mode === 'live' ? S.helpers : await probe()).filter((x) => x.ok && x.height >= h);
-      say = (await confirmBlock({ host: S.source, all: up }, h, blk.id)).disagree ? 'split' : 'ok';
+      const c = await confirmBlock({ host: S.source, all: up }, h, blk.id); say = c.disagree ? 'split' : c.ops > 1 ? 'ok' : 'one';
+      if (say === 'one') setTimeout(() => { if (M.want === w) { delete w.chk[id]; renderWant(); } }, 30000); // ask again later
     }
   } catch { say = 'later'; setTimeout(() => { if (M.want === w) { delete w.chk[id]; renderWant(); } }, 15000); }
   w.chk[id] = say; if (M.want === w) renderWant();
@@ -201,14 +202,15 @@ async function checkHit(w, id, h, v) {
 function renderWant() {
   const w = M.want, n = $('a-want'); n.hidden = !(w && w.a === M.addr); if (n.hidden) return; w.chk ??= {};
   const all = M.acc.r.filter(([h, t, k, , v]) => k === 'in' && BigInt(v) >= w.amt && t >= w.since - 600 && w.chk[`${h}.${v}`] !== 'no'), same = all.filter((x) => BigInt(x[4]) === w.amt), hits = (same.length ? same : all).slice(0, 3), fake = lookalikeOf(w.a), top = hits[0];
-  const deepOf = (h) => Math.max(0, last().h - h), state = ([h, , , , v]) => { const id = `${h}.${v}`; if (deepOf(h) < 10) return 'new'; if (!w.chk[id]) checkHit(w, id, h, BigInt(v)); return w.chk[id] === 'ok' || w.chk[id] === 'split' ? w.chk[id] : 'busy'; }, early = ([, t]) => w.since && t < w.since;
-  const row = (x) => { const [h, t, , from, v] = x, s = state(x); return `<li><span><b>${allOf(v)} BRC</b> ${esc(utc(t))}${early(x) ? '<br><span class="wait">Dated before you asked</span>' : ''}<br><span class="fine">${from ? nameLink(from) : ''}</span></span><span class="${s === 'ok' ? 'ok' : s === 'split' ? 'no' : 'wait'}">${s === 'ok' ? 'Settled' : s === 'split' ? 'Servers disagree' : s === 'busy' ? 'Checking…' : `${fmt(deepOf(h))} of 10 blocks`}</span><a class="btn-ghost" href="#block=${h}&find=${w.a}.${BigInt(v)}">See this payment</a></li>`; };
+  const deepOf = (h) => Math.max(0, last().h - h), state = ([h, , , , v]) => { const id = `${h}.${v}`; if (deepOf(h) < 10) return 'new'; if (!w.chk[id]) checkHit(w, id, h, BigInt(v)); return ['ok', 'split', 'one'].includes(w.chk[id]) ? w.chk[id] : 'busy'; }, early = ([, t]) => w.since && t < w.since;
+  const row = (x) => { const [h, t, , from, v] = x, s = state(x); return `<li><span><b>${allOf(v)} BRC</b> ${esc(utc(t))}${early(x) ? '<br><span class="wait">Dated before you asked</span>' : ''}<br><span class="fine">${from ? nameLink(from) : ''}</span></span><span class="${s === 'ok' ? 'ok' : s === 'split' ? 'no' : 'wait'}">${s === 'ok' ? 'Settled' : s === 'split' ? 'Servers disagree' : s === 'one' ? 'Only one server could be asked' : s === 'busy' ? 'Checking…' : `${fmt(deepOf(h))} of 10 blocks`}</span><a class="btn-ghost" href="#block=${h}&find=${w.a}.${BigInt(v)}">See this payment</a></li>`; };
   const kept = M.acc.r, cut = kept.length >= 60 && w.since && kept[kept.length - 1][1] > w.since, s = top && state(top);
   const head = !hits.length ? 'Waiting for the payment.' : !w.since ? 'Payments of this size to this address.' : early(top) ? 'A payment from just before it was asked for.' : s === 'split' ? "Don't count on this payment yet." : !same.length ? 'A larger payment came in.' : s === 'ok' ? 'This amount arrived.' : 'This amount is on its way in.';
   const mine = store.get() === w.a, html = `<h2>${head}</h2><p>${`Asked for: <b>${allOf(w.amt)} BRC</b>`}${w.since ? ` <span class="muted">${esc(utc(w.since))}</span>` : ''}</p>${w.f ? `<p class="fine"><span>Note in the link:</span> <q translate="no">${esc(w.f)}</q></p>` : ''}`
     + `<p class="fine"><span>${mine ? 'To your address:' : 'To this address. Is it yours?'}</span> <span class="mono wrapid" translate="no">${w.a}</span></p>`
     + (fake ? '<p class="want no">Careful: the address that asked imitates an official BRC Works address.</p>' : '')
     + (hits.length && !w.since ? '<p class="want wait">This link doesn\'t say when it was asked for, so an old payment looks the same as a new one. Check the dates.</p>' : '')
+    + (w.since && now() - w.since > 30 * DAY ? '<p class="want wait">This link says it was asked for more than a month ago. Is that right? The person who made the link chose the date.</p>' : '')
     + (hits.length ? `<ul class="mini-list">${hits.map(row).join('')}</ul><p class="fine">The chain shows amounts and addresses, not what a payment was for. Settled means 10 more blocks came after it.</p>` : cut ? '<p class="fine">This address gets many payments and only the newest are listed here, so an earlier one could be missing.</p>' : '<p class="fine">Nothing of that size has come in since then. This page looks at every new block, so leave it open, or come back later. A payment still waiting to get into a block is shown further down.</p>');
   if (w.html !== html) { w.html = html; n.innerHTML = html; } // unchanged news isn't read out again
   if (!w.seen) { w.seen = true; requestAnimationFrame(() => n.scrollIntoView({ block: 'start' })); } // what the link is about comes first

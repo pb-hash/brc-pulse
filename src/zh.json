@@ -848,7 +848,8 @@
 "This address gets many payments and only the newest are listed here, so an earlier one could be missing.": "这个地址收到的付款很多，这里只列出最新的，较早的付款可能没有显示。",
 "Dated before you asked": "时间早于你的请求",
 "Servers disagree": "服务器意见不一",
-"Checking…": "正在核对…"
+"Checking…": "正在核对…",
+"This link says it was asked for more than a month ago. Is that right? The person who made the link chose the date.": "这个链接写明的请求时间在一个多月以前。对吗？日期是做链接的人填写的。"
 },
 "p": [
 ["Your app has a different block #%N1. The newest blocks can race for a moment, so compare again in a few minutes. If it still differs then, your app is on a split-off copy of the chain.", "你的应用的区块 #%N1 不同。最新的区块有时会短暂竞争，请几分钟后再比较。如果到时仍不同，说明你的应用在一条分叉的链上。"],
