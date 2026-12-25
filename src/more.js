@@ -155,7 +155,7 @@ function renderPending() {
 /* ---- a block's own page: #block=123456 ---- */
 const BV = { h: 0, tok: 0, all: false, d: null, p: 0, from: null };
 async function showBlock(h, p = 0, want = null) {
-  const tok = ++BV.tok; BV.h = h; BV.p = p; BV.want = want; BV.all = false; BV.d = null; const tip = last().h;
+  const tok = ++BV.tok; BV.h = h; BV.p = p; BV.want = want; BV.split = false; BV.all = false; BV.d = null; const tip = last().h;
   $('b-title').innerHTML = `<span class="h">#</span>${fmt(h)}`; $('b-prev').disabled = h <= 1; $('b-next').disabled = h >= tip;
   $('b-body').hidden = true; $('b-msg').hidden = false; $('b-msg').className = 'msg'; $('b-msg').textContent = 'Reading the block…'; document.title = `Block #${fmt(h)} · BRC Pulse`;
   try {
@@ -169,7 +169,7 @@ async function showBlock(h, p = 0, want = null) {
     $('b-msg').hidden = true; $('b-body').hidden = false; $('b-agree').textContent = 'Asking the other helper servers…'; renderBlock();
     const up = (S.mode === 'live' ? S.helpers : await probe()).filter((x) => x.ok && x.height >= h), c = await confirmBlock({ host, all: up }, h, blk.id); if (tok !== BV.tok) return;
     $('b-agree').textContent = c.disagree ? 'Careful: another helper server has a different block here. The chain may be split at this point.' : c.ops > 1 ? `Yes, servers run by ${c.ops} different people have the same block` : 'Only one server could be asked';
-    $('b-agree').className = c.disagree ? 'amt-out' : '';
+    $('b-agree').className = c.disagree ? 'amt-out' : ''; if (c.disagree) { BV.split = true; renderBlock(); }
   } catch (e) { if (tok === BV.tok) { $('b-msg').hidden = false; $('b-msg').className = 'msg danger'; $('b-msg').textContent = /fetch|abort|HTTP|network|load failed/i.test(e.message) ? "Couldn't reach a helper server. Check your connection and try again." : e.message; } }
 }
 /* A payment link from BRC Mail can also say what was asked for (&to=address&amt=12.5), so the two can be compared here. */
@@ -177,8 +177,10 @@ const toUnits = (s) => { const [i, f = ''] = s.split('.'); return BigInt(i) * 10
 function wantLine(t) {
   const w = BV.want; if (!w || !t) return '';
   const got = paid(t), ask = toUnits(w.amt), who = t.to === w.to, fake = who ? null : lookalikeOf(w.to);
+  const deep = Math.max(0, last().h - BV.h), sure = deep >= 10 && !BV.split, when = utc(BV.d.blk.ts);
   const say = !who ? 'This payment went to a different address than the one that asked.' : got < ask ? `This is less than what was asked for: ${brc(ask, false)} BRC.` : got > ask ? `It went to the address that asked, and it is more than the ${brc(ask, false)} BRC asked for.` : 'It matches: the right address and the right amount.';
-  return `<p class="want ${who && got >= ask ? 'ok' : 'no'}">${say}</p>${fake ? '<p class="want no">Careful: the address that asked imitates an official BRC Works address.</p>' : ''}<p class="fine">Compared with the address and amount in your link. Check they are the ones you agreed on.</p>`;
+  const more = BV.split ? 'Helper servers disagree about this block. Don\'t count on this payment yet.' : who && got >= ask && !sure ? `Not settled yet: ${fmt(deep)} of 10 blocks on top of it. Wait a little.` : '';
+  return `<p class="want ${who && got >= ask && !BV.split ? (sure ? 'ok' : 'wait') : 'no'}">${say}</p>${more ? `<p class="want ${BV.split ? 'no' : 'wait'}">${more}</p>` : ''}<p class="fine"><b>Paid ${when}.</b> Is that after you asked? An older payment of the same amount looks the same.</p>${fake ? '<p class="want no">Careful: the address that asked imitates an official BRC Works address.</p>' : ''}<p class="fine">Compared with the address and amount in your link. Check they are the ones you agreed on.</p>`;
 }
 /* Mailboxes whose link was found on the chain here: coin address -> mailbox. A coin address alone is never treated as a mailbox. */
 const boxes = () => { const v = prefs.get('brc-pulse:boxes', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
