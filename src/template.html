@@ -1918,7 +1918,7 @@ function renderAcct() {
   $('aa-more').hidden = rows.length >= pick.length;
   $('aa-rows').innerHTML = rows.length ? rows.map(([h, t, k, c, w, fe]) => {
     const sign = k === 'in' || k === 'redeem' || k === 'mined' ? '+' : '−', cls = sign === '+' ? 'amt-in' : 'amt-out';
-    return `<tr class="${a.fresh && h > M.started && performance.now() - a.fresh < 3000 ? 'fresh' : ''}"><td class="muted">${when(t)}</td><td><a href="#block=${h}">${fmt(h)}</a></td><td>${what[k]}</td><td>${c ? nameLink(c) : '–'}</td><td class="r"><span class="${cls}">${sign}${brc(w, false)}</span>${fe > 0n ? `<small>fee ${brc(fe, false)}</small>` : ''}</td></tr>`;
+    return `<tr class="${a.fresh && h > M.started && performance.now() - a.fresh < 3000 ? 'fresh' : ''}"><td class="muted">${when(t)}</td><td><a href="#block=${h}${k === 'in' || k === 'out' ? `&find=${M.addr}.${BigInt(w)}` : ''}">${fmt(h)}</a></td><td>${what[k]}</td><td>${c ? nameLink(c) : '–'}</td><td class="r"><span class="${cls}">${sign}${brc(w, false)}</span>${fe > 0n ? `<small>fee ${brc(fe, false)}</small>` : ''}</td></tr>`;
   }).join('') : '<tr><td colspan="5" class="muted">Nothing yet.</td></tr>';
   const total = a.ni + a.no + a.m;
   $('aa-note').textContent = total > a.r.length ? `Pulse keeps the latest ${fmt(a.r.length)} of ${fmt(total)} entries here. The daily spreadsheet above covers everything.` : '';
@@ -1980,6 +1980,9 @@ function route() {
     setView('stamp'); M.addr = null; M.token++; scrollTo(0, 0); showOfficial();
     $('stamp-receipt').value = t; checkAny(); return;
   }
+  // From an address's activity: open the very payment, so its link can be copied. Two alike in one block: just the block.
+  const bf = location.hash.match(/^#block=(\d{1,9})&find=([0-9a-f]{64})\.(\d{1,20})$/);
+  if (bf && Number(bf[1]) > 0) { setView('block'); if (M.addr) BV.from = M.addr; M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bf[1]), 0, null, { a: bf[2], w: BigInt(bf[3]) }); return; }
   const bm = location.hash.match(/^#block=(\d{1,9})(?:&p=(\d{1,5})(?:&to=([0-9a-f]{64})&amt=(\d{1,8}(?:\.\d{1,8})?))?)?$/);
   if (bm && Number(bm[1]) > 0) { setView('block'); if (M.addr) BV.from = M.addr; M.addr = null; M.token++; scrollTo(0, 0); showBlock(Number(bm[1]), bm[2] ? Number(bm[2]) : 0, bm[3] ? { to: bm[3], amt: bm[4] } : null); return; }
   BV.tok++;

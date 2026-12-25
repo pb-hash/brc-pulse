@@ -154,7 +154,7 @@ function renderPending() {
 
 /* ---- a block's own page: #block=123456 ---- */
 const BV = { h: 0, tok: 0, all: false, d: null, p: 0, from: null };
-async function showBlock(h, p = 0, want = null) {
+async function showBlock(h, p = 0, want = null, find = null) {
   const tok = ++BV.tok; BV.h = h; BV.p = p; BV.want = want; BV.split = false; BV.all = false; BV.d = null; const tip = last().h;
   $('b-title').innerHTML = `<span class="h">#</span>${fmt(h)}`; $('b-prev').disabled = h <= 1; $('b-next').disabled = h >= tip;
   $('b-body').hidden = true; $('b-msg').hidden = false; $('b-msg').className = 'msg'; $('b-msg').textContent = 'Reading the block…'; document.title = `Block #${fmt(h)} · BRC Pulse`;
@@ -163,6 +163,7 @@ async function showBlock(h, p = 0, want = null) {
     let raw = at(h); if (tok !== BV.tok) return;
     if (!raw) throw new Error(h > tip ? `Block ${fmt(h)} hasn't been found yet. The chain is at ${fmt(tip)}.` : `The helper server didn't return block ${fmt(h)}. Try again in a moment.`);
     const blk = await readChainBlock(raw), txs = parseTxs(raw);
+    if (find) { const hit = txs.flatMap((t, i) => ((t.to === find.a || t.from === find.a) && paid(t) === find.w ? [i + 1] : [])); if (hit.length === 1) BV.p = hit[0]; try { history.replaceState(null, '', `#block=${h}${BV.p ? `&p=${BV.p}` : ''}`); } catch { /* inside a viewer */ } }
     let before = at(h - 1); if (!before && h > 1) before = (await blocksNear(host, h - 1)).find((x) => parseInt(x.slice(0, 8), 16) === h - 1);
     if (tok !== BV.tok) return;
     BV.d = { h, raw, blk, txs, d: decode(raw), prev: raw.slice(8, 72), gap: before ? Math.max(0, blk.ts - decode(before).ts) : null };
